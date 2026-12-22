@@ -11,6 +11,7 @@ export type PackageStatus =
   | 'upstream-releases'
   | 'source-build'
   | 'mac-release'
+  | 'win-mac-release'
   | 'partial-source'
   | 'pending-verify';
 
@@ -77,6 +78,11 @@ export const PACKAGE_STATUS_LABELS: Record<
     en: 'Release available (macOS)',
     'zh-CN': '已有 Release（macOS）',
     'zh-TW': '已有 Release（macOS）',
+  },
+  'win-mac-release': {
+    en: 'Release available (Windows + macOS)',
+    'zh-CN': '已有 Release（Windows + macOS）',
+    'zh-TW': '已有 Release（Windows + macOS）',
   },
   'partial-source': {
     en: 'Partial source only',
@@ -380,14 +386,19 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     name: 'dlss5-enhancer-cli',
     category: 'ours',
     repoUrl: 'https://github.com/wangsheng1991/dlss5-enhancer-cli',
-    releaseUrl: 'https://github.com/wangsheng1991/dlss5-enhancer-cli/releases/tag/v0.1.0',
-    platforms: ['Node 18+', 'macOS .dmg (v0.1.0)'],
-    licenseNote: { en: 'MIT / Open source', 'zh-CN': '开源 CLI + Electron 桌面版', 'zh-TW': '開源 CLI + Electron 桌面版' },
-    packageStatus: 'mac-release',
+    releaseUrl: 'https://github.com/wangsheng1991/dlss5-enhancer-cli/releases/tag/v0.1.1',
+    platforms: ['Windows x64 .exe (v0.1.1)', 'macOS .dmg (v0.1.0)', 'Node 18+'],
+    licenseNote: { en: 'Open source CLI + Electron desktop (unsigned previews)', 'zh-CN': '开源 CLI + Electron 桌面版（未签名预览）', 'zh-TW': '開源 CLI + Electron 桌面版（未簽章預覽）' },
+    packageStatus: 'win-mac-release',
     summary: {
-      en: 'Batch folder CLI and Electron desktop wrapper for visual enhancement with side-by-side HTML comparison exports.',
-      'zh-CN': '支持文件夹批量增强与前后对比 HTML 导出的命令行与 Electron 桌面版（v0.1.0 已发布 macOS .dmg）。',
-      'zh-TW': '支援資料夾批次增強與前後對比 HTML 匯出的命令列與 Electron 桌面版（v0.1.0 已發布 macOS .dmg）。',
+      en: 'Batch folder CLI and Electron desktop client with verified Windows x64 NSIS installer (v0.1.1, SHA-256 checksum & automated smoke check) and macOS Intel DMG (v0.1.0).',
+      'zh-CN': '支持文件夹批量增强与前后对比 HTML 导出的命令行与 Electron 桌面版：已发布 Windows x64 安装包（v0.1.1，附 SHA-256 与 CI 冒烟校验）与 macOS Intel DMG（v0.1.0）。',
+      'zh-TW': '支援資料夾批次增強與前後對比 HTML 匯出的命令列與 Electron 桌面版：已發布 Windows x64 安裝包（v0.1.1，附 SHA-256 與 CI 冒煙校驗）與 macOS Intel DMG（v0.1.0）。',
+    },
+    caveat: {
+      en: 'Unsigned previews may trigger OS SmartScreen warnings; cloud processing uses the website API and credits (not offline RTX inference).',
+      'zh-CN': '未签名预览版可能触发系统安全提示；云端处理复用网站 API 与额度（非离线 RTX 推理）。',
+      'zh-TW': '未簽章預覽版可能觸發系統安全提示；雲端處理複用網站 API 與額度（非離線 RTX 推論）。',
     },
   },
   {
