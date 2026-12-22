@@ -14,6 +14,9 @@ import Home from './pages/Home';
 import SupportedCards from './pages/SupportedCards';
 import GpuDetail from './pages/GpuDetail';
 import Studio from './pages/Studio';
+import Games from './pages/Games';
+import CompareGpus from './pages/CompareGpus';
+import VisualEnhancer from './pages/VisualEnhancer';
 import BlogList from './pages/BlogList';
 import BlogPost from './pages/BlogPost';
 import SiteInfo from './pages/SiteInfo';
@@ -38,7 +41,9 @@ export default function App() {
             <Route path="editorial-policy" element={<SiteInfo slug="editorial-policy" />} />
             <Route path="contact" element={<SiteInfo slug="contact" />} />
             <Route path="privacy" element={<SiteInfo slug="privacy" />} />
-            <Route path="games" element={<div className="pt-32 text-center text-white">Games List Coming Soon</div>} />
+            <Route path="games" element={<Games />} />
+            <Route path="compare" element={<CompareGpus />} />
+            <Route path="visual-enhancer" element={<VisualEnhancer />} />
           </Route>
           <Route path="*" element={<LanguageRedirect />} />
         </Routes>
@@ -196,6 +201,8 @@ function Header({ lang }: { lang: string }) {
             <Link to={`/${lang}`} className="hover:text-primary transition-colors duration-300">{t('nav.home')}</Link>
           )}
           {!isHome && <Link to={`/${lang}/supported-cards`} className="hover:text-primary transition-colors duration-300">{t('nav.checker')}</Link>}
+          <Link to={`/${lang}/visual-enhancer`} className="text-primary font-semibold hover:opacity-80 transition-opacity duration-300">{lang === 'zh-TW' || lang === 'zh-HK' ? '線上增強器' : lang.startsWith('zh') ? '在线增强器' : 'Visual Online'}</Link>
+          <Link to={`/${lang}/compare`} className="hover:text-primary transition-colors duration-300">{lang === 'zh-TW' || lang === 'zh-HK' ? '比較顯示卡' : lang.startsWith('zh') ? '对比显卡' : 'Compare'}</Link>
           <Link to={`/${lang}/blog`} className="hover:text-primary transition-colors duration-300">{t('nav.blog')}</Link>
           <Link to={`/${lang}/games`} className="hover:text-primary transition-colors duration-300">{t('nav.games')}</Link>
         </div>
@@ -240,6 +247,8 @@ function Header({ lang }: { lang: string }) {
         <div className="md:hidden absolute top-16 left-0 w-full bg-[#131313]/95 backdrop-blur-xl border-b border-white/10 flex flex-col p-6 gap-4 font-headline text-sm font-medium shadow-2xl animate-in slide-in-from-top-2">
           <Link to={`/${lang}`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{t('nav.home')}</Link>
           <Link to={`/${lang}/supported-cards`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{t('nav.checker')}</Link>
+          <Link to={`/${lang}/visual-enhancer`} onClick={() => setIsMobileMenuOpen(false)} className="text-primary font-semibold py-2">{lang === 'zh-TW' || lang === 'zh-HK' ? '線上增強器' : lang.startsWith('zh') ? '在线增强器' : 'Visual Online'}</Link>
+          <Link to={`/${lang}/compare`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{lang === 'zh-TW' || lang === 'zh-HK' ? '比較顯示卡' : lang.startsWith('zh') ? '对比显卡' : 'Compare'}</Link>
           <Link to={`/${lang}/blog`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{t('nav.blog')}</Link>
           <Link to={`/${lang}/games`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{t('nav.games')}</Link>
         </div>
@@ -254,6 +263,9 @@ function Footer({ lang }: { lang: string }) {
   const links: Array<[string, string]> = [
     [isEnglish ? 'GPU checker' : isTraditional ? 'GPU 檢查器' : 'GPU 检测器', `/${lang}`],
     [isEnglish ? 'Supported cards' : isTraditional ? '支援顯示卡' : '支持显卡', `/${lang}/supported-cards`],
+    [isEnglish ? 'Visual Enhancer Online' : isTraditional ? '線上視覺增強器' : '在线视觉增强器', `/${lang}/visual-enhancer`],
+    [isEnglish ? 'Compare GPUs' : isTraditional ? '比較顯示卡' : '对比显卡', `/${lang}/compare`],
+    [isEnglish ? 'Games tracker' : isTraditional ? '遊戲追蹤表' : '游戏追踪表', `/${lang}/games`],
     [isEnglish ? 'Studio requirements' : isTraditional ? 'Studio 要求' : 'Studio 要求', `/${lang}/studio`],
     [isEnglish ? 'Technical guides' : isTraditional ? '技術指南' : '技术指南', `/${lang}/blog`],
     [isEnglish ? 'Updates' : isTraditional ? '更新紀錄' : '更新记录', `/${lang}/updates`],
@@ -274,6 +286,8 @@ function Footer({ lang }: { lang: string }) {
           {links.map(([label, to]) => (
             <Link key={to} to={to} className="hover:text-white transition-colors">{label}</Link>
           ))}
+          <a href="https://code2any.com/" target="_blank" rel="noopener" className="hover:text-white transition-colors">Code2Any 3D</a>
+          <a href="https://aipixelhouse.com/" target="_blank" rel="noopener" className="hover:text-white transition-colors">PixelHouse AI</a>
           <a href="/llms.txt" className="hover:text-white transition-colors">{isEnglish ? 'llms.txt' : 'llms.txt'}</a>
         </nav>
         <div className="flex gap-4">

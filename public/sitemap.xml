@@ -63,7 +63,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/supported-cards</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/supported-cards" />
@@ -73,7 +73,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/supported-cards</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/supported-cards" />
@@ -83,13 +83,103 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/supported-cards</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/supported-cards" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/supported-cards" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/supported-cards" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/supported-cards" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/en/games</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/games" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/games" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/games" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/games" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-CN/games</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/games" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/games" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/games" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/games" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-TW/games</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/games" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/games" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/games" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/games" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/en/compare</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/compare" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/compare" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/compare" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/compare" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-CN/compare</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/compare" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/compare" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/compare" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/compare" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-TW/compare</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/compare" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/compare" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/compare" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/compare" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/en/visual-enhancer</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/visual-enhancer" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/visual-enhancer" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/visual-enhancer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/visual-enhancer" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-CN/visual-enhancer</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/visual-enhancer" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/visual-enhancer" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/visual-enhancer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/visual-enhancer" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-TW/visual-enhancer</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/visual-enhancer" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/visual-enhancer" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/visual-enhancer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/visual-enhancer" />
   </url>
   <url>
     <loc>https://www.dlss5.app/en/blog</loc>
@@ -123,7 +213,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/updates</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/updates" />
@@ -133,7 +223,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/updates</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/updates" />
@@ -143,7 +233,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/updates</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/updates" />

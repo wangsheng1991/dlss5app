@@ -1,0 +1,767 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Helmet } from 'react-helmet-async';
+import { Link, useParams } from 'react-router-dom';
+import {
+  AlertCircle,
+  CheckCircle2,
+  Download,
+  ExternalLink,
+  Loader2,
+  RefreshCw,
+  Sparkles,
+  Upload,
+} from 'lucide-react';
+import ImageSlider from '../components/ImageSlider';
+import {
+  ENHANCE_FACTORS,
+  ENHANCE_MAX_EDGE,
+  ENHANCER_PRESETS,
+  ENHANCER_SAMPLES,
+  MAX_IMAGE_PIXELS,
+  MAX_UPLOAD_BYTES,
+  MAX_UPLOAD_MIB,
+  enhanceOutput,
+  getVisualEnhancerFaq,
+  type EnhanceFactor,
+  type EnhancerMode,
+} from '../visualEnhancerData';
+
+const canonicalHost = 'https://www.dlss5.app';
+const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+type JobPhase = 'idle' | 'uploading' | 'queued' | 'running' | 'succeeded' | 'failed';
+
+export default function VisualEnhancer() {
+  const { lang = 'en' } = useParams<{ lang: string }>();
+  const locale: 'en' | 'zh-CN' | 'zh-TW' =
+    lang === 'zh-TW' || lang === 'zh-HK' ? 'zh-TW' : lang.startsWith('zh') ? 'zh-CN' : 'en';
+  const isEn = locale === 'en';
+  const isTw = locale === 'zh-TW';
+
+  // Instant built-in examples state
+  const [activeSampleId, setActiveSampleId] = useState(ENHANCER_SAMPLES[0].id);
+  const activeSample = useMemo(
+    () => ENHANCER_SAMPLES.find(item => item.id === activeSampleId) || ENHANCER_SAMPLES[0],
+    [activeSampleId],
+  );
+
+  // Live API health state
+  const [apiStatus, setApiStatus] = useState<'checking' | 'ready' | 'unconfigured' | 'offline'>('checking');
+
+  // Own-image upload & processing state
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [dragActive, setDragActive] = useState(false);
+  const [file, setFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState('');
+  const [dims, setDims] = useState<{ width: number; height: number } | null>(null);
+  const [mode, setMode] = useState<EnhancerMode>('enhance');
+  const [factor, setFactor] = useState<EnhanceFactor>(2);
+  const [phase, setPhase] = useState<JobPhase>('idle');
+  const [taskId, setTaskId] = useState('');
+  const [resultUrl, setResultUrl] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [downloading, setDownloading] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/visual-enhance?action=health', { cache: 'no-store' })
+      .then(async res => {
+        if (!res.ok) return null;
+        return (await res.json()) as { configured?: boolean };
+      })
+      .then(data => {
+        if (cancelled) return;
+        if (!data) setApiStatus('offline');
+        else setApiStatus(data.configured ? 'ready' : 'unconfigured');
+      })
+      .catch(() => {
+        if (!cancelled) setApiStatus('offline');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!file) {
+      setPreviewUrl('');
+      setDims(null);
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    setPreviewUrl(url);
+    const img = new Image();
+    img.onload = () => {
+      setDims({ width: img.naturalWidth, height: img.naturalHeight });
+    };
+    img.src = url;
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+
+  const targetOutput = useMemo(() => {
+    if (!dims) return null;
+    return enhanceOutput(dims.width, dims.height, mode === 'enhance' ? factor : (1 as EnhanceFactor));
+  }, [dims, mode, factor]);
+
+  const handleFilePicked = (candidate: File | undefined | null) => {
+    if (!candidate) return;
+    setErrorMsg('');
+    setResultUrl('');
+    setTaskId('');
+    setPhase('idle');
+
+    if (!ALLOWED_TYPES.includes(candidate.type)) {
+      setErrorMsg(
+        isEn
+          ? 'Please choose a JPEG, PNG or WebP image.'
+          : isTw
+            ? '請選擇 JPEG、PNG 或 WebP 格式圖片。'
+            : '请选择 JPEG、PNG 或 WebP 格式图片。',
+      );
+      return;
+    }
+    if (candidate.size > MAX_UPLOAD_BYTES) {
+      setErrorMsg(
+        isEn
+          ? `Image exceeds the ${MAX_UPLOAD_MIB} MiB limit.`
+          : isTw
+            ? `圖片超過 ${MAX_UPLOAD_MIB} MiB 上限。`
+            : `图片超过 ${MAX_UPLOAD_MIB} MiB 上限。`,
+      );
+      return;
+    }
+
+    const probeUrl = URL.createObjectURL(candidate);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(probeUrl);
+      if (img.naturalWidth * img.naturalHeight > MAX_IMAGE_PIXELS) {
+        setErrorMsg(
+          isEn
+            ? 'Image exceeds 16 MP (4096 × 4096). Please resize it first.'
+            : isTw
+              ? '圖片超過 16 MP（4096 × 4096）上限，請先縮小尺寸。'
+              : '图片超过 16 MP（4096 × 4096）上限，请先缩小尺寸。',
+        );
+        return;
+      }
+      setFile(candidate);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(probeUrl);
+      setErrorMsg(isEn ? 'Could not read image dimensions.' : isTw ? '無法讀取圖片尺寸。' : '无法读取图片尺寸。');
+    };
+    img.src = probeUrl;
+  };
+
+  useEffect(() => {
+    if (!taskId || (phase !== 'queued' && phase !== 'running')) return;
+    let cancelled = false;
+    let timer: number | undefined;
+    const startedAt = Date.now();
+
+    const poll = async () => {
+      if (cancelled) return;
+      if (Date.now() - startedAt > 120_000) {
+        setPhase('failed');
+        setErrorMsg(
+          isEn
+            ? 'Processing is taking longer than expected. Click retry to check again.'
+            : isTw
+              ? '處理時間超過預期，請點擊重試或重新查詢狀態。'
+              : '处理时间超过预期，请点击重试或重新查询状态。',
+        );
+        return;
+      }
+      try {
+        const res = await fetch(`/api/visual-enhance?action=status&taskId=${encodeURIComponent(taskId)}`, {
+          cache: 'no-store',
+        });
+        const data = (await res.json()) as {
+          status?: string;
+          resultUrl?: string;
+          error?: string;
+        };
+        if (cancelled) return;
+        if (!res.ok) throw new Error(data.error || 'Status check failed');
+        if (data.status === 'SUCCEEDED' && data.resultUrl) {
+          setResultUrl(data.resultUrl);
+          setPhase('succeeded');
+          return;
+        }
+        if (data.status === 'FAILED') {
+          setPhase('failed');
+          setErrorMsg(data.error || (isEn ? 'Processing failed.' : isTw ? '處理失敗。' : '处理失败。'));
+          return;
+        }
+        setPhase('running');
+        timer = window.setTimeout(poll, 2200);
+      } catch (err) {
+        if (cancelled) return;
+        setPhase('failed');
+        setErrorMsg(err instanceof Error ? err.message : 'Status check failed.');
+      }
+    };
+
+    timer = window.setTimeout(poll, 1600);
+    return () => {
+      cancelled = true;
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [taskId, phase, isEn, isTw]);
+
+  const handleSubmit = async () => {
+    if (!file || !dims || apiStatus !== 'ready') return;
+    setErrorMsg('');
+    setResultUrl('');
+    setPhase('uploading');
+
+    try {
+      const safeExt = file.type === 'image/png' ? 'png' : file.type === 'image/jpeg' ? 'jpg' : 'webp';
+      const uploadRes = await fetch('/api/visual-enhance?action=upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fileName: `dlss5app-input.${safeExt}`,
+          contentType: file.type,
+          size: file.size,
+          width: dims.width,
+          height: dims.height,
+        }),
+      });
+      const ticket = (await uploadRes.json()) as {
+        file_id?: string;
+        upload_url?: string;
+        headers?: Record<string, string>;
+        error?: string;
+      };
+      if (!uploadRes.ok || !ticket.file_id || !ticket.upload_url) {
+        throw new Error(ticket.error || 'Could not create upload ticket.');
+      }
+
+      const putRes = await fetch(ticket.upload_url, {
+        method: 'PUT',
+        headers: ticket.headers || { 'Content-Type': file.type },
+        body: file,
+      });
+      if (!putRes.ok) {
+        throw new Error(
+          isEn ? 'Image upload failed. Please try again.' : isTw ? '圖片上傳失敗，請重試。' : '图片上传失败，请重试。',
+        );
+      }
+
+      const submitRes = await fetch('/api/visual-enhance?action=submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          uploadId: ticket.file_id,
+          mode,
+          factor,
+          width: dims.width,
+          height: dims.height,
+        }),
+      });
+      const job = (await submitRes.json()) as { taskId?: string; error?: string };
+      if (!submitRes.ok || !job.taskId) {
+        throw new Error(job.error || 'Could not start processing task.');
+      }
+
+      setTaskId(job.taskId);
+      setPhase('queued');
+    } catch (err) {
+      setPhase('failed');
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : isEn
+            ? 'Could not process this image.'
+            : isTw
+              ? '無法處理此圖片。'
+              : '无法处理此图片。',
+      );
+    }
+  };
+
+  const downloadImage = async (url: string, fileName: string) => {
+    setDownloading(true);
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Download failed');
+      const blob = await res.blob();
+      const objUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = objUrl;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objUrl), 1000);
+    } catch {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  const resetOwn = () => {
+    setFile(null);
+    setResultUrl('');
+    setTaskId('');
+    setPhase('idle');
+    setErrorMsg('');
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
+  const heading = isEn
+    ? 'DLSS 5 Visual Enhancer Online'
+    : isTw
+      ? 'DLSS 5 視覺增強器線上版'
+      : 'DLSS 5 视觉增强器在线版';
+  const title = `${heading} | Neural Architect`;
+  const description = isEn
+    ? 'Try 7 interactive DLSS 5-inspired style-conversion & visual-enhancement comparisons directly in your browser, or upload your own JPEG/PNG/WebP image (up to 1536 px) to enhance, compare and download.'
+    : isTw
+      ? '在瀏覽器中直接體驗 7 組 DLSS 5 風格轉換與畫質增強對比滑桿，或上傳自己的 JPEG/PNG/WebP 圖片（最長邊 1536 px）直接增強、對比與下載。'
+      : '在浏览器中直接体验 7 组 DLSS 5 风格转换与画质增强对比滑块，或上传自己的 JPEG/PNG/WebP 图片（最长边 1536 px）直接增强、对比与下载。';
+
+  const faqs = getVisualEnhancerFaq(locale);
+  const busy = phase === 'uploading' || phase === 'queued' || phase === 'running';
+
+  return (
+    <main className="pt-16 px-6 pb-24">
+      <Helmet>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={`${canonicalHost}/${locale}/visual-enhancer`} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={`${canonicalHost}/${locale}/visual-enhancer`} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'Organization',
+                '@id': `${canonicalHost}/#organization`,
+                name: 'DLSS 5 GPU Evidence Checker',
+                url: `${canonicalHost}/`,
+              },
+              {
+                '@type': 'WebApplication',
+                name: heading,
+                description,
+                url: `${canonicalHost}/${locale}/visual-enhancer`,
+                applicationCategory: 'MultimediaApplication',
+                operatingSystem: 'Web',
+                isAccessibleForFree: true,
+                offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+                publisher: { '@id': `${canonicalHost}/#organization` },
+              },
+              {
+                '@type': 'FAQPage',
+                mainEntity: faqs.map(([name, text]) => ({
+                  '@type': 'Question',
+                  name,
+                  acceptedAnswer: { '@type': 'Answer', text },
+                })),
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : isTw ? '首頁' : '首页', item: `${canonicalHost}/${locale}` },
+                  { '@type': 'ListItem', position: 2, name: isEn ? 'Visual Enhancer Online' : isTw ? '線上視覺增強器' : '在线视觉增强器', item: `${canonicalHost}/${locale}/visual-enhancer` },
+                ],
+              },
+            ],
+          })}
+        </script>
+      </Helmet>
+
+      <div className="mx-auto max-w-6xl space-y-14">
+        <nav aria-label={isEn ? 'Breadcrumb' : isTw ? '麵包屑' : '面包屑'} className="text-sm text-on-surface-variant">
+          <Link className="text-primary underline" to={`/${lang}`}>{isEn ? 'Home' : isTw ? '首頁' : '首页'}</Link>
+          <span className="px-2">/</span>
+          <span>{isEn ? 'Visual Enhancer Online' : isTw ? '線上視覺增強器' : '在线视觉增强器'}</span>
+        </nav>
+
+        <header className="max-w-3xl space-y-4">
+          <p className="text-primary text-xs font-bold tracking-[0.2em] uppercase">
+            {isEn ? 'BROWSER VISUAL ENHANCER & STYLE CONVERSION' : isTw ? '瀏覽器視覺增強與風格轉換' : '浏览器视觉增强与风格转换'}
+          </p>
+          <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">{heading}</h1>
+          <p className="text-on-surface-variant text-lg leading-relaxed">{description}</p>
+          <p className="text-sm text-on-surface-variant/80">
+            {isEn
+              ? 'Independent browser workflow — not an official NVIDIA product or in-game DLSS runtime.'
+              : isTw
+                ? '獨立瀏覽器工作流程，非 NVIDIA 官方產品，也不執行遊戲內 DLSS 執行階段。'
+                : '独立浏览器工作流，非 NVIDIA 官方产品，也不运行游戏内 DLSS 运行时。'}
+          </p>
+        </header>
+
+        {/* Section 1: Instant built-in interactive examples */}
+        <section aria-labelledby="instant-examples" className="rounded-3xl border border-primary/25 bg-surface-container-low p-6 md:p-8 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1">
+              <h2 id="instant-examples" className="text-2xl md:text-3xl font-headline font-bold text-white flex items-center gap-2">
+                <Sparkles className="w-6 h-6 text-primary" />
+                {isEn ? 'Try built-in examples instantly' : isTw ? '免登入直接體驗內建範例' : '免登录直接体验内置示例'}
+              </h2>
+              <p className="text-sm text-on-surface-variant">
+                {isEn
+                  ? 'Drag the slider left and right (or use arrow keys) to inspect lighting, material and edge detail.'
+                  : isTw
+                    ? '左右拖曳滑桿（或使用方向鍵）檢視光照、材質與邊緣細節變化。'
+                    : '左右拖动滑块（或使用方向键）查看光照、材质与边缘细节变化。'}
+              </p>
+            </div>
+            <button
+              type="button"
+              disabled={downloading}
+              onClick={() => void downloadImage(activeSample.after, activeSample.downloadName)}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm hover:opacity-90 transition-opacity disabled:opacity-60 self-start"
+            >
+              <Download className="w-4 h-4" />
+              {isEn ? 'Download result' : isTw ? '下載結果' : '下载结果'}
+            </button>
+          </div>
+
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label={isEn ? 'Built-in examples' : isTw ? '內建範例' : '内置示例'}>
+            {ENHANCER_SAMPLES.map(sample => {
+              const active = sample.id === activeSample.id;
+              return (
+                <button
+                  key={sample.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveSampleId(sample.id)}
+                  className={`px-3.5 py-2 rounded-full text-xs font-headline font-bold border transition-colors ${
+                    active
+                      ? 'bg-primary text-on-primary border-primary'
+                      : 'bg-surface-container text-on-surface-variant border-outline-variant/30 hover:border-primary/50 hover:text-white'
+                  }`}
+                >
+                  {sample.label[locale]}
+                </button>
+              );
+            })}
+          </div>
+
+          <ImageSlider
+            lowRes={activeSample.before}
+            highRes={activeSample.after}
+            alt={activeSample.label[locale]}
+            inputLabel={isEn ? 'Input' : isTw ? '原圖' : '原图'}
+            outputLabel={isEn ? 'Enhanced' : isTw ? '增強後' : '增强后'}
+            compareLabel={activeSample.label[locale]}
+            initialAspectRatio={activeSample.aspectRatio}
+          />
+
+          <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-on-surface-variant">
+            <p>{activeSample.note[locale]}</p>
+            <span className="px-2.5 py-1 rounded-full bg-white/5 border border-outline-variant/25 text-xs font-semibold">
+              {activeSample.category[locale]}
+            </span>
+          </div>
+        </section>
+
+        {/* Section 2: Upload & Enhance Your Own Image */}
+        <section id="own-image" aria-labelledby="own-image-heading" className="rounded-3xl border border-outline-variant/30 bg-surface-container-low p-6 md:p-8 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="space-y-1">
+              <h2 id="own-image-heading" className="text-2xl md:text-3xl font-headline font-bold text-white">
+                {isEn ? 'Enhance or redraw your own image' : isTw ? '上傳並處理自己的圖片' : '上传并处理自己的图片'}
+              </h2>
+              <p className="text-sm text-on-surface-variant">
+                {isEn
+                  ? `JPEG, PNG or WebP · up to ${MAX_UPLOAD_MIB} MiB · up to 16 MP · output capped at ${ENHANCE_MAX_EDGE} px.`
+                  : isTw
+                    ? `支援 JPEG、PNG、WebP · 最大 ${MAX_UPLOAD_MIB} MiB · 最高 16 MP · 輸出最長邊上限 ${ENHANCE_MAX_EDGE} px。`
+                    : `支持 JPEG、PNG、WebP · 最大 ${MAX_UPLOAD_MIB} MiB · 最高 16 MP · 输出最长边上限 ${ENHANCE_MAX_EDGE} px。`}
+              </p>
+            </div>
+            {apiStatus === 'ready' && (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/15 border border-primary/40 text-primary text-xs font-bold self-start">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                {isEn ? 'Live API online' : isTw ? '線上處理已就緒' : '在线处理已就绪'}
+              </span>
+            )}
+          </div>
+
+          {(apiStatus === 'unconfigured' || apiStatus === 'offline') && (
+            <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-start gap-2.5">
+                <AlertCircle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+                <p className="leading-relaxed">
+                  {apiStatus === 'unconfigured'
+                    ? (isEn
+                        ? 'This deployment does not have ALPHANET_API_KEY configured yet, so live uploads are paused here. All 7 built-in examples above remain fully interactive.'
+                        : isTw
+                          ? '目前部署環境尚未設定 ALPHANET_API_KEY，因此暫停處理自訂上傳圖片。上方 7 組內建範例仍可完整互動體驗。'
+                          : '当前部署环境尚未配置 ALPHANET_API_KEY，因此暂未启用自定义上传处理。上方 7 组内置示例仍可流畅体验。')
+                    : (isEn
+                        ? 'The live processing endpoint is unreachable in this preview environment (static dev server). Deploy to Vercel with ALPHANET_API_KEY enabled to run live uploads.'
+                        : isTw
+                          ? '目前環境無法連線至後端處理介面（可能為純靜態預覽）。部署至 Vercel 並設定 ALPHANET_API_KEY 後即可直接處理。'
+                          : '当前环境无法连接到后端处理接口（可能为纯静态预览）。部署到 Vercel 并配置 ALPHANET_API_KEY 后即可直接处理。')}
+                </p>
+              </div>
+              <a
+                href="https://www.dlss5nvidia.com/visual-enhancer"
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-1.5 shrink-0 px-4 py-2 rounded-xl bg-amber-300 text-black font-headline font-bold text-xs hover:opacity-90"
+              >
+                {isEn ? 'Open hosted enhancer' : isTw ? '前往託管增強頁' : '打开托管增强页'}
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          )}
+
+          {/* Mode selector */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {ENHANCER_PRESETS.map(preset => {
+              const active = mode === preset.id;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  disabled={busy}
+                  onClick={() => setMode(preset.id)}
+                  className={`rounded-2xl border p-4 text-left transition-colors disabled:opacity-60 ${
+                    active
+                      ? 'border-primary bg-primary/10'
+                      : 'border-outline-variant/25 bg-surface-container hover:border-primary/40'
+                  }`}
+                >
+                  <p className={`font-headline font-bold text-sm ${active ? 'text-primary' : 'text-white'}`}>
+                    {preset.label[locale]}
+                  </p>
+                  <p className="mt-1.5 text-xs text-on-surface-variant leading-relaxed">
+                    {preset.desc[locale]}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+
+          {mode === 'enhance' && (
+            <div className="flex flex-wrap items-center gap-3 text-sm">
+              <span className="text-on-surface-variant font-medium">
+                {isEn ? 'Target scale:' : isTw ? '目標縮放：' : '目标缩放：'}
+              </span>
+              {ENHANCE_FACTORS.map(f => (
+                <button
+                  key={f}
+                  type="button"
+                  disabled={busy}
+                  onClick={() => setFactor(f)}
+                  className={`px-3.5 py-1.5 rounded-full border font-headline font-bold text-xs transition-colors ${
+                    factor === f
+                      ? 'bg-primary text-on-primary border-primary'
+                      : 'bg-surface-container text-on-surface-variant border-outline-variant/30 hover:text-white'
+                  }`}
+                >
+                  {f}×
+                </button>
+              ))}
+              {dims && targetOutput && (
+                <span className="text-xs text-on-surface-variant">
+                  {dims.width}×{dims.height} → <strong className="text-white">{targetOutput.width}×{targetOutput.height}</strong>
+                  {targetOutput.clamped && (
+                    <span className="ml-1.5 text-amber-300">
+                      ({isEn ? `clamped to ${ENHANCE_MAX_EDGE}px max` : isTw ? `受 ${ENHANCE_MAX_EDGE}px 上限限制` : `受 ${ENHANCE_MAX_EDGE}px 上限限制`})
+                    </span>
+                  )}
+                </span>
+              )}
+            </div>
+          )}
+
+          {/* Upload dropzone */}
+          {!resultUrl && (
+            <div
+              onDragOver={e => {
+                e.preventDefault();
+                setDragActive(true);
+              }}
+              onDragLeave={() => setDragActive(false)}
+              onDrop={e => {
+                e.preventDefault();
+                setDragActive(false);
+                handleFilePicked(e.dataTransfer.files?.[0]);
+              }}
+              onClick={() => !busy && fileInputRef.current?.click()}
+              className={`rounded-2xl border-2 border-dashed p-8 text-center cursor-pointer transition-colors ${
+                dragActive
+                  ? 'border-primary bg-primary/10'
+                  : 'border-outline-variant/40 bg-surface-container/60 hover:border-primary/50'
+              }`}
+            >
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                disabled={busy}
+                className="hidden"
+                onChange={e => handleFilePicked(e.target.files?.[0])}
+              />
+              {previewUrl ? (
+                <div className="space-y-4">
+                  <img
+                    src={previewUrl}
+                    alt={isEn ? 'Selected source preview' : isTw ? '已選圖片預覽' : '已选图片预览'}
+                    className="max-h-72 mx-auto rounded-xl object-contain"
+                  />
+                  <p className="text-xs text-on-surface-variant">
+                    {file?.name} {dims ? `· ${dims.width} × ${dims.height} px` : ''} ·{' '}
+                    {file ? `${(file.size / 1024 / 1024).toFixed(2)} MiB` : ''}
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-2 py-4">
+                  <Upload className="w-8 h-8 text-primary mx-auto" />
+                  <p className="font-headline font-bold text-white">
+                    {isEn ? 'Drop an image here or click to browse' : isTw ? '拖曳圖片到此處，或點擊選擇檔案' : '拖拽图片到此处，或点击选择文件'}
+                  </p>
+                  <p className="text-xs text-on-surface-variant">
+                    JPEG · PNG · WebP · ≤ {MAX_UPLOAD_MIB} MiB · ≤ 16 MP
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {errorMsg && (
+            <p role="alert" className="text-sm text-error bg-error/10 border border-error/30 rounded-xl px-4 py-3">
+              {errorMsg}
+            </p>
+          )}
+
+          {busy && (
+            <div role="status" className="flex items-center gap-3 text-sm text-primary bg-primary/10 border border-primary/30 rounded-xl px-4 py-3">
+              <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+              <span>
+                {phase === 'uploading'
+                  ? (isEn ? 'Uploading your image…' : isTw ? '正在上傳圖片…' : '正在上传图片…')
+                  : (isEn ? 'Running neural visual processing…' : isTw ? '正在執行視覺增強處理…' : '正在执行视觉增强处理…')}
+              </span>
+            </div>
+          )}
+
+          {!resultUrl ? (
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                disabled={!file || !dims || busy || apiStatus !== 'ready'}
+                onClick={() => void handleSubmit()}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm hover:opacity-90 transition-opacity disabled:opacity-45 disabled:cursor-not-allowed"
+              >
+                {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                {isEn ? 'Run Visual Enhancer' : isTw ? '開始視覺增強' : '开始视觉增强'}
+              </button>
+              {file && !busy && (
+                <button
+                  type="button"
+                  onClick={resetOwn}
+                  className="px-4 py-3 rounded-xl border border-outline-variant/40 text-sm text-on-surface-variant hover:text-white"
+                >
+                  {isEn ? 'Clear image' : isTw ? '清除圖片' : '清除图片'}
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="space-y-5">
+              <ImageSlider
+                lowRes={previewUrl}
+                highRes={resultUrl}
+                alt={isEn ? 'Your visual enhancement comparison' : isTw ? '你的圖片增強前後對比' : '你的图片增强前后对比'}
+                inputLabel={isEn ? 'Original' : isTw ? '原圖' : '原图'}
+                outputLabel={isEn ? 'Enhanced' : isTw ? '增強後' : '增强后'}
+              />
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  disabled={downloading}
+                  onClick={() => void downloadImage(resultUrl, `dlss5app-${mode}-result.webp`)}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm hover:opacity-90 disabled:opacity-60"
+                >
+                  <Download className="w-4 h-4" />
+                  {isEn ? 'Download enhanced image' : isTw ? '下載增強結果' : '下载增强结果'}
+                </button>
+                <button
+                  type="button"
+                  onClick={resetOwn}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-white hover:bg-white/5"
+                >
+                  <RefreshCw className="w-4 h-4" />
+                  {isEn ? 'Process another image' : isTw ? '處理另一張圖片' : '处理另一张图片'}
+                </button>
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* Honest boundaries & workflow */}
+        <section aria-labelledby="how-to-review" className="grid gap-4 md:grid-cols-3">
+          {[
+            [
+              isEn ? '1. Start with the largest source' : isTw ? '1. 使用原始大圖' : '1. 使用原始大图',
+              isEn
+                ? 'Avoid compressed screenshots when possible; larger clean inputs keep edges and colors more accurate.'
+                : isTw
+                  ? '儘量避開已壓縮的截圖；更乾淨的原圖能讓邊緣與色彩更穩定。'
+                  : '尽量避开已压缩的截图；更干净的原图能让边缘与色彩更稳定。',
+            ],
+            [
+              isEn ? '2. Compare side by side' : isTw ? '2. 拖曳滑桿逐處檢查' : '2. 拖动滑块逐处检查',
+              isEn
+                ? 'Drag the comparison slider across lighting transitions, reflections, metal edges and textured surfaces.'
+                : isTw
+                  ? '在光影過渡、反光、金屬邊緣與材質紋理處反覆拖曳對比。'
+                  : '在光影过渡、反光、金属边缘与材质纹理处反复拖动对比。',
+            ],
+            [
+              isEn ? '3. Verify sensitive detail' : isTw ? '3. 核對敏感細節' : '3. 核对敏感细节',
+              isEn
+                ? 'Generative models redraw plausible detail rather than proving missing pixels. Always check faces, text and logos.'
+                : isTw
+                  ? '生成模型重繪的是合理估計，無法證明缺失像素原本的內容。請務必檢查人臉、文字與 Logo。'
+                  : '生成模型重绘的是合理估计，无法证明缺失像素原本的内容。请务必检查人脸、文字与 Logo。',
+            ],
+          ].map(([head, body]) => (
+            <article key={head} className="rounded-2xl border border-outline-variant/20 bg-surface-container-low p-6">
+              <h3 className="text-lg font-headline font-bold text-white">{head}</h3>
+              <p className="mt-2.5 text-sm text-on-surface-variant leading-relaxed">{body}</p>
+            </article>
+          ))}
+        </section>
+
+        {/* FAQ */}
+        <section aria-labelledby="enhancer-faq" className="space-y-6">
+          <h2 id="enhancer-faq" className="text-3xl font-headline font-bold">
+            {isEn ? 'Frequently asked questions' : isTw ? '常見問題' : '常见问题'}
+          </h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {faqs.map(([q, a]) => (
+              <article key={q} className="rounded-2xl border border-outline-variant/20 bg-surface-container-low p-6">
+                <h3 className="text-lg font-bold text-white">{q}</h3>
+                <p className="mt-3 text-on-surface-variant leading-relaxed">{a}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <nav className="flex flex-wrap gap-4 text-sm" aria-label={isEn ? 'Related pages' : isTw ? '相關頁面' : '相关页面'}>
+          <Link className="text-primary underline" to={`/${lang}/supported-cards`}>{isEn ? 'Supported GPUs matrix' : isTw ? '支援顯示卡矩陣' : '支持显卡矩阵'}</Link>
+          <Link className="text-primary underline" to={`/${lang}/compare`}>{isEn ? 'Compare RTX GPUs' : isTw ? '比較 RTX 顯示卡' : '对比 RTX 显卡'}</Link>
+          <Link className="text-primary underline" to={`/${lang}/games`}>{isEn ? 'DLSS 5 games tracker' : isTw ? 'DLSS 5 遊戲追蹤表' : 'DLSS 5 游戏追踪表'}</Link>
+          <Link className="text-primary underline" to={`/${lang}/studio`}>{isEn ? 'Desktop Studio requirements' : isTw ? '桌面 Studio 要求' : '桌面 Studio 要求'}</Link>
+        </nav>
+      </div>
+    </main>
+  );
+}

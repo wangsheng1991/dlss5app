@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Search, ArrowRightLeft } from 'lucide-react';
 import { gpuData } from '../data';
 import { REVIEWED_DATE } from '../siteMeta';
 
@@ -8,8 +9,46 @@ const canonicalHost = 'https://www.dlss5.app';
 
 export default function SupportedCards() {
   const { lang = 'en' } = useParams<{ lang: string }>();
+  const navigate = useNavigate();
   const isChinese = lang.startsWith('zh');
   const isTraditional = lang === 'zh-TW';
+  const [searchQuery, setSearchQuery] = useState('');
+  const [seriesFilter, setSeriesFilter] = useState<string>('all');
+  const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [minVram, setMinVram] = useState<number>(0);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+
+  const filteredGpus = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return gpuData.gpus.filter(gpu => {
+      if (seriesFilter !== 'all' && gpu.series !== seriesFilter) return false;
+      if (statusFilter !== 'all' && gpu.dlss5_status !== statusFilter) return false;
+      if (gpu.vram_gb < minVram) return false;
+      if (!q) return true;
+      const series = gpuData.gpu_series.find(item => item.id === gpu.series);
+      return (
+        gpu.name.toLowerCase().includes(q) ||
+        gpu.spec.die.toLowerCase().includes(q) ||
+        (series?.architecture.toLowerCase().includes(q) ?? false)
+      );
+    });
+  }, [searchQuery, seriesFilter, statusFilter, minVram]);
+
+  const toggleCompare = (id: string) => {
+    setCompareIds(prev => {
+      if (prev.includes(id)) return prev.filter(item => item !== id);
+      if (prev.length >= 3) return [...prev.slice(1), id];
+      return [...prev, id];
+    });
+  };
+
+  const openCompare = () => {
+    if (compareIds.length >= 2) {
+      navigate(`/${lang}/compare?gpus=${compareIds.join(',')}`);
+    } else {
+      navigate(`/${lang}/compare`);
+    }
+  };
   const heading = isChinese
     ? (isTraditional ? 'DLSS 5 支援顯示卡與 GPU 相容性檢查器' : 'DLSS 5 支持的显卡与 GPU 兼容性检测器')
     : 'DLSS 5 Supported Cards & GPU Compatibility Checker';
@@ -131,18 +170,135 @@ export default function SupportedCards() {
         </header>
 
         <section aria-labelledby="gpu-matrix" className="space-y-5">
-          <h2 id="gpu-matrix" className="text-3xl font-headline font-bold">{isChinese ? (isTraditional ? 'DLSS 5 GPU 支援矩陣' : 'DLSS 5 GPU 支持矩阵') : 'DLSS 5 GPU support matrix'}</h2>
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <h2 id="gpu-matrix" className="text-3xl font-headline font-bold">{isChinese ? (isTraditional ? 'DLSS 5 GPU 支援矩陣' : 'DLSS 5 GPU 支持矩阵') : 'DLSS 5 GPU support matrix'}</h2>
+            <button
+              type="button"
+              onClick={openCompare}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-primary/15 border border-primary/40 text-primary font-headline font-bold text-sm hover:bg-primary/25 transition-colors self-start"
+            >
+              <ArrowRightLeft className="w-4 h-4" />
+              {compareIds.length >= 2
+                ? (isChinese ? (isTraditional ? `比較已選 (${compareIds.length})` : `对比已选 (${compareIds.length})`) : `Compare selected (${compareIds.length})`)
+                : (isChinese ? (isTraditional ? '開啟並排比較工具' : '打开并排对比工具') : 'Open GPU comparator')}
+            </button>
+          </div>
+
+          <div className="rounded-2xl border border-outline-variant/20 bg-surface-container-low p-4 space-y-3">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+              <div className="relative md:col-span-2">
+                <Search className="w-4 h-4 text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  placeholder={isChinese ? (isTraditional ? '搜尋型號、架構或晶片代號...' : '搜索型号、架构或芯片代号...') : 'Search model, architecture or die...'}
+                  aria-label={isChinese ? (isTraditional ? '搜尋顯示卡' : '搜索显卡') : 'Search GPUs'}
+                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-surface-container border border-outline-variant/30 text-sm text-white placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary"
+                />
+              </div>
+              <select
+                value={seriesFilter}
+                onChange={e => setSeriesFilter(e.target.value)}
+                aria-label={isChinese ? (isTraditional ? '按系列篩選' : '按系列筛选') : 'Filter by series'}
+                className="rounded-xl bg-surface-container border border-outline-variant/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-primary"
+              >
+                <option value="all">{isChinese ? (isTraditional ? '全部系列' : '全部系列') : 'All series'}</option>
+                {gpuData.gpu_series.map(series => (
+                  <option key={series.id} value={series.id}>{series.name}</option>
+                ))}
+              </select>
+              <select
+                value={statusFilter}
+                onChange={e => setStatusFilter(e.target.value)}
+                aria-label={isChinese ? (isTraditional ? '按狀態篩選' : '按状态筛选') : 'Filter by status'}
+                className="rounded-xl bg-surface-container border border-outline-variant/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-primary"
+              >
+                <option value="all">{isChinese ? (isTraditional ? '全部狀態' : '全部状态') : 'All statuses'}</option>
+                <option value="confirmed">{isChinese ? (isTraditional ? '已確認' : '已确认') : 'Confirmed'}</option>
+                <option value="unconfirmed">{isChinese ? (isTraditional ? '未確認' : '未确认') : 'Unconfirmed'}</option>
+                <option value="no">{isChinese ? (isTraditional ? '不支援' : '不支持') : 'Unsupported'}</option>
+              </select>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-on-surface-variant">
+              <div className="flex flex-wrap items-center gap-2">
+                <span>{isChinese ? (isTraditional ? '最低顯示記憶體：' : '最低显存：') : 'Min VRAM:'}</span>
+                {[0, 8, 12, 16, 24].map(v => (
+                  <button
+                    key={v}
+                    type="button"
+                    onClick={() => setMinVram(v)}
+                    className={`px-2.5 py-1 rounded-full border font-semibold transition-colors ${
+                      minVram === v
+                        ? 'bg-primary text-on-primary border-primary'
+                        : 'bg-surface-container border-outline-variant/30 text-on-surface-variant hover:text-white'
+                    }`}
+                  >
+                    {v === 0 ? (isChinese ? '不限' : 'Any') : `≥ ${v} GB`}
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center gap-3">
+                <span>
+                  {isChinese
+                    ? (isTraditional ? `顯示 ${filteredGpus.length} / ${gpuData.gpus.length} 款` : `显示 ${filteredGpus.length} / ${gpuData.gpus.length} 款`)
+                    : `Showing ${filteredGpus.length} of ${gpuData.gpus.length}`}
+                </span>
+                {(searchQuery || seriesFilter !== 'all' || statusFilter !== 'all' || minVram > 0) && (
+                  <button
+                    type="button"
+                    onClick={() => { setSearchQuery(''); setSeriesFilter('all'); setStatusFilter('all'); setMinVram(0); }}
+                    className="text-primary underline hover:opacity-80"
+                  >
+                    {isChinese ? (isTraditional ? '重設' : '重置') : 'Reset'}
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
           <div className="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-surface-container-low">
-            <table className="w-full min-w-[680px] text-left text-sm">
+            <table className="w-full min-w-[740px] text-left text-sm">
               <thead className="bg-surface-container-highest text-on-surface-variant">
-                <tr><th className="px-5 py-4">{isChinese ? (isTraditional ? 'GPU 型號' : 'GPU 型号') : 'GPU model'}</th><th className="px-5 py-4">{isChinese ? (isTraditional ? '架構' : '架构') : 'Architecture'}</th><th className="px-5 py-4">{isChinese ? (isTraditional ? '顯示記憶體' : '显存') : 'VRAM'}</th><th className="px-5 py-4">{isChinese ? (isTraditional ? '狀態' : '状态') : 'Status'}</th><th className="px-5 py-4">{isChinese ? (isTraditional ? '證據頁' : '证据页') : 'Evidence page'}</th></tr>
+                <tr>
+                  <th className="px-4 py-4">{isChinese ? (isTraditional ? '比較' : '对比') : 'Compare'}</th>
+                  <th className="px-5 py-4">{isChinese ? (isTraditional ? 'GPU 型號' : 'GPU 型号') : 'GPU model'}</th>
+                  <th className="px-5 py-4">{isChinese ? (isTraditional ? '架構' : '架构') : 'Architecture'}</th>
+                  <th className="px-5 py-4">{isChinese ? (isTraditional ? '顯示記憶體' : '显存') : 'VRAM'}</th>
+                  <th className="px-5 py-4">{isChinese ? (isTraditional ? '狀態' : '状态') : 'Status'}</th>
+                  <th className="px-5 py-4">{isChinese ? (isTraditional ? '證據頁' : '证据页') : 'Evidence page'}</th>
+                </tr>
               </thead>
               <tbody>
-                {gpuData.gpus.map((gpu) => {
+                {filteredGpus.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="px-5 py-10 text-center text-on-surface-variant">
+                      {isChinese ? (isTraditional ? '沒有符合條件的顯示卡型號。' : '没有符合条件的显卡型号。') : 'No GPU models match the current filters.'}
+                    </td>
+                  </tr>
+                ) : filteredGpus.map((gpu) => {
                   const series = gpuData.gpu_series.find(item => item.id === gpu.series);
                   const status = gpu.dlss5_status === 'confirmed' ? (isChinese ? (isTraditional ? '已確認' : '已确认') : 'Confirmed') : gpu.dlss5_status === 'unconfirmed' ? (isChinese ? (isTraditional ? '未確認' : '未确认') : 'Unconfirmed') : (isChinese ? (isTraditional ? '不支援' : '不支持') : 'Unsupported');
                   const color = gpu.dlss5_status === 'confirmed' ? 'text-primary' : gpu.dlss5_status === 'unconfirmed' ? 'text-secondary' : 'text-error';
-                  return <tr key={gpu.id} className="border-t border-outline-variant/10"><th scope="row" className="px-5 py-4 font-semibold text-white"><Link className="text-primary underline" to={`/${lang}/gpu/${gpu.id}`}>GeForce {gpu.name}</Link></th><td className="px-5 py-4 text-on-surface-variant">{series?.architecture}</td><td className="px-5 py-4 text-on-surface-variant">{gpu.vram_gb} GB</td><td className={`px-5 py-4 font-semibold ${color}`}>{status}</td><td className="px-5 py-4"><Link className="text-primary underline" to={`/${lang}/gpu/${gpu.id}`}>{isChinese ? (isTraditional ? `${gpu.name} 紀錄` : `${gpu.name} 记录`) : `${gpu.name} record`} →</Link></td></tr>;
+                  const checked = compareIds.includes(gpu.id);
+                  return (
+                    <tr key={gpu.id} className="border-t border-outline-variant/10">
+                      <td className="px-4 py-4">
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => toggleCompare(gpu.id)}
+                          aria-label={`${isChinese ? '选择对比' : 'Select to compare'} GeForce ${gpu.name}`}
+                          className="w-4 h-4 accent-[#4be277] cursor-pointer"
+                        />
+                      </td>
+                      <th scope="row" className="px-5 py-4 font-semibold text-white"><Link className="text-primary underline" to={`/${lang}/gpu/${gpu.id}`}>GeForce {gpu.name}</Link></th>
+                      <td className="px-5 py-4 text-on-surface-variant">{series?.architecture}</td>
+                      <td className="px-5 py-4 text-on-surface-variant">{gpu.vram_gb} GB</td>
+                      <td className={`px-5 py-4 font-semibold ${color}`}>{status}</td>
+                      <td className="px-5 py-4"><Link className="text-primary underline" to={`/${lang}/gpu/${gpu.id}`}>{isChinese ? (isTraditional ? `${gpu.name} 紀錄` : `${gpu.name} 记录`) : `${gpu.name} record`} →</Link></td>
+                    </tr>
+                  );
                 })}
               </tbody>
             </table>
@@ -166,6 +322,8 @@ export default function SupportedCards() {
 
         <nav className="flex flex-wrap gap-4 text-sm" aria-label={isChinese ? (isTraditional ? '相關頁面' : '相关页面') : 'Related pages'}>
           <Link className="text-primary underline" to={`/${lang}`}>{isChinese ? '返回检测器首页' : 'Back to the GPU checker'}</Link>
+          <Link className="text-primary underline" to={`/${lang}/games`}>{isChinese ? (isTraditional ? 'DLSS 5 遊戲追蹤表' : 'DLSS 5 游戏追踪表') : 'DLSS 5 games tracker'}</Link>
+          <Link className="text-primary underline" to={`/${lang}/compare`}>{isChinese ? (isTraditional ? '並排比較 RTX 顯示卡' : '并排对比 RTX 显卡') : 'Compare RTX GPUs'}</Link>
           <Link className="text-primary underline" to={`/${lang}/blog`}>{isChinese ? '阅读 DLSS 5 技术指南' : 'Read DLSS 5 technical guides'}</Link>
           <Link className="text-primary underline" to={`/${lang}/studio`}>{isChinese ? (isTraditional ? 'Studio 執行要求' : 'Studio 运行要求') : 'Studio requirements'}</Link>
           <Link className="text-primary underline" to={`/${lang}/about`}>{isChinese ? (isTraditional ? '關於本站' : '关于本站') : 'About this site'}</Link>

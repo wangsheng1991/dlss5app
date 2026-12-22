@@ -1,12 +1,15 @@
 # Neural Architect — DLSS 5 GPU Checker
 
-> Independent, free DLSS 5 GPU compatibility checker for 31 GeForce RTX models, with source-linked status and a separate Studio evidence track. The current sitemap contains 145 URLs, including four Japanese/Korean sample routes.
+> Independent, free DLSS 5 GPU compatibility checker for 31 GeForce RTX models, interactive Visual Enhancer Online tool, source-linked games tracker, side-by-side GPU comparator, and a separate Studio evidence track. The current sitemap contains 154 URLs, including four Japanese/Korean sample routes.
 
 ## Checker
 - [DLSS 5 GPU evidence checker (English)](https://www.dlss5.app/en): Search 31 GeForce RTX models by VRAM, architecture, status and the NVIDIA source behind each conclusion.
 - [DLSS 5 GPU 检测器（简体中文）](https://www.dlss5.app/zh-CN): 简体中文入口，展示同一份型号级证据表与 FAQ。
 - [DLSS 5 GPU 檢測器（繁體中文）](https://www.dlss5.app/zh-TW): 繁體中文入口，展示同一份型号级证据表与 FAQ。
-- [Supported cards overview](https://www.dlss5.app/en/supported-cards): Series-level scope, architecture notes and the evidence boundary for upgrade decisions.
+- [DLSS 5 Visual Enhancer Online](https://www.dlss5.app/en/visual-enhancer): 7 interactive built-in style-conversion & visual-enhancement comparison sliders plus live image upload/enhance workflow (up to 1536 px).
+- [Supported cards overview](https://www.dlss5.app/en/supported-cards): Series-level scope, interactive search/VRAM filters, architecture notes and the evidence boundary for upgrade decisions.
+- [DLSS 5 games compatibility tracker](https://www.dlss5.app/en/games): Source-linked status for 21 games (4 confirmed live, 13 announced, 4 unconfirmed) with dated NVIDIA release timeline.
+- [RTX GPU comparison tool](https://www.dlss5.app/en/compare): Compare 2 or 3 GeForce RTX GPUs side by side across DLSS 5 status, VRAM, CUDA cores, bus width, TDP, feature matrix and Studio eligibility.
 - [DLSS 5 technical guide](https://www.dlss5.app/en/blog/what-is-dlss-5-neural-rendering-guide): Explains neural rendering, the announced hardware scope and the limits of public evidence.
 - [Updates](https://www.dlss5.app/en/updates): Dated record of substantive checker and evidence-page changes.
 
@@ -47,7 +50,7 @@
 - Site: Neural Architect at https://www.dlss5.app; independent and not affiliated with NVIDIA.
 - Scope: 31 GeForce RTX models; RTX 50 / Blackwell is the confirmed scope in the current evidence set, RTX 40 is unconfirmed, and RTX 30/20 remain outside the current official list.
 - Evidence rule: community claims are not promoted to a support guarantee without an official NVIDIA source.
-- Machine-readable page list: https://www.dlss5.app/sitemap.xml (145 URLs: 141 standard en/zh-CN/zh-TW pages plus four ja/ko sample routes).
+- Machine-readable page list: https://www.dlss5.app/sitemap.xml (154 URLs: 150 standard en/zh-CN/zh-TW pages plus four ja/ko sample routes).
 
 ## Related sites
 - [DLSS5NVIDIA visual conversion tools](https://www.dlss5nvidia.com/download): Product and tool workflows for free online conversion and the local Studio request path; use this when the user wants to process an image or video.
