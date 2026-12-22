@@ -1,4 +1,16 @@
 User-agent: *
 Allow: /
 
+# Allow AI search & citation crawlers
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: CCBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://www.dlss5.app/sitemap.xml

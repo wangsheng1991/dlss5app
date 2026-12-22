@@ -40,18 +40,18 @@ export default function Home() {
             "@graph": [
               {
                 "@type": "Organization",
-                "@id": "https://www.dlss5nvidia.com/#organization",
-                "name": "DLSS 5 NVIDIA Independent Showcase",
-                "url": "https://www.dlss5nvidia.com/",
-                "description": "Independent, non-official AI image upscaling and neural super-resolution showcase.",
-                "sameAs": ["https://www.dlss5nvidia.com/", "https://www.dlss5.app/"]
+                "@id": "https://www.dlss5.app/#organization",
+                "name": "DLSS 5 GPU Evidence Checker",
+                "url": "https://www.dlss5.app/",
+                "description": "Independent DLSS 5 GPU compatibility evidence checker and local Neural Architect studio reference.",
+                "sameAs": ["https://www.dlss5.app/", "https://codex.dlss5.app/"]
               },
               {
                 "@type": "WebSite",
                 "@id": "https://www.dlss5.app/#website",
                 "name": "Neural Architect",
                 "url": "https://www.dlss5.app/",
-                "publisher": { "@id": "https://www.dlss5nvidia.com/#organization" },
+                "publisher": { "@id": "https://www.dlss5.app/#organization" },
                 "potentialAction": {
                   "@type": "SearchAction",
                   "target": "https://www.dlss5.app/?q={search_term_string}",
@@ -67,7 +67,7 @@ export default function Home() {
                 "isAccessibleForFree": true,
                 "url": `https://www.dlss5.app/${currentLang}`,
                 "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-                "publisher": { "@id": "https://www.dlss5nvidia.com/#organization" }
+                "publisher": { "@id": "https://www.dlss5.app/#organization" }
               },
               {
                 "@type": "HowTo",
