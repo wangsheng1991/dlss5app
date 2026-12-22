@@ -101,6 +101,7 @@ function getStatusBadge(status: string) {
 
 function HeroSection() {
   const { t } = useTranslation();
+  const { lang } = useParams<{ lang: string }>();
   const [query, setQuery] = useState('');
   const [suggestions, setSuggestions] = useState<typeof gpuData.gpus>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -245,6 +246,35 @@ function HeroSection() {
               ))}
             </div>
           )}
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm font-headline">
+          <Link
+            to={`/${lang || 'en'}/visual-enhancer`}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/15 border border-primary/50 text-primary font-bold hover:bg-primary hover:text-on-primary transition-colors"
+          >
+            <Zap className="w-4 h-4" />
+            <span>DLSS 5 Visual Online</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+          <Link
+            to={`/${lang || 'en'}/open-source`}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-outline-variant/30 text-white hover:border-primary/50 transition-colors"
+          >
+            {lang === 'zh-TW' ? '開源生態與 Windows 下載' : (lang || '').startsWith('zh') ? '开源生态与 Windows 下载' : 'Open-Source & Windows Hub'}
+          </Link>
+          <Link
+            to={`/${lang || 'en'}/games`}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-outline-variant/30 text-on-surface-variant hover:text-white hover:border-primary/40 transition-colors"
+          >
+            {lang === 'zh-TW' ? '遊戲追蹤表' : (lang || '').startsWith('zh') ? '游戏追踪表' : 'Games Tracker'}
+          </Link>
+          <Link
+            to={`/${lang || 'en'}/compare`}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-outline-variant/30 text-on-surface-variant hover:text-white hover:border-primary/40 transition-colors"
+          >
+            {lang === 'zh-TW' ? '顯示卡比較' : (lang || '').startsWith('zh') ? '显卡对比' : 'Compare GPUs'}
+          </Link>
         </div>
 
         {result && (

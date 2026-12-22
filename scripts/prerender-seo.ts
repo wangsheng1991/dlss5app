@@ -10,6 +10,7 @@ import { getGpuDetailContent } from '../src/gpuDetailContent';
 import { GAME_EVIDENCE, GAME_SOURCES, GAMES_CHECKED_DATE, RELEASE_TIMELINE, getGamesFaq } from '../src/gamesData';
 import { getCompareFaq } from '../src/compareData';
 import { ENHANCER_SAMPLES, getVisualEnhancerFaq } from '../src/visualEnhancerData';
+import { CATEGORY_LABELS, OPEN_SOURCE_PROJECTS, OPEN_SOURCE_REVIEWED_DATE, PACKAGE_STATUS_LABELS, getOpenSourceFaq } from '../src/openSourceData';
 
 const root = resolve(new URL('..', import.meta.url).pathname);
 const dist = join(root, 'dist');
@@ -59,8 +60,8 @@ const statusCounts = {
   outOfScope: gpuEntries.filter(gpu => gpu.dlss5_status === 'no').length,
 };
 const languageCount = 3;
-/** 每种语言下的路由数：首页 + studio + supported-cards + games + compare + visual-enhancer + blog 索引 + updates + 文章 + 型号页 + 4 个站点信息页。 */
-const routesPerLanguage = 8 + articleSlugs.length + gpuEntries.length + TRUST_PAGE_SLUGS.length;
+/** 每种语言下的路由数：首页 + studio + supported-cards + games + compare + visual-enhancer + open-source + blog 索引 + updates + 文章 + 型号页 + 4 个站点信息页。 */
+const routesPerLanguage = 9 + articleSlugs.length + gpuEntries.length + TRUST_PAGE_SLUGS.length;
 const pageCount = languageCount * routesPerLanguage;
 
 const copy: Record<Lang, {
@@ -240,7 +241,7 @@ function breadcrumbNode(lang: Lang, trail: Array<[string, string]>): Record<stri
 }
 
 /** 面包屑里的页面名 —— 口径跟各页标题一致，别在循环里各写一套。 */
-function crumbLabel(lang: Lang, key: 'home' | 'studio' | 'supportedCards' | 'games' | 'compare' | 'visualEnhancer' | 'blog'): string {
+function crumbLabel(lang: Lang, key: 'home' | 'studio' | 'supportedCards' | 'games' | 'compare' | 'visualEnhancer' | 'openSource' | 'blog'): string {
   const isEnglish = lang === 'en';
   const isTraditional = lang === 'zh-TW';
   const table = {
@@ -249,7 +250,8 @@ function crumbLabel(lang: Lang, key: 'home' | 'studio' | 'supportedCards' | 'gam
     supportedCards: isEnglish ? 'DLSS 5 supported cards' : isTraditional ? 'DLSS 5 支援顯示卡' : 'DLSS 5 支持显卡',
     games: isEnglish ? 'DLSS 5 games' : isTraditional ? 'DLSS 5 遊戲' : 'DLSS 5 游戏',
     compare: isEnglish ? 'Compare GPUs' : isTraditional ? '比較顯示卡' : '对比显卡',
-    visualEnhancer: isEnglish ? 'Visual Enhancer Online' : isTraditional ? '線上視覺增強器' : '在线视觉增强器',
+    visualEnhancer: 'DLSS 5 Visual Online',
+    openSource: isEnglish ? 'Open-Source Hub' : isTraditional ? '開源資源中心' : '开源资源中心',
     blog: isEnglish ? 'Technical guides' : isTraditional ? '技術指南' : '技术指南',
   };
   return table[key];
@@ -294,6 +296,7 @@ function homeBody(lang: Lang): string {
   const seriesLinks = gpuData.gpu_series.map(series => `<a href="/${lang}/supported-cards#${series.id}">${escapeHtml(series.name)}</a>`).join(' · ');
   const studioTitle = isEnglish ? 'DLSS 5 Studio: the local software track' : isTraditional ? 'DLSS 5 Studio：本機軟體路線' : 'DLSS 5 Studio：本地软件路线';
   const studioCopy = isEnglish ? 'Game-internal DLSS 5 support and our local Studio software are separate questions. Studio is designed for Windows 10 1909+/Windows 11 with RTX 20-series or newer; NVENC hardware encoding requires driver 610+, and the published 4090 measurement is 720p to 2560×1440 H.264 in 87.4 seconds (2.43 s/frame).' : isTraditional ? '遊戲內 DLSS 5 支援與本機 Studio 軟體是兩條獨立判定軸。Studio 針對 Windows 10 1909+/Windows 11 與 RTX 20 系列以上設計；NVENC 硬體編碼需要 610+ 驅動程式，已公開的 4090 實測為 720p 轉 2560×1440 H.264，用時 87.4 秒（2.43 秒/幀）。' : '游戏内 DLSS 5 支持与本地 Studio 软件是两条独立判断轴。Studio 面向 Windows 10 1909+/Windows 11 与 RTX 20 系列以上设计；NVENC 硬件编码需要 610+ 驱动，已公开的 4090 实测为 720p 转 2560×1440 H.264，用时 87.4 秒（2.43 秒/帧）。';
+  const flagshipLinks = `<p class="key-facts"><a href="/${lang}/visual-enhancer"><strong>DLSS 5 Visual Online →</strong></a> · <a href="/${lang}/open-source">${isEnglish ? 'Open-Source Hub & Windows Downloads →' : isTraditional ? '開源生態與 Windows 資源下載 →' : '开源生态与 Windows 资源下载 →'}</a> · <a href="/${lang}/games">${isEnglish ? 'Games Compatibility Tracker →' : isTraditional ? '遊戲相容性追蹤表 →' : '游戏兼容性追踪表 →'}</a></p>`;
   const methodTitle = isEnglish ? 'How to read this checker' : isTraditional ? '如何閱讀這份檢查器' : '如何阅读这份检测器';
   const methodCopy = isEnglish ? 'Official means NVIDIA has published the scope. Unconfirmed means we found no official model statement. The table does not turn community claims into a support guarantee; recheck the linked source before buying or upgrading.' : isTraditional ? '「官方確認」代表 NVIDIA 已公開支援範圍；「尚未確認」代表我們沒有找到官方型號聲明。表格不會把社群說法變成支援保證；購買或升級前請重新核對連結來源。' : '“官方确认”代表 NVIDIA 已公开支持范围；“尚未确认”代表我们没有找到官方型号声明。表格不会把社区说法变成支持保证；购买或升级前请重新核对链接来源。';
   // 自足段：把「这是什么站」一段话讲清，AI 不必拼 H1 和表格才能引用。
@@ -303,7 +306,7 @@ function homeBody(lang: Lang): string {
       ? `Neural Architect 是獨立的免費 DLSS 5 顯示卡相容性檢查器，網站在 https://www.dlss5.app，以英文、簡體中文、繁體中文三種語言共 ${pageCount} 個頁面發佈。本站與 NVIDIA 沒有隸屬關係，凡是官方來源支持不了的相容性結論，我們都不寫。`
       : `Neural Architect 是独立的免费 DLSS 5 显卡兼容性检测器，站点在 https://www.dlss5.app，以英文、简体中文、繁体中文三种语言共 ${pageCount} 个页面发布。本站与 NVIDIA 没有隶属关系，凡是官方来源支持不了的兼容性结论，我们都不写。`;
   const statusTableHtml = renderStatusTable(lang);
-  return `<main class="seo-shell"><header><p class="eyebrow">${isEnglish ? 'EVIDENCE-FIRST GPU CHECKER' : isTraditional ? '以證據為先的 GPU 檢查器' : '以证据为先的 GPU 检测器'}</p><h1>${escapeHtml(c.h1)}</h1><p class="lede">${escapeHtml(c.intro)}</p><p class="key-facts">${escapeHtml(keyFacts)}</p><form action="/${lang}" method="get"><label for="gpu-query">${isEnglish ? 'GPU model' : isTraditional ? '顯示卡型號' : '显卡型号'}</label><input id="gpu-query" name="gpu" placeholder="RTX 5090" /><button type="submit">${isEnglish ? 'Check compatibility' : isTraditional ? '檢查相容性' : '检查兼容性'}</button></form></header>${renderToStaticMarkup(React.createElement(HomeComparisons, { lang }))}<section><h2>${escapeHtml(tableTitle)}</h2><p>${tableIntro}</p><table><thead><tr>${headers.map(header => `<th>${header}</th>`).join('')}</tr></thead><tbody>${gpuRows(lang)}</tbody></table><p class="source-note">${escapeHtml(c.sourceNote)} <a href="/${lang}/supported-cards">${isEnglish ? 'Open the methodology and FAQ →' : isTraditional ? '查看方法與常見問題 →' : '查看方法与常见问题 →'}</a></p><p>${seriesLinks}</p></section><section><h2>${studioTitle}</h2><p>${studioCopy}</p><p><a href="/${lang}/studio">${isEnglish ? 'See DLSS 5 Studio requirements and measurements →' : isTraditional ? '查看 DLSS 5 Studio 要求與實測 →' : '查看 DLSS 5 Studio 要求与实测 →'}</a> · <a href="https://www.dlss5nvidia.com/download">${isEnglish ? 'Open the download page' : isTraditional ? '前往下載頁' : '前往下载页'}</a></p></section><section><h2>${methodTitle}</h2><p>${methodCopy}</p>${statusTableHtml}<p><a href="${officialDlssSource}">${isEnglish ? 'Read NVIDIA’s official DLSS 5 announcement' : isTraditional ? '閱讀 NVIDIA 官方 DLSS 5 公告' : '阅读 NVIDIA 官方 DLSS 5 公告'}</a> · <a href="/${lang}/blog">${isEnglish ? 'Browse technical guides →' : isTraditional ? '瀏覽技術指南 →' : '浏览技术指南 →'}</a></p></section><section><h2>${escapeHtml(c.faq)}</h2>${questionsHtml}</section><section><h2>${escapeHtml(c.blog)}</h2><p><a href="/${lang}/blog">${isEnglish ? 'Browse all technical guides and comparisons →' : isTraditional ? '瀏覽全部技術指南與比較文章 →' : '浏览全部技术指南与对比文章 →'}</a></p></section></main>`;
+  return `<main class="seo-shell"><header><p class="eyebrow">${isEnglish ? 'EVIDENCE-FIRST GPU CHECKER' : isTraditional ? '以證據為先的 GPU 檢查器' : '以证据为先的 GPU 检测器'}</p><h1>${escapeHtml(c.h1)}</h1><p class="lede">${escapeHtml(c.intro)}</p><p class="key-facts">${escapeHtml(keyFacts)}</p>${flagshipLinks}<form action="/${lang}" method="get"><label for="gpu-query">${isEnglish ? 'GPU model' : isTraditional ? '顯示卡型號' : '显卡型号'}</label><input id="gpu-query" name="gpu" placeholder="RTX 5090" /><button type="submit">${isEnglish ? 'Check compatibility' : isTraditional ? '檢查相容性' : '检查兼容性'}</button></form></header>${renderToStaticMarkup(React.createElement(HomeComparisons, { lang }))}<section><h2>${escapeHtml(tableTitle)}</h2><p>${tableIntro}</p><table><thead><tr>${headers.map(header => `<th>${header}</th>`).join('')}</tr></thead><tbody>${gpuRows(lang)}</tbody></table><p class="source-note">${escapeHtml(c.sourceNote)} <a href="/${lang}/supported-cards">${isEnglish ? 'Open the methodology and FAQ →' : isTraditional ? '查看方法與常見問題 →' : '查看方法与常见问题 →'}</a></p><p>${seriesLinks}</p></section><section><h2>${studioTitle}</h2><p>${studioCopy}</p><p><a href="/${lang}/studio">${isEnglish ? 'See DLSS 5 Studio requirements and measurements →' : isTraditional ? '查看 DLSS 5 Studio 要求與實測 →' : '查看 DLSS 5 Studio 要求与实测 →'}</a> · <a href="https://www.dlss5nvidia.com/download">${isEnglish ? 'Open the download page' : isTraditional ? '前往下載頁' : '前往下载页'}</a></p></section><section><h2>${methodTitle}</h2><p>${methodCopy}</p>${statusTableHtml}<p><a href="${officialDlssSource}">${isEnglish ? 'Read NVIDIA’s official DLSS 5 announcement' : isTraditional ? '閱讀 NVIDIA 官方 DLSS 5 公告' : '阅读 NVIDIA 官方 DLSS 5 公告'}</a> · <a href="/${lang}/blog">${isEnglish ? 'Browse technical guides →' : isTraditional ? '瀏覽技術指南 →' : '浏览技术指南 →'}</a></p></section><section><h2>${escapeHtml(c.faq)}</h2>${questionsHtml}</section><section><h2>${escapeHtml(c.blog)}</h2><p><a href="/${lang}/blog">${isEnglish ? 'Browse all technical guides and comparisons →' : isTraditional ? '瀏覽全部技術指南與比較文章 →' : '浏览全部技术指南与对比文章 →'}</a></p></section></main>`;
 }
 
 function gpuDetailBody(lang: Lang, id: string): string {
@@ -560,15 +563,32 @@ function compareBody(lang: Lang): string {
 function visualEnhancerBody(lang: Lang): string {
   const isEn = lang === 'en';
   const isTw = lang === 'zh-TW';
-  const heading = isEn ? 'DLSS 5 Visual Enhancer Online' : isTw ? 'DLSS 5 視覺增強器線上版' : 'DLSS 5 视觉增强器在线版';
+  const heading = isEn ? 'DLSS 5 Visual Online' : isTw ? 'DLSS 5 Visual Online 線上視覺增強器' : 'DLSS 5 Visual Online 在线视觉增强器';
   const lede = isEn
-    ? 'Try 7 interactive DLSS 5-inspired style-conversion & visual-enhancement comparisons directly in your browser, or upload your own JPEG/PNG/WebP image (up to 1536 px) to enhance, compare and download.'
+    ? 'Use DLSS 5 Visual Online directly in your browser: 7 interactive style-conversion & visual-enhancement comparisons plus upload, enhance (up to 1536 px), compare and download.'
     : isTw
-      ? '在瀏覽器中直接體驗 7 組 DLSS 5 風格轉換與畫質增強對比滑桿，或上傳自己的 JPEG/PNG/WebP 圖片（最長邊 1536 px）直接增強、對比與下載。'
-      : '在浏览器中直接体验 7 组 DLSS 5 风格转换与画质增强对比滑块，或上传自己的 JPEG/PNG/WebP 图片（最长边 1536 px）直接增强、对比与下载。';
+      ? '直接在瀏覽器使用 DLSS 5 Visual Online：內建 7 組風格轉換與畫質增強對比滑桿，支援上傳圖片（最長邊 1536 px）增強、對比與下載。'
+      : '直接在浏览器使用 DLSS 5 Visual Online：内置 7 组风格转换与画质增强对比滑块，支持上传图片（最长边 1536 px）增强、对比与下载。';
   const sampleItems = ENHANCER_SAMPLES.map(s => `<article><h3>${escapeHtml(s.label[lang])} (${escapeHtml(s.category[lang])})</h3><p>${escapeHtml(s.note[lang])}</p><p><a href="${escapeHtml(s.after)}">${isEn ? 'View result image' : isTw ? '檢視結果圖片' : '查看结果图片'}</a></p></article>`).join('');
   const faqHtml = getVisualEnhancerFaq(lang).map(([q, a]) => `<article><h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p></article>`).join('');
-  return `<main class="seo-shell"><header><p class="eyebrow">NEURAL ARCHITECT</p><h1>${escapeHtml(heading)}</h1><p class="lede">${escapeHtml(lede)}</p></header><section><h2>${isEn ? 'Built-in interactive examples' : isTw ? '內建互動範例' : '内置互动示例'}</h2>${sampleItems}</section><section><h2>${isEn ? 'Frequently asked questions' : isTw ? '常見問題' : '常见问题'}</h2>${faqHtml}</section><p><a href="/${lang}/supported-cards">${isEn ? 'Supported GPUs matrix' : isTw ? '支援顯示卡矩陣' : '支持显卡矩阵'}</a> · <a href="/${lang}/compare">${isEn ? 'Compare RTX GPUs' : isTw ? '比較 RTX 顯示卡' : '对比 RTX 显卡'}</a> · <a href="/${lang}/games">${isEn ? 'DLSS 5 games tracker' : isTw ? 'DLSS 5 遊戲追蹤表' : 'DLSS 5 游戏追踪表'}</a> · <a href="/${lang}/studio">${isEn ? 'Studio requirements' : isTw ? 'Studio 要求' : 'Studio 要求'}</a></p></main>`;
+  return `<main class="seo-shell"><header><p class="eyebrow">NEURAL ARCHITECT</p><h1>${escapeHtml(heading)}</h1><p class="lede">${escapeHtml(lede)}</p></header><section><h2>${isEn ? 'Built-in interactive examples' : isTw ? '內建互動範例' : '内置互动示例'}</h2>${sampleItems}</section><section><h2>${isEn ? 'Frequently asked questions' : isTw ? '常見問題' : '常见问题'}</h2>${faqHtml}</section><p><a href="/${lang}/open-source">${isEn ? 'Open-Source Hub & Windows Downloads' : isTw ? '開源資源中心' : '开源资源中心'}</a> · <a href="/${lang}/supported-cards">${isEn ? 'Supported GPUs matrix' : isTw ? '支援顯示卡矩陣' : '支持显卡矩阵'}</a> · <a href="/${lang}/compare">${isEn ? 'Compare RTX GPUs' : isTw ? '比較 RTX 顯示卡' : '对比 RTX 显卡'}</a> · <a href="/${lang}/games">${isEn ? 'DLSS 5 games tracker' : isTw ? 'DLSS 5 遊戲追蹤表' : 'DLSS 5 游戏追踪表'}</a></p></main>`;
+}
+
+function openSourceBody(lang: Lang): string {
+  const isEn = lang === 'en';
+  const isTw = lang === 'zh-TW';
+  const heading = isEn ? 'DLSS 5 Open-Source Hub & Windows Downloads' : isTw ? 'DLSS 5 開源生態與 Windows 資源下載中心' : 'DLSS 5 开源生态与 Windows 资源下载中心';
+  const lede = isEn
+    ? `Curated index of ${OPEN_SOURCE_PROJECTS.length} DLSS 5-related open-source projects across real-time game/video frameworks, standalone PyTorch/Vulkan/ONNX/MLX inference, Tauri desktop apps and verified upstream Windows releases.`
+    : isTw
+      ? `精選收錄 ${OPEN_SOURCE_PROJECTS.length} 個 DLSS 5 相關開源專案：涵蓋即時遊戲與影片框架、獨立模型推論（PyTorch/Vulkan/ONNX/MLX）、Tauri 桌面應用與上游 Windows 下載連結，並標註授權與合規邊界。`
+      : `精选收录 ${OPEN_SOURCE_PROJECTS.length} 个 DLSS 5 相关开源项目：涵盖实时游戏与视频框架、独立模型推理（PyTorch/Vulkan/ONNX/MLX）、Tauri 桌面应用与上游 Windows 下载入口，并明确授权与合规边界。`;
+  const rows = OPEN_SOURCE_PROJECTS.map(p => {
+    const link = p.releaseUrl ? `<a href="${escapeHtml(p.releaseUrl)}">Releases</a>` : p.repoUrl ? `<a href="${escapeHtml(p.repoUrl)}">GitHub</a>` : escapeHtml(PACKAGE_STATUS_LABELS[p.packageStatus][lang]);
+    return `<tr><th scope="row">${escapeHtml(p.name)}</th><td>${escapeHtml(CATEGORY_LABELS[p.category][lang])}</td><td>${escapeHtml(p.platforms.join(', '))}</td><td>${escapeHtml(p.summary[lang])} (${escapeHtml(p.licenseNote[lang])}) — ${link}</td></tr>`;
+  }).join('');
+  const faqHtml = getOpenSourceFaq(lang).map(([q, a]) => `<article><h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p></article>`).join('');
+  return `<main class="seo-shell"><header><p class="eyebrow">NEURAL ARCHITECT</p><h1>${escapeHtml(heading)}</h1><p class="lede">${escapeHtml(lede)}</p></header><section><h2>${isEn ? 'Project directory' : isTw ? '專案目錄' : '项目目录'}</h2><table><thead><tr><th>${isEn ? 'Project' : isTw ? '專案' : '项目'}</th><th>${isEn ? 'Category' : isTw ? '分類' : '分类'}</th><th>${isEn ? 'Platform' : isTw ? '平台' : '平台'}</th><th>${isEn ? 'Summary & link' : isTw ? '簡介與連結' : '简介与链接'}</th></tr></thead><tbody>${rows}</tbody></table></section><section><h2>${isEn ? 'Frequently asked questions' : isTw ? '常見問題' : '常见问题'}</h2>${faqHtml}</section><p><a href="/${lang}/visual-enhancer">DLSS 5 Visual Online</a> · <a href="/${lang}/supported-cards">${isEn ? 'Supported GPUs matrix' : isTw ? '支援顯示卡矩陣' : '支持显卡矩阵'}</a> · <a href="/${lang}/games">${isEn ? 'DLSS 5 games tracker' : isTw ? 'DLSS 5 遊戲追蹤表' : 'DLSS 5 游戏追踪表'}</a></p></main>`;
 }
 
 function blogBody(lang: Lang): string {
@@ -632,7 +652,8 @@ const updatesCopy: Record<Lang, { title: string; description: string; heading: s
     heading: 'Updates',
     intro: 'This page records substantive changes when they are made. It is not a promise of daily updates.',
     items: [
-      ['2026-12-22', 'Added the interactive DLSS 5 Visual Enhancer Online page (/visual-enhancer) with 7 built-in before/after examples and live upload API integration.', '/en/visual-enhancer', 'Open Visual Enhancer Online'],
+      ['2026-12-22', 'Added the curated DLSS 5 Open-Source Hub & Windows resource directory (/open-source) and focused /visual-enhancer on DLSS 5 Visual Online.', '/en/open-source', 'Open resource hub'],
+      ['2026-12-22', 'Added the interactive DLSS 5 Visual Enhancer Online page (/visual-enhancer) with 7 built-in before/after examples and live upload API integration.', '/en/visual-enhancer', 'Open DLSS 5 Visual Online'],
       ['2026-12-21', 'Added the source-linked DLSS 5 games compatibility tracker (/games) and the side-by-side RTX GPU comparison tool (/compare).', '/en/games', 'Open games tracker'],
       ['2026-10-10', 'GPU evidence pages now expose model-level launch, CUDA, bus-width and board-power facts with source links.', '/en/supported-cards', 'Open supported cards'],
       ['2026-10-10', 'The supported-cards landing page and site-information pages now carry review dates and clear evidence boundaries.', '/en/editorial-policy', 'Read the editorial policy'],
@@ -645,7 +666,8 @@ const updatesCopy: Record<Lang, { title: string; description: string; heading: s
     heading: '更新记录',
     intro: '本页只记录已经发生的实质性变更，不承诺每天更新。',
     items: [
-      ['2026-12-22', '新增 DLSS 5 视觉增强器在线版（/visual-enhancer），内置 7 组互动前后对比示例并支持上传图片增强接口。', '/zh-CN/visual-enhancer', '打开在线视觉增强器'],
+      ['2026-12-22', '新增 DLSS 5 开源生态与 Windows 资源下载中心（/open-source），并将 /visual-enhancer 聚焦至 DLSS 5 Visual Online 主词。', '/zh-CN/open-source', '打开开源资源中心'],
+      ['2026-12-22', '新增 DLSS 5 视觉增强器在线版（/visual-enhancer），内置 7 组互动前后对比示例并支持上传图片增强接口。', '/zh-CN/visual-enhancer', '打开 DLSS 5 Visual Online'],
       ['2026-12-21', '新增附官方来源与日期的 DLSS 5 游戏兼容性追踪表（/games）及 RTX 显卡并排对比工具（/compare）。', '/zh-CN/games', '打开游戏追踪表'],
       ['2026-10-10', '显卡证据页现在展示型号级发布时间、CUDA、位宽和板卡功耗，并附上来源链接。', '/zh-CN/supported-cards', '查看支持显卡'],
       ['2026-10-10', '支持显卡页和站点信息页加入复审日期，并明确证据边界。', '/zh-CN/editorial-policy', '阅读编辑政策'],
@@ -658,7 +680,8 @@ const updatesCopy: Record<Lang, { title: string; description: string; heading: s
     heading: '更新紀錄',
     intro: '本頁只記錄已經發生的實質變更，不承諾每日更新。',
     items: [
-      ['2026-12-22', '新增 DLSS 5 視覺增強器線上版（/visual-enhancer），內建 7 組互動前後對比範例並支援上傳圖片增強介面。', '/zh-TW/visual-enhancer', '開啟線上視覺增強器'],
+      ['2026-12-22', '新增 DLSS 5 開源生態與 Windows 資源下載中心（/open-source），並將 /visual-enhancer 聚焦至 DLSS 5 Visual Online 主詞。', '/zh-TW/open-source', '開啟開源資源中心'],
+      ['2026-12-22', '新增 DLSS 5 視覺增強器線上版（/visual-enhancer），內建 7 組互動前後對比範例並支援上傳圖片增強介面。', '/zh-TW/visual-enhancer', '開啟 DLSS 5 Visual Online'],
       ['2026-12-21', '新增附官方來源與日期的 DLSS 5 遊戲相容性追蹤表（/games）及 RTX 顯示卡並排比較工具（/compare）。', '/zh-TW/games', '開啟遊戲追蹤表'],
       ['2026-10-10', '顯示卡證據頁現在展示型號級發布時間、CUDA、位寬與板卡功耗，並附上來源連結。', '/zh-TW/supported-cards', '查看支援顯示卡'],
       ['2026-10-10', '支援顯示卡頁與站點資訊頁加入複審日期，並明確標示證據邊界。', '/zh-TW/editorial-policy', '閱讀編輯政策'],
@@ -877,19 +900,39 @@ for (const lang of Object.keys(copy) as Lang[]) {
     ],
   }));
   const enhancerRoute = `${homeRoute}/visual-enhancer`;
-  const enhancerHeading = lang === 'en' ? 'DLSS 5 Visual Enhancer Online' : lang === 'zh-TW' ? 'DLSS 5 視覺增強器線上版' : 'DLSS 5 视觉增强器在线版';
-  const enhancerTitle = `${enhancerHeading} | Neural Architect`;
-  const enhancerDescription = lang === 'en'
-    ? 'Try 7 interactive DLSS 5-inspired style-conversion & visual-enhancement comparisons directly in your browser, or upload your own JPEG/PNG/WebP image (up to 1536 px) to enhance, compare and download.'
+  const enhancerHeading = lang === 'en' ? 'DLSS 5 Visual Online' : lang === 'zh-TW' ? 'DLSS 5 Visual Online 線上視覺增強器' : 'DLSS 5 Visual Online 在线视觉增强器';
+  const enhancerTitle = lang === 'en'
+    ? 'DLSS 5 Visual Online — Free Enhancer & Style Converter | Neural Architect'
     : lang === 'zh-TW'
-      ? '在瀏覽器中直接體驗 7 組 DLSS 5 風格轉換與畫質增強對比滑桿，或上傳自己的 JPEG/PNG/WebP 圖片（最長邊 1536 px）直接增強、對比與下載。'
-      : '在浏览器中直接体验 7 组 DLSS 5 风格转换与画质增强对比滑块，或上传自己的 JPEG/PNG/WebP 图片（最长边 1536 px）直接增强、对比与下载。';
+      ? 'DLSS 5 Visual Online 線上視覺增強器 — 免費範例與即時對比 | Neural Architect'
+      : 'DLSS 5 Visual Online 在线视觉增强器 — 免费示例与实时对比 | Neural Architect';
+  const enhancerDescription = lang === 'en'
+    ? 'Use DLSS 5 Visual Online directly in your browser: 7 interactive style-conversion & visual-enhancement comparisons plus upload, enhance (up to 1536 px), compare and download.'
+    : lang === 'zh-TW'
+      ? '直接在瀏覽器使用 DLSS 5 Visual Online：內建 7 組風格轉換與畫質增強對比滑桿，支援上傳圖片（最長邊 1536 px）增強、對比與下載。'
+      : '直接在浏览器使用 DLSS 5 Visual Online：内置 7 组风格转换与画质增强对比滑块，支持上传图片（最长边 1536 px）增强、对比与下载。';
   writeRoute(enhancerRoute, documentFor(enhancerRoute, lang, enhancerTitle, enhancerDescription, visualEnhancerBody(lang), 'website', {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'WebApplication', name: enhancerHeading, description: enhancerDescription, url: `${baseUrl}${enhancerRoute}`, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': brandOrganization['@id'] } },
       { '@type': 'FAQPage', mainEntity: getVisualEnhancerFaq(lang).map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
       breadcrumbNode(lang, [[crumbLabel(lang, 'home'), ''], [crumbLabel(lang, 'visualEnhancer'), '/visual-enhancer']]),
+    ],
+  }));
+  const osRoute = `${homeRoute}/open-source`;
+  const osHeading = lang === 'en' ? 'DLSS 5 Open-Source Hub & Windows Downloads' : lang === 'zh-TW' ? 'DLSS 5 開源生態與 Windows 資源下載中心' : 'DLSS 5 开源生态与 Windows 资源下载中心';
+  const osTitle = `${osHeading} | Neural Architect`;
+  const osDescription = lang === 'en'
+    ? `Curated index of ${OPEN_SOURCE_PROJECTS.length} DLSS 5-related open-source projects across real-time game/video frameworks, standalone PyTorch/Vulkan/ONNX/MLX inference, Tauri desktop apps and verified upstream Windows releases.`
+    : lang === 'zh-TW'
+      ? `精選收錄 ${OPEN_SOURCE_PROJECTS.length} 個 DLSS 5 相關開源專案：涵蓋即時遊戲與影片框架、獨立模型推論（PyTorch/Vulkan/ONNX/MLX）、Tauri 桌面應用與上游 Windows 下載連結，並標註授權與合規邊界。`
+      : `精选收录 ${OPEN_SOURCE_PROJECTS.length} 个 DLSS 5 相关开源项目：涵盖实时游戏与视频框架、独立模型推理（PyTorch/Vulkan/ONNX/MLX）、Tauri 桌面应用与上游 Windows 下载入口，并明确授权与合规边界。`;
+  writeRoute(osRoute, documentFor(osRoute, lang, osTitle, osDescription, openSourceBody(lang), 'website', {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'CollectionPage', name: osHeading, description: osDescription, url: `${baseUrl}${osRoute}`, dateModified: OPEN_SOURCE_REVIEWED_DATE, publisher: { '@id': brandOrganization['@id'] } },
+      { '@type': 'FAQPage', mainEntity: getOpenSourceFaq(lang).map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
+      breadcrumbNode(lang, [[crumbLabel(lang, 'home'), ''], [crumbLabel(lang, 'openSource'), '/open-source']]),
     ],
   }));
   const blogRoute = `${homeRoute}/blog`;
@@ -976,7 +1019,7 @@ writeRoute('/', documentFor('/', 'en', rootCopy.title, rootCopy.description, hom
 function sitemapXml(): string {
   const date = '2026-10-10';
   const updatedDate = '2026-12-22';
-  const suffixes = ['', '/studio', '/supported-cards', '/games', '/compare', '/visual-enhancer', '/blog', '/updates', ...articleSlugs.map(slug => `/blog/${slug}`), ...gpuEntries.map(gpu => `/gpu/${gpu.id}`), ...TRUST_PAGE_SLUGS.map(slug => `/${slug}`)];
+  const suffixes = ['', '/studio', '/supported-cards', '/games', '/compare', '/visual-enhancer', '/open-source', '/blog', '/updates', ...articleSlugs.map(slug => `/blog/${slug}`), ...gpuEntries.map(gpu => `/gpu/${gpu.id}`), ...TRUST_PAGE_SLUGS.map(slug => `/${slug}`)];
   // 文章用自己 frontmatter 的复审日期，别和页面里的 dateModified 打架。
   const articleReviewed = new Map(articleSlugs.map(slug => [`/blog/${slug}`, parseFrontmatter(readFileSync(join(root, 'src/content', `${slug}.md`), 'utf8')).meta.reviewed || date]));
   const escapeXml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
@@ -984,11 +1027,11 @@ function sitemapXml(): string {
   for (const suffix of suffixes) {
     for (const lang of Object.keys(copy) as Lang[]) {
       const path = `/${lang}${suffix}`;
-      const lastmod = suffix === '/games' ? GAMES_CHECKED_DATE : suffix === '/visual-enhancer' || suffix === '/updates' ? updatedDate : (suffix === '/compare' || suffix === '/supported-cards') ? '2026-12-21' : articleReviewed.get(suffix) || date;
+      const lastmod = suffix === '/games' ? GAMES_CHECKED_DATE : suffix === '/visual-enhancer' || suffix === '/open-source' || suffix === '/updates' || suffix === '' ? updatedDate : (suffix === '/compare' || suffix === '/supported-cards') ? '2026-12-21' : articleReviewed.get(suffix) || date;
       const alternates = (Object.keys(copy) as Lang[]).map(code => `    <xhtml:link rel="alternate" hreflang="${code}" href="${baseUrl}/${code}${suffix}" />`).join('\n');
       // 站点信息页不常改，别跟着首页写 daily —— 编辑政策页承诺过 lastmod 与页面一致，口径也得跟着。
       const changefreq = suffix.startsWith('/blog/') ? 'weekly' : (TRUST_PAGE_SLUGS as readonly string[]).includes(suffix.slice(1)) ? 'monthly' : 'daily';
-      const priority = suffix === '' ? '1.0' : (suffix === '/supported-cards' || suffix === '/games' || suffix === '/visual-enhancer') ? '0.9' : (TRUST_PAGE_SLUGS as readonly string[]).includes(suffix.slice(1)) ? '0.5' : '0.8';
+      const priority = suffix === '' ? '1.0' : (suffix === '/supported-cards' || suffix === '/games' || suffix === '/visual-enhancer' || suffix === '/open-source') ? '0.9' : (TRUST_PAGE_SLUGS as readonly string[]).includes(suffix.slice(1)) ? '0.5' : '0.8';
       urls.push(`  <url>\n    <loc>${escapeXml(`${baseUrl}${path}`)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n${alternates}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}/en${suffix}" />\n  </url>`);
     }
   }

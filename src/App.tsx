@@ -17,6 +17,7 @@ import Studio from './pages/Studio';
 import Games from './pages/Games';
 import CompareGpus from './pages/CompareGpus';
 import VisualEnhancer from './pages/VisualEnhancer';
+import OpenSource from './pages/OpenSource';
 import BlogList from './pages/BlogList';
 import BlogPost from './pages/BlogPost';
 import SiteInfo from './pages/SiteInfo';
@@ -44,6 +45,7 @@ export default function App() {
             <Route path="games" element={<Games />} />
             <Route path="compare" element={<CompareGpus />} />
             <Route path="visual-enhancer" element={<VisualEnhancer />} />
+            <Route path="open-source" element={<OpenSource />} />
           </Route>
           <Route path="*" element={<LanguageRedirect />} />
         </Routes>
@@ -201,7 +203,8 @@ function Header({ lang }: { lang: string }) {
             <Link to={`/${lang}`} className="hover:text-primary transition-colors duration-300">{t('nav.home')}</Link>
           )}
           {!isHome && <Link to={`/${lang}/supported-cards`} className="hover:text-primary transition-colors duration-300">{t('nav.checker')}</Link>}
-          <Link to={`/${lang}/visual-enhancer`} className="text-primary font-semibold hover:opacity-80 transition-opacity duration-300">{lang === 'zh-TW' || lang === 'zh-HK' ? '線上增強器' : lang.startsWith('zh') ? '在线增强器' : 'Visual Online'}</Link>
+          <Link to={`/${lang}/visual-enhancer`} className="text-primary font-semibold hover:opacity-80 transition-opacity duration-300">{lang === 'zh-TW' || lang === 'zh-HK' ? 'Visual Online' : lang.startsWith('zh') ? 'Visual Online' : 'Visual Online'}</Link>
+          <Link to={`/${lang}/open-source`} className="hover:text-primary transition-colors duration-300">{lang === 'zh-TW' || lang === 'zh-HK' ? '開源資源' : lang.startsWith('zh') ? '开源资源' : 'Open Source'}</Link>
           <Link to={`/${lang}/compare`} className="hover:text-primary transition-colors duration-300">{lang === 'zh-TW' || lang === 'zh-HK' ? '比較顯示卡' : lang.startsWith('zh') ? '对比显卡' : 'Compare'}</Link>
           <Link to={`/${lang}/blog`} className="hover:text-primary transition-colors duration-300">{t('nav.blog')}</Link>
           <Link to={`/${lang}/games`} className="hover:text-primary transition-colors duration-300">{t('nav.games')}</Link>
@@ -247,7 +250,8 @@ function Header({ lang }: { lang: string }) {
         <div className="md:hidden absolute top-16 left-0 w-full bg-[#131313]/95 backdrop-blur-xl border-b border-white/10 flex flex-col p-6 gap-4 font-headline text-sm font-medium shadow-2xl animate-in slide-in-from-top-2">
           <Link to={`/${lang}`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{t('nav.home')}</Link>
           <Link to={`/${lang}/supported-cards`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{t('nav.checker')}</Link>
-          <Link to={`/${lang}/visual-enhancer`} onClick={() => setIsMobileMenuOpen(false)} className="text-primary font-semibold py-2">{lang === 'zh-TW' || lang === 'zh-HK' ? '線上增強器' : lang.startsWith('zh') ? '在线增强器' : 'Visual Online'}</Link>
+          <Link to={`/${lang}/visual-enhancer`} onClick={() => setIsMobileMenuOpen(false)} className="text-primary font-semibold py-2">DLSS 5 Visual Online</Link>
+          <Link to={`/${lang}/open-source`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{lang === 'zh-TW' || lang === 'zh-HK' ? '開源資源中心' : lang.startsWith('zh') ? '开源资源中心' : 'Open-Source Hub'}</Link>
           <Link to={`/${lang}/compare`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{lang === 'zh-TW' || lang === 'zh-HK' ? '比較顯示卡' : lang.startsWith('zh') ? '对比显卡' : 'Compare'}</Link>
           <Link to={`/${lang}/blog`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{t('nav.blog')}</Link>
           <Link to={`/${lang}/games`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{t('nav.games')}</Link>
@@ -263,7 +267,8 @@ function Footer({ lang }: { lang: string }) {
   const links: Array<[string, string]> = [
     [isEnglish ? 'GPU checker' : isTraditional ? 'GPU 檢查器' : 'GPU 检测器', `/${lang}`],
     [isEnglish ? 'Supported cards' : isTraditional ? '支援顯示卡' : '支持显卡', `/${lang}/supported-cards`],
-    [isEnglish ? 'Visual Enhancer Online' : isTraditional ? '線上視覺增強器' : '在线视觉增强器', `/${lang}/visual-enhancer`],
+    [isEnglish ? 'DLSS 5 Visual Online' : isTraditional ? 'DLSS 5 Visual Online' : 'DLSS 5 Visual Online', `/${lang}/visual-enhancer`],
+    [isEnglish ? 'Open-Source Hub' : isTraditional ? '開源資源中心' : '开源资源中心', `/${lang}/open-source`],
     [isEnglish ? 'Compare GPUs' : isTraditional ? '比較顯示卡' : '对比显卡', `/${lang}/compare`],
     [isEnglish ? 'Games tracker' : isTraditional ? '遊戲追蹤表' : '游戏追踪表', `/${lang}/games`],
     [isEnglish ? 'Studio requirements' : isTraditional ? 'Studio 要求' : 'Studio 要求', `/${lang}/studio`],

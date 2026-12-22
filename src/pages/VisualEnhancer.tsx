@@ -313,16 +313,20 @@ export default function VisualEnhancer() {
   };
 
   const heading = isEn
-    ? 'DLSS 5 Visual Enhancer Online'
+    ? 'DLSS 5 Visual Online'
     : isTw
-      ? 'DLSS 5 視覺增強器線上版'
-      : 'DLSS 5 视觉增强器在线版';
-  const title = `${heading} | Neural Architect`;
+      ? 'DLSS 5 Visual Online 線上視覺增強器'
+      : 'DLSS 5 Visual Online 在线视觉增强器';
+  const title = isEn
+    ? 'DLSS 5 Visual Online — Free Enhancer & Style Converter | Neural Architect'
+    : isTw
+      ? 'DLSS 5 Visual Online 線上視覺增強器 — 免費範例與即時對比 | Neural Architect'
+      : 'DLSS 5 Visual Online 在线视觉增强器 — 免费示例与实时对比 | Neural Architect';
   const description = isEn
-    ? 'Try 7 interactive DLSS 5-inspired style-conversion & visual-enhancement comparisons directly in your browser, or upload your own JPEG/PNG/WebP image (up to 1536 px) to enhance, compare and download.'
+    ? 'Use DLSS 5 Visual Online directly in your browser: 7 interactive style-conversion & visual-enhancement comparisons plus upload, enhance (up to 1536 px), compare and download.'
     : isTw
-      ? '在瀏覽器中直接體驗 7 組 DLSS 5 風格轉換與畫質增強對比滑桿，或上傳自己的 JPEG/PNG/WebP 圖片（最長邊 1536 px）直接增強、對比與下載。'
-      : '在浏览器中直接体验 7 组 DLSS 5 风格转换与画质增强对比滑块，或上传自己的 JPEG/PNG/WebP 图片（最长边 1536 px）直接增强、对比与下载。';
+      ? '直接在瀏覽器使用 DLSS 5 Visual Online：內建 7 組風格轉換與畫質增強對比滑桿，支援上傳圖片（最長邊 1536 px）增強、對比與下載。'
+      : '直接在浏览器使用 DLSS 5 Visual Online：内置 7 组风格转换与画质增强对比滑块，支持上传图片（最长边 1536 px）增强、对比与下载。';
 
   const faqs = getVisualEnhancerFaq(locale);
   const busy = phase === 'uploading' || phase === 'queued' || phase === 'running';
@@ -371,7 +375,7 @@ export default function VisualEnhancer() {
                 '@type': 'BreadcrumbList',
                 itemListElement: [
                   { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : isTw ? '首頁' : '首页', item: `${canonicalHost}/${locale}` },
-                  { '@type': 'ListItem', position: 2, name: isEn ? 'Visual Enhancer Online' : isTw ? '線上視覺增強器' : '在线视觉增强器', item: `${canonicalHost}/${locale}/visual-enhancer` },
+                  { '@type': 'ListItem', position: 2, name: isEn ? 'DLSS 5 Visual Online' : isTw ? 'DLSS 5 Visual Online' : 'DLSS 5 Visual Online', item: `${canonicalHost}/${locale}/visual-enhancer` },
                 ],
               },
             ],
@@ -383,7 +387,7 @@ export default function VisualEnhancer() {
         <nav aria-label={isEn ? 'Breadcrumb' : isTw ? '麵包屑' : '面包屑'} className="text-sm text-on-surface-variant">
           <Link className="text-primary underline" to={`/${lang}`}>{isEn ? 'Home' : isTw ? '首頁' : '首页'}</Link>
           <span className="px-2">/</span>
-          <span>{isEn ? 'Visual Enhancer Online' : isTw ? '線上視覺增強器' : '在线视觉增强器'}</span>
+          <span>DLSS 5 Visual Online</span>
         </nav>
 
         <header className="max-w-3xl space-y-4">
@@ -756,6 +760,7 @@ export default function VisualEnhancer() {
         </section>
 
         <nav className="flex flex-wrap gap-4 text-sm" aria-label={isEn ? 'Related pages' : isTw ? '相關頁面' : '相关页面'}>
+          <Link className="text-primary underline" to={`/${lang}/open-source`}>{isEn ? 'Open-source Windows hub' : isTw ? '開源資源中心' : '开源资源中心'}</Link>
           <Link className="text-primary underline" to={`/${lang}/supported-cards`}>{isEn ? 'Supported GPUs matrix' : isTw ? '支援顯示卡矩陣' : '支持显卡矩阵'}</Link>
           <Link className="text-primary underline" to={`/${lang}/compare`}>{isEn ? 'Compare RTX GPUs' : isTw ? '比較 RTX 顯示卡' : '对比 RTX 显卡'}</Link>
           <Link className="text-primary underline" to={`/${lang}/games`}>{isEn ? 'DLSS 5 games tracker' : isTw ? 'DLSS 5 遊戲追蹤表' : 'DLSS 5 游戏追踪表'}</Link>
