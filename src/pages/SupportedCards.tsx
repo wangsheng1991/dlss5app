@@ -322,6 +322,8 @@ export default function SupportedCards() {
 
         <nav className="flex flex-wrap gap-4 text-sm" aria-label={isChinese ? (isTraditional ? '相關頁面' : '相关页面') : 'Related pages'}>
           <Link className="text-primary underline" to={`/${lang}`}>{isChinese ? '返回检测器首页' : 'Back to the GPU checker'}</Link>
+          <Link className="text-primary underline font-semibold" to={`/${lang}/visual-enhancer`}>DLSS 5 Visual Online</Link>
+          <Link className="text-primary underline" to={`/${lang}/open-source`}>{isChinese ? (isTraditional ? '開源資源中心' : '开源资源中心') : 'DLSS 5 Open-Source Windows Hub'}</Link>
           <Link className="text-primary underline" to={`/${lang}/games`}>{isChinese ? (isTraditional ? 'DLSS 5 遊戲追蹤表' : 'DLSS 5 游戏追踪表') : 'DLSS 5 games tracker'}</Link>
           <Link className="text-primary underline" to={`/${lang}/compare`}>{isChinese ? (isTraditional ? '並排比較 RTX 顯示卡' : '并排对比 RTX 显卡') : 'Compare RTX GPUs'}</Link>
           <Link className="text-primary underline" to={`/${lang}/blog`}>{isChinese ? '阅读 DLSS 5 技术指南' : 'Read DLSS 5 technical guides'}</Link>

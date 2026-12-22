@@ -145,6 +145,10 @@ export default function GpuDetail() {
 
       <div className="mt-8 flex flex-wrap gap-4">
         <Link className="text-primary underline" to={`/${lang}`}>← {copy.back}</Link>
+        <Link className="text-primary underline font-semibold" to={`/${lang}/visual-enhancer`}>DLSS 5 Visual Online</Link>
+        <Link className="text-primary underline" to={`/${lang}/open-source`}>{lang === 'zh-TW' ? '開源資源中心' : lang.startsWith('zh') ? '开源资源中心' : 'DLSS 5 Open-Source Windows Hub'}</Link>
+        <Link className="text-primary underline" to={`/${lang}/games`}>{lang === 'zh-TW' ? '遊戲追蹤表' : lang.startsWith('zh') ? '游戏追踪表' : 'DLSS 5 games tracker'}</Link>
+        <Link className="text-primary underline" to={`/${lang}/compare`}>{lang === 'zh-TW' ? '顯示卡比較' : lang.startsWith('zh') ? '显卡对比' : 'Compare RTX GPUs'}</Link>
         <Link className="text-primary underline" to={`/${lang}/studio`}>{copy.studioLink}</Link>
         <Link className="text-primary underline" to={`/${lang}/blog`}>{copy.guidesLink}</Link>
         <a className="text-primary underline" href={`https://www.dlss5nvidia.com${toolHref}`}>{toolLabel}</a>

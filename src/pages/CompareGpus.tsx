@@ -408,6 +408,8 @@ export default function CompareGpus() {
         </section>
 
         <nav className="flex flex-wrap gap-4 text-sm" aria-label={isEn ? 'Related pages' : isTw ? '相關頁面' : '相关页面'}>
+          <Link className="text-primary underline font-semibold" to={`/${lang}/visual-enhancer`}>DLSS 5 Visual Online</Link>
+          <Link className="text-primary underline" to={`/${lang}/open-source`}>{isEn ? 'DLSS 5 Open-Source Windows Hub' : isTw ? '開源資源中心' : '开源资源中心'}</Link>
           <Link className="text-primary underline" to={`/${lang}/supported-cards`}>{isEn ? 'All 31 GPUs matrix' : isTw ? '全部 31 張顯示卡' : '全部 31 张显卡'}</Link>
           <Link className="text-primary underline" to={`/${lang}/games`}>{isEn ? 'DLSS 5 games tracker' : isTw ? 'DLSS 5 遊戲追蹤表' : 'DLSS 5 游戏追踪表'}</Link>
           <Link className="text-primary underline" to={`/${lang}/studio`}>{isEn ? 'Studio requirements' : isTw ? 'Studio 要求' : 'Studio 要求'}</Link>

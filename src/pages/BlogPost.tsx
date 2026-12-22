@@ -153,10 +153,10 @@ export default function BlogPost() {
             "@graph": [
               {
                 "@type": "Organization",
-                "@id": "https://www.dlss5nvidia.com/#organization",
-                "name": "DLSS 5 NVIDIA Independent Showcase",
-                "url": "https://www.dlss5nvidia.com/",
-                "sameAs": ["https://www.dlss5nvidia.com/", "https://www.dlss5.app/"]
+                "@id": "https://www.dlss5.app/#organization",
+                "name": "DLSS 5 GPU Evidence Checker",
+                "url": "https://www.dlss5.app/",
+                "sameAs": ["https://www.dlss5.app/"]
               },
               {
                 "@type": "Article",
@@ -164,8 +164,8 @@ export default function BlogPost() {
                 "image": metadata.og_image ? [metadata.og_image] : [],
                 "datePublished": metadata.date ? new Date(metadata.date).toISOString() : undefined,
                 "dateModified": new Date(metadata.reviewed || metadata.date || Date.now()).toISOString(),
-                "author": [{ "@type": "Organization", "@id": "https://www.dlss5nvidia.com/#organization" }],
-                "publisher": { "@id": "https://www.dlss5nvidia.com/#organization" }
+                "author": [{ "@type": "Organization", "@id": "https://www.dlss5.app/#organization" }],
+                "publisher": { "@id": "https://www.dlss5.app/#organization" }
               }
             ]
           })}
@@ -270,16 +270,22 @@ export default function BlogPost() {
       <div className="fixed bottom-0 left-0 w-full bg-[#131313]/95 backdrop-blur-xl border-t border-primary/20 p-4 z-50 shadow-[0_-20px_40px_rgba(0,0,0,0.5)]">
         <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm font-headline font-bold text-white text-center sm:text-left">
-            {isZh ? '想看看没有 AI slop 的图片增强效果？' : 'Want to see image enhancement without AI slop?'}
+            {isZh ? '免安装直接在浏览器体验图像增强与风格转换对比' : 'Try interactive visual enhancement & style conversion in your browser'}
           </p>
-          <a 
-            href="https://www.dlss5nvidia.com/download"
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="primary-gradient text-on-primary font-headline font-bold px-6 py-2.5 rounded-full text-sm whitespace-nowrap hover:shadow-[0_0_20px_rgba(75,226,119,0.4)] transition-all active:scale-95"
-          >
-            {isZh ? '试试我们的工具 →' : 'Try Our Tool →'}
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to={`/${currentLang}/open-source`}
+              className="border border-outline-variant/40 text-white font-headline font-semibold px-4 py-2 rounded-full text-xs whitespace-nowrap hover:border-primary/50 transition-colors"
+            >
+              {isZh ? '开源与 Windows 下载' : 'Open-Source Hub'}
+            </Link>
+            <Link
+              to={`/${currentLang}/visual-enhancer`}
+              className="primary-gradient text-on-primary font-headline font-bold px-6 py-2.5 rounded-full text-sm whitespace-nowrap hover:shadow-[0_0_20px_rgba(75,226,119,0.4)] transition-all active:scale-95"
+            >
+              DLSS 5 Visual Online →
+            </Link>
+          </div>
         </div>
       </div>
     </article>
