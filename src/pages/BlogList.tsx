@@ -9,6 +9,76 @@ const toTraditionalChinese = OpenCC.Converter({ from: 'cn', to: 'tw' });
 
 export const blogPosts = [
   {
+    slug: 'optiscaler-dlss-5-guide',
+    title: {
+      en: 'OptiScaler & DLSS 5 Guide: Upscaling Proxy, Motion Vectors & Limits',
+      zh: 'OptiScaler 与 DLSS 5 指南：超分代理、运动向量与使用边界'
+    },
+    description: {
+      en: 'How OptiScaler and its OptiScaler_DLSSNR fork bridge DLSS, FSR and XeSS in compatible games, plus anti-cheat rules, license boundaries and browser alternatives.',
+      zh: '详解 OptiScaler 及 OptiScaler_DLSSNR 分支如何利用游戏运动向量与深度信息桥接超分与补帧，并明确联机反作弊与授权边界。'
+    },
+    date: '2026-12-22',
+    image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1600',
+    featured: true
+  },
+  {
+    slug: 'veyra-nrvideo-real-time-enhancement-guide',
+    title: {
+      en: 'Veyra-NRVideo Guide: Real-Time Capture & Video Enhancement',
+      zh: 'Veyra-NRVideo 指南：主机采集卡、视频与串流实时画质增强'
+    },
+    description: {
+      en: 'Overview of Veyra-NRVideo (Likely7/Veyra-NRVideo), its DirectX 12 video and console capture enhancement pipeline, honest license limits and browser alternatives.',
+      zh: '介绍开源项目 Veyra-NRVideo（Likely7/Veyra-NRVideo）的 DirectX 12 视频、主机采集卡与串流实时增强管线，以及授权边界与在线替代入口。'
+    },
+    date: '2026-12-22',
+    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1600',
+    featured: false
+  },
+  {
+    slug: 'magpie-dlss-5-window-scaling-guide',
+    title: {
+      en: 'Magpie & Experimental DLSS 5 Window Scaling Guide',
+      zh: 'Magpie 与 DLSS 5 窗口实时增强指南：Lossless Scaling 开源对标'
+    },
+    description: {
+      en: 'How Blinue/Magpie and experimental community forks explore real-time window upscaling and neural rendering on Windows 10/11 as an open Lossless Scaling alternative.',
+      zh: '详解 Blinue/Magpie 及社区实验分支如何在 Windows 10/11 上探索游戏窗口实时增强与补帧，直接对标 Lossless Scaling。'
+    },
+    date: '2026-12-22',
+    image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=1600',
+    featured: false
+  },
+  {
+    slug: 'dlss5-pytorch-neural-rendering-guide',
+    title: {
+      en: 'DLSS5-Pytorch (dlssnr-pytorch) Guide: Model Research & Boundaries',
+      zh: 'DLSS5-Pytorch（dlssnr-pytorch）指南：网络复现、二次开发与授权边界'
+    },
+    description: {
+      en: 'How mauri870/dlssnr-pytorch reproduces DLSS Neural Rendering architecture in PyTorch for research, custom modifications and licensing boundaries.',
+      zh: '解析 mauri870/dlssnr-pytorch 如何用 PyTorch 复现 DLSS 神经渲染网络结构，适合模型研究与二次开发，并明确权重授权边界。'
+    },
+    date: '2026-12-22',
+    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=1600',
+    featured: false
+  },
+  {
+    slug: 'dlssnr-amd-vulkan-inference-guide',
+    title: {
+      en: 'DLSSNR-AMD Guide: Vulkan Inference on Radeon GPUs & Evidence',
+      zh: 'DLSSNR-AMD 指南：AMD Radeon Vulkan 高速推理与实测口径'
+    },
+    description: {
+      en: "Overview of danielblnc/DLSS-NR-on-AMD bringing DLSS-NR inference to RDNA2/3/4 GPUs, clearly labeling the author's 3.27 ms RX 9070 XT report and license boundaries.",
+      zh: '介绍开源项目 danielblnc/DLSS-NR-on-AMD 如何在 AMD RDNA2/3/4 上运行高速 Vulkan 推理，明确标注作者实测 RX 9070 XT 3.27ms 口径与授权边界。'
+    },
+    date: '2026-12-22',
+    image: 'https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&q=80&w=1600',
+    featured: false
+  },
+  {
     slug: 'dlss-5-architecture-explained-blackwell-neural-rendering',
     title: {
       en: "DLSS 5 Architecture Explained: How Blackwell Powers Neural Rendering",
@@ -20,7 +90,7 @@ export const blogPosts = [
     },
     date: '2026-04-13',
     image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1600',
-    featured: true
+    featured: false
   },
   {
     slug: 'what-is-dlss-5-neural-rendering-guide',

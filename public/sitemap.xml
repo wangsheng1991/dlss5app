@@ -422,6 +422,36 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/blog/dlss5-artistic-vision-debate-honest-assessment" />
   </url>
   <url>
+    <loc>https://www.dlss5.app/en/blog/dlss5-pytorch-neural-rendering-guide</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/blog/dlss5-pytorch-neural-rendering-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/blog/dlss5-pytorch-neural-rendering-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/blog/dlss5-pytorch-neural-rendering-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/blog/dlss5-pytorch-neural-rendering-guide" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-CN/blog/dlss5-pytorch-neural-rendering-guide</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/blog/dlss5-pytorch-neural-rendering-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/blog/dlss5-pytorch-neural-rendering-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/blog/dlss5-pytorch-neural-rendering-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/blog/dlss5-pytorch-neural-rendering-guide" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-TW/blog/dlss5-pytorch-neural-rendering-guide</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/blog/dlss5-pytorch-neural-rendering-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/blog/dlss5-pytorch-neural-rendering-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/blog/dlss5-pytorch-neural-rendering-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/blog/dlss5-pytorch-neural-rendering-guide" />
+  </url>
+  <url>
     <loc>https://www.dlss5.app/en/blog/dlss5-vs-dlss4-vs-fsr4-comparison-2026</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -450,6 +480,126 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/blog/dlss5-vs-dlss4-vs-fsr4-comparison-2026" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/blog/dlss5-vs-dlss4-vs-fsr4-comparison-2026" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/blog/dlss5-vs-dlss4-vs-fsr4-comparison-2026" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/en/blog/dlssnr-amd-vulkan-inference-guide</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/blog/dlssnr-amd-vulkan-inference-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/blog/dlssnr-amd-vulkan-inference-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/blog/dlssnr-amd-vulkan-inference-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/blog/dlssnr-amd-vulkan-inference-guide" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-CN/blog/dlssnr-amd-vulkan-inference-guide</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/blog/dlssnr-amd-vulkan-inference-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/blog/dlssnr-amd-vulkan-inference-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/blog/dlssnr-amd-vulkan-inference-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/blog/dlssnr-amd-vulkan-inference-guide" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-TW/blog/dlssnr-amd-vulkan-inference-guide</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/blog/dlssnr-amd-vulkan-inference-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/blog/dlssnr-amd-vulkan-inference-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/blog/dlssnr-amd-vulkan-inference-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/blog/dlssnr-amd-vulkan-inference-guide" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/en/blog/magpie-dlss-5-window-scaling-guide</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/blog/magpie-dlss-5-window-scaling-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/blog/magpie-dlss-5-window-scaling-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/blog/magpie-dlss-5-window-scaling-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/blog/magpie-dlss-5-window-scaling-guide" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-CN/blog/magpie-dlss-5-window-scaling-guide</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/blog/magpie-dlss-5-window-scaling-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/blog/magpie-dlss-5-window-scaling-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/blog/magpie-dlss-5-window-scaling-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/blog/magpie-dlss-5-window-scaling-guide" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-TW/blog/magpie-dlss-5-window-scaling-guide</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/blog/magpie-dlss-5-window-scaling-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/blog/magpie-dlss-5-window-scaling-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/blog/magpie-dlss-5-window-scaling-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/blog/magpie-dlss-5-window-scaling-guide" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/en/blog/optiscaler-dlss-5-guide</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/blog/optiscaler-dlss-5-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/blog/optiscaler-dlss-5-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/blog/optiscaler-dlss-5-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/blog/optiscaler-dlss-5-guide" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-CN/blog/optiscaler-dlss-5-guide</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/blog/optiscaler-dlss-5-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/blog/optiscaler-dlss-5-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/blog/optiscaler-dlss-5-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/blog/optiscaler-dlss-5-guide" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-TW/blog/optiscaler-dlss-5-guide</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/blog/optiscaler-dlss-5-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/blog/optiscaler-dlss-5-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/blog/optiscaler-dlss-5-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/blog/optiscaler-dlss-5-guide" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/en/blog/veyra-nrvideo-real-time-enhancement-guide</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/blog/veyra-nrvideo-real-time-enhancement-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/blog/veyra-nrvideo-real-time-enhancement-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/blog/veyra-nrvideo-real-time-enhancement-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/blog/veyra-nrvideo-real-time-enhancement-guide" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-CN/blog/veyra-nrvideo-real-time-enhancement-guide</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/blog/veyra-nrvideo-real-time-enhancement-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/blog/veyra-nrvideo-real-time-enhancement-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/blog/veyra-nrvideo-real-time-enhancement-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/blog/veyra-nrvideo-real-time-enhancement-guide" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-TW/blog/veyra-nrvideo-real-time-enhancement-guide</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/blog/veyra-nrvideo-real-time-enhancement-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/blog/veyra-nrvideo-real-time-enhancement-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/blog/veyra-nrvideo-real-time-enhancement-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/blog/veyra-nrvideo-real-time-enhancement-guide" />
   </url>
   <url>
     <loc>https://www.dlss5.app/en/blog/what-is-dlss-5-neural-rendering-guide</loc>
