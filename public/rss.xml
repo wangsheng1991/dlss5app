@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>DLSS 5 App — Visual Online &amp; Open-Source Hub</title>
+    <link>https://www.dlss5.app/en</link>
+    <description>Latest technical guides, open-source DLSS 5 ecosystem breakdowns, GPU compatibility notes and Visual Online updates.</description>
+    <language>en</language>
+    <atom:link href="https://www.dlss5.app/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>DLSS5-Pytorch (dlssnr-pytorch) Guide: Model Research &amp; Boundaries</title>
+      <link>https://www.dlss5.app/en/blog/dlss5-pytorch-neural-rendering-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/en/blog/dlss5-pytorch-neural-rendering-guide</guid>
+      <description>How mauri870/dlssnr-pytorch reproduces DLSS Neural Rendering architecture in PyTorch for research, custom modifications and licensing boundaries.</description>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>DLSSNR-AMD Guide: Vulkan Inference on Radeon GPUs &amp; Evidence</title>
+      <link>https://www.dlss5.app/en/blog/dlssnr-amd-vulkan-inference-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/en/blog/dlssnr-amd-vulkan-inference-guide</guid>
+      <description>Overview of danielblnc/DLSS-NR-on-AMD bringing DLSS-NR inference to RDNA2/3/4 GPUs, clearly labeling the author's 3.27 ms RX 9070 XT report and license boundaries.</description>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Magpie &amp; Experimental DLSS 5 Window Scaling Guide</title>
+      <link>https://www.dlss5.app/en/blog/magpie-dlss-5-window-scaling-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/en/blog/magpie-dlss-5-window-scaling-guide</guid>
+      <description>How Blinue/Magpie and experimental community forks explore real-time window upscaling and neural rendering on Windows 10/11 as an open Lossless Scaling alternative.</description>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>OptiScaler &amp; DLSS 5 Guide: Upscaling Proxy, Motion Vectors &amp; Limits</title>
+      <link>https://www.dlss5.app/en/blog/optiscaler-dlss-5-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/en/blog/optiscaler-dlss-5-guide</guid>
+      <description>How OptiScaler and its OptiScaler_DLSSNR fork bridge DLSS, FSR and XeSS in compatible games, plus anti-cheat rules, license boundaries and browser alternatives.</description>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Veyra-NRVideo Guide: Real-Time Capture &amp; Video Enhancement</title>
+      <link>https://www.dlss5.app/en/blog/veyra-nrvideo-real-time-enhancement-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/en/blog/veyra-nrvideo-real-time-enhancement-guide</guid>
+      <description>Overview of Veyra-NRVideo (Likely7/Veyra-NRVideo), its DirectX 12 video and console capture enhancement pipeline, honest license limits and browser alternatives.</description>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Free vs Paid AI Image Upscalers in 2026: Real-ESRGAN, Upscayl, Topaz and Browser Tools</title>
+      <link>https://www.dlss5.app/en/blog/best-ai-image-upscaler-2026-comparison</link>
+      <guid isPermaLink="true">https://www.dlss5.app/en/blog/best-ai-image-upscaler-2026-comparison</guid>
+      <description>A tool-by-tool comparison of free, open-source and paid AI upscalers in 2026: what each one costs, where it runs, and which one fits which job.</description>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Can I Run DLSS 5 on My GPU? A Source-Checked Guide</title>
+      <link>https://www.dlss5.app/en/blog/can-i-run-dlss-5-on-my-gpu</link>
+      <guid isPermaLink="true">https://www.dlss5.app/en/blog/can-i-run-dlss-5-on-my-gpu</guid>
+      <description>A source-checked guide to RTX 50 confirmation, RTX 40 uncertainty, older RTX and AMD scope, and the regular Studio path.</description>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Crimson Desert PC Settings for 4K 60fps — and Upscaling Your Screenshots (2026)</title>
+      <link>https://www.dlss5.app/en/blog/crimson-desert-pc-optimization-dlss-fsr-guide-2026</link>
+      <guid isPermaLink="true">https://www.dlss5.app/en/blog/crimson-desert-pc-optimization-dlss-fsr-guide-2026</guid>
+      <description>Crimson Desert settings by GPU tier for 4K 60fps, the Kastone stutter fix, and how to upscale the screenshots you capture with Black Space Engine.</description>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>DLSS 5 Architecture Explained: How Blackwell Powers Neural Rendering</title>
+      <link>https://www.dlss5.app/en/blog/dlss-5-architecture-explained-blackwell-neural-rendering</link>
+      <guid isPermaLink="true">https://www.dlss5.app/en/blog/dlss-5-architecture-explained-blackwell-neural-rendering</guid>
+      <description>A deep dive into the DLSS 5 architecture, explaining why neural rendering requires RTX 50 series Blackwell GPUs, Tensor Cores, and FP8 precision.</description>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>The DLSS 5 Artistic-Vision Debate: What Creators Can Actually Control (2026)</title>
+      <link>https://www.dlss5.app/en/blog/dlss5-artistic-vision-debate-honest-assessment</link>
+      <guid isPermaLink="true">https://www.dlss5.app/en/blog/dlss5-artistic-vision-debate-honest-assessment</guid>
+      <description>Both sides of the DLSS 5 artistic-vision argument, plus the practical question underneath it: which decisions stay with the artist, and what a pipeline should expose to them.</description>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>DLSS 5 vs DLSS 4 vs FSR 4: Should You Upgrade Your GPU in 2026?</title>
+      <link>https://www.dlss5.app/en/blog/dlss5-vs-dlss4-vs-fsr4-comparison-2026</link>
+      <guid isPermaLink="true">https://www.dlss5.app/en/blog/dlss5-vs-dlss4-vs-fsr4-comparison-2026</guid>
+      <description>A GPU-side decision guide to DLSS 5, DLSS 4 and FSR 4: the hardware each one needs, what your current card already does, and when an upgrade actually pays off.</description>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>DLSS 5 Explained: Neural Rendering, and Which GPUs Are Confirmed to Run It (2026)</title>
+      <link>https://www.dlss5.app/en/blog/what-is-dlss-5-neural-rendering-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/en/blog/what-is-dlss-5-neural-rendering-guide</guid>
+      <description>How DLSS 5 neural rendering works, plus the hardware question that decides it: the RTX 50 cards NVIDIA has confirmed, what stays unconfirmed on RTX 40, and why the older Tensor Cores are out of scope.</description>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

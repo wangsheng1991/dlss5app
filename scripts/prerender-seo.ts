@@ -1052,4 +1052,38 @@ const sitemap = sitemapXml();
 writeFileSync(join(root, 'public/sitemap.xml'), sitemap);
 writeFileSync(join(dist, 'sitemap.xml'), sitemap);
 
-console.log(`Pre-rendered ${Object.keys(copy).length} languages, ${articleSlugs.length} articles, supported-cards landing pages and static FAQ/checker content.`);
+function rssXml(lang: 'en' | 'zh-CN'): string {
+  const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const isEn = lang === 'en';
+  const items = articleSlugs
+    .map(slug => {
+      const parsed = parseFrontmatter(readFileSync(join(root, 'src/content', `${slug}.md`), 'utf8'));
+      const title = isEn ? parsed.meta.title : (parsed.meta.title_cn || parsed.meta.title);
+      const description = isEn ? parsed.meta.description : (parsed.meta.description_cn || parsed.meta.description);
+      const dateStr = parsed.meta.reviewed || parsed.meta.date || '2026-12-22';
+      const pubDate = new Date(`${dateStr}T00:00:00Z`).toUTCString();
+      const link = `${baseUrl}/${lang}/blog/${slug}`;
+      return {
+        dateStr,
+        xml: `    <item>\n      <title>${esc(title)}</title>\n      <link>${esc(link)}</link>\n      <guid isPermaLink="true">${esc(link)}</guid>\n      <description>${esc(description)}</description>\n      <pubDate>${pubDate}</pubDate>\n    </item>`,
+      };
+    })
+    .sort((a, b) => b.dateStr.localeCompare(a.dateStr))
+    .map(i => i.xml)
+    .join('\n');
+  const channelTitle = isEn ? 'DLSS 5 App — Visual Online & Open-Source Hub' : 'DLSS 5 App — 在线视觉增强与开源资源中心';
+  const channelDesc = isEn
+    ? 'Latest technical guides, open-source DLSS 5 ecosystem breakdowns, GPU compatibility notes and Visual Online updates.'
+    : '最新 DLSS 5 开源生态拆解、显卡与游戏兼容性证据及在线视觉增强更新。';
+  const selfUrl = isEn ? `${baseUrl}/rss.xml` : `${baseUrl}/rss-zh.xml`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>${esc(channelTitle)}</title>\n    <link>${baseUrl}/${lang}</link>\n    <description>${esc(channelDesc)}</description>\n    <language>${lang.toLowerCase()}</language>\n    <atom:link href="${selfUrl}" rel="self" type="application/rss+xml" />\n${items}\n  </channel>\n</rss>\n`;
+}
+
+const rssEn = rssXml('en');
+const rssZh = rssXml('zh-CN');
+writeFileSync(join(root, 'public/rss.xml'), rssEn);
+writeFileSync(join(dist, 'rss.xml'), rssEn);
+writeFileSync(join(root, 'public/rss-zh.xml'), rssZh);
+writeFileSync(join(dist, 'rss-zh.xml'), rssZh);
+
+console.log(`Pre-rendered ${Object.keys(copy).length} languages, ${articleSlugs.length} articles, RSS feeds, supported-cards landing pages and static FAQ/checker content.`);

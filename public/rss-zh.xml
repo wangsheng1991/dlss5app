@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>DLSS 5 App — 在线视觉增强与开源资源中心</title>
+    <link>https://www.dlss5.app/zh-CN</link>
+    <description>最新 DLSS 5 开源生态拆解、显卡与游戏兼容性证据及在线视觉增强更新。</description>
+    <language>zh-cn</language>
+    <atom:link href="https://www.dlss5.app/rss-zh.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>DLSS5-Pytorch（dlssnr-pytorch）指南：网络复现、二次开发与授权边界</title>
+      <link>https://www.dlss5.app/zh-CN/blog/dlss5-pytorch-neural-rendering-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/zh-CN/blog/dlss5-pytorch-neural-rendering-guide</guid>
+      <description>解析 mauri870/dlssnr-pytorch 如何用 PyTorch 复现 DLSS 神经渲染网络结构，适合模型研究与二次开发，并明确权重授权边界。</description>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>DLSSNR-AMD 指南：AMD Radeon Vulkan 高速推理与实测口径</title>
+      <link>https://www.dlss5.app/zh-CN/blog/dlssnr-amd-vulkan-inference-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/zh-CN/blog/dlssnr-amd-vulkan-inference-guide</guid>
+      <description>介绍开源项目 danielblnc/DLSS-NR-on-AMD 如何在 AMD RDNA2/3/4 上运行高速 Vulkan 推理，明确标注作者实测 RX 9070 XT 3.27ms 口径与授权边界。</description>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Magpie 与 DLSS 5 窗口实时增强指南：Lossless Scaling 开源对标</title>
+      <link>https://www.dlss5.app/zh-CN/blog/magpie-dlss-5-window-scaling-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/zh-CN/blog/magpie-dlss-5-window-scaling-guide</guid>
+      <description>详解 Blinue/Magpie 及社区实验分支如何在 Windows 10/11 上探索游戏窗口实时增强与补帧，直接对标 Lossless Scaling。</description>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>OptiScaler 与 DLSS 5 指南：超分代理、运动向量与使用边界</title>
+      <link>https://www.dlss5.app/zh-CN/blog/optiscaler-dlss-5-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/zh-CN/blog/optiscaler-dlss-5-guide</guid>
+      <description>详解 OptiScaler 及 OptiScaler_DLSSNR 分支如何利用游戏运动向量与深度信息桥接超分与补帧，并明确联机反作弊与授权边界。</description>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Veyra-NRVideo 指南：主机采集卡、视频与串流实时画质增强</title>
+      <link>https://www.dlss5.app/zh-CN/blog/veyra-nrvideo-real-time-enhancement-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/zh-CN/blog/veyra-nrvideo-real-time-enhancement-guide</guid>
+      <description>介绍开源项目 Veyra-NRVideo（Likely7/Veyra-NRVideo）的 DirectX 12 视频、主机采集卡与串流实时增强管线，以及授权边界与在线替代入口。</description>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>2026 年免费与付费 AI 图片放大工具横评：Real-ESRGAN、Upscayl、Topaz 与在线工具</title>
+      <link>https://www.dlss5.app/zh-CN/blog/best-ai-image-upscaler-2026-comparison</link>
+      <guid isPermaLink="true">https://www.dlss5.app/zh-CN/blog/best-ai-image-upscaler-2026-comparison</guid>
+      <description>2026 年免费、开源与付费 AI 放大工具逐个对比：各自的成本、运行环境和适用场景。</description>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>我的显卡能运行 DLSS 5 吗？一份有来源的判断指南</title>
+      <link>https://www.dlss5.app/zh-CN/blog/can-i-run-dlss-5-on-my-gpu</link>
+      <guid isPermaLink="true">https://www.dlss5.app/zh-CN/blog/can-i-run-dlss-5-on-my-gpu</guid>
+      <description>从来源出发判断 RTX 50、RTX 40、旧款 RTX 与 AMD 的范围，并说明 DLSS 5 Studio 的正规路径。</description>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>绯红荒漠 PC 设置：4K 60fps 怎么调，截图怎么再放大（2026）</title>
+      <link>https://www.dlss5.app/zh-CN/blog/crimson-desert-pc-optimization-dlss-fsr-guide-2026</link>
+      <guid isPermaLink="true">https://www.dlss5.app/zh-CN/blog/crimson-desert-pc-optimization-dlss-fsr-guide-2026</guid>
+      <description>按显卡档位给出的绯红荒漠 4K 60fps 设置、卡斯通卡顿修复，以及怎么把 Black Space Engine 里截的图再放大。</description>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>DLSS 5 架构深度解析：Blackwell 如何驱动神经渲染</title>
+      <link>https://www.dlss5.app/zh-CN/blog/dlss-5-architecture-explained-blackwell-neural-rendering</link>
+      <guid isPermaLink="true">https://www.dlss5.app/zh-CN/blog/dlss-5-architecture-explained-blackwell-neural-rendering</guid>
+      <description>深入解析 DLSS 5 架构，揭秘为什么神经渲染需要 RTX 50 系列 Blackwell 显卡、Tensor Core 和 FP8 精度。</description>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>DLSS 5 的艺术争议：创作者到底能控制什么（2026）</title>
+      <link>https://www.dlss5.app/zh-CN/blog/dlss5-artistic-vision-debate-honest-assessment</link>
+      <guid isPermaLink="true">https://www.dlss5.app/zh-CN/blog/dlss5-artistic-vision-debate-honest-assessment</guid>
+      <description>DLSS 5 艺术争议的双方论据，以及底下那个实际问题：哪些决定应该留给创作者，工具又该暴露什么控制项。</description>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>DLSS 5 vs DLSS 4 vs FSR 4：2026 年到底该不该升级显卡？</title>
+      <link>https://www.dlss5.app/zh-CN/blog/dlss5-vs-dlss4-vs-fsr4-comparison-2026</link>
+      <guid isPermaLink="true">https://www.dlss5.app/zh-CN/blog/dlss5-vs-dlss4-vs-fsr4-comparison-2026</guid>
+      <description>从显卡角度做决定：DLSS 5、DLSS 4 与 FSR 4 各自需要什么硬件、你现在的卡已经能做什么，以及什么时候升级才真的划算。</description>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>DLSS 5 深度解读：神经渲染原理与目前确认支持的显卡（2026）</title>
+      <link>https://www.dlss5.app/zh-CN/blog/what-is-dlss-5-neural-rendering-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/zh-CN/blog/what-is-dlss-5-neural-rendering-guide</guid>
+      <description>DLSS 5 神经渲染的原理，以及决定它的硬件问题：NVIDIA 已确认的 RTX 50 型号、RTX 40 的未确认状态，以及更早的 Tensor Core 为什么不在范围内。</description>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
