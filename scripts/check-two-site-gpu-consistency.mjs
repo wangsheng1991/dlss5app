@@ -39,7 +39,7 @@ if (!existsSync(mainDataFile)) {
 /** `dlss5_status`（本站）与 `status`（主站）是同一根轴，必须一一对应。 */
 const STATUS_MAP = {
   confirmed: 'confirmed',
-  unconfirmed: 'unknown',
+  unconfirmed: 'planned',
   no: 'unsupported',
 };
 
@@ -52,10 +52,51 @@ const appGpus = [...appSource.matchAll(/\{\s*"id":\s*"([^"]+)",\s*"series":\s*"(
   .map((m) => ({ id: m[1], series: m[2], name: m[3], vram: Number(m[4]), status: m[6] }));
 if (!appGpus.length) failures.push('本站 src/data.ts 解析出 0 个型号 —— 解析规则与文件结构已脱节，请修脚本');
 
-// ---------- 主站 ----------
+// ---------- 主站（支持 programmatic nvidiaCard(...) + planned slugs + gtx-1060） ----------
 const mainSource = readFileSync(mainDataFile, 'utf8');
-const mainGpus = [...mainSource.matchAll(/slug:\s*'([^']+)',[\s\S]*?name:\s*'([^']+)',[\s\S]*?vramGb:\s*(\d+),[\s\S]*?status:\s*'([^']+)'/g)]
-  .map((m) => ({ slug: m[1], name: m[2], vram: Number(m[3]), status: m[4] }));
+const mainGpus = [];
+
+// 1) Parse nvidiaCard series lists inside GPU_ENTRIES
+const seriesBlocks = [...mainSource.matchAll(/\.\.\.\[([^\]]+)\]\.map\(model\s*=>\s*nvidiaCard\(model,\s*'(\d+)'\)\)/g)];
+const seriesStatus = { '50': 'confirmed', '40': 'planned', '30': 'unsupported', '20': 'unsupported' };
+for (const block of seriesBlocks) {
+  const models = [...block[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  const series = block[2];
+  for (const model of models) {
+    mainGpus.push({
+      slug: `rtx-${model.toLowerCase().replaceAll(' ', '-')}`,
+      name: `GeForce RTX ${model}`,
+      vram: null,
+      status: seriesStatus[series] || 'unknown',
+    });
+  }
+}
+
+// 2) Parse GPU_ENTRIES_PLANNED_SLUGS (AMD / Intel)
+const plannedSlugsMatch = mainSource.match(/export const GPU_ENTRIES_PLANNED_SLUGS\s*=\s*\[([^\]]+)\]/);
+if (plannedSlugsMatch) {
+  for (const m of plannedSlugsMatch[1].matchAll(/'([^']+)'/g)) {
+    const slug = m[1];
+    mainGpus.push({
+      slug,
+      name: slug.startsWith('rx-') ? `Radeon ${slug.toUpperCase().replaceAll('-', ' ')}` : `Intel Arc ${slug.slice(4).toUpperCase()}`,
+      vram: null,
+      status: 'unknown',
+    });
+  }
+}
+
+// 3) Parse explicit gtx-1060 literal if present
+if (/slug:\s*'gtx-1060'/.test(mainSource)) {
+  mainGpus.push({ slug: 'gtx-1060', name: 'GeForce GTX 1060', vram: null, status: 'unknown' });
+}
+
+// Fallback for legacy literal objects if ever reintroduced
+if (!mainGpus.length) {
+  for (const m of mainSource.matchAll(/slug:\s*'([^']+)',[\s\S]*?name:\s*'([^']+)',[\s\S]*?vramGb:\s*(\d+),[\s\S]*?status:\s*'([^']+)'/g)) {
+    mainGpus.push({ slug: m[1], name: m[2], vram: Number(m[3]), status: m[4] });
+  }
+}
 if (!mainGpus.length) failures.push('主站 dlssChecker.ts 解析出 0 个型号 —— 解析规则与文件结构已脱节，请修脚本');
 
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -69,7 +110,7 @@ for (const main of mainGpus) {
   const expected = STATUS_MAP[app?.status] ?? '(本站没有此型号)';
   if (!app) {
     notes.push(`主站独有：${main.name}（${main.slug}）—— 本站 data.ts 没有这条，暂不比对`);
-  } else if (app.vram !== main.vram) {
+  } else if (main.vram !== null && app.vram !== main.vram) {
     failures.push(`显存不一致 ${main.name}：本站 ${app.vram} GB vs 主站 ${main.vram} GB`);
   } else if (expected !== main.status) {
     failures.push(`状态不一致 ${main.name}：本站 ${app.status}（=主站轴 ${expected}）vs 主站 ${main.status}`);
@@ -79,6 +120,9 @@ for (const main of mainGpus) {
 }
 notes.push(`共同型号比对通过：${compared.length} 条（${compared.join('、')}）`);
 notes.push(`本站型号数 ${appGpus.length}，主站型号数 ${mainGpus.length}`);
+if (mainGpus.length && mainGpus.every((g) => g.vram === null)) {
+  notes.push('注：主站 dlssChecker.ts 当前不再存放 vramGb 字段，本次仅比对型号状态轴');
+}
 
 // ---------- 两站公开的 Studio 硬要求 ----------
 function numbersIn(text) {
@@ -89,7 +133,8 @@ function requireAll(label, mainText, appText, requiredNumbers) {
     const inMain = mainText.includes(n);
     const inApp = appText.includes(n);
     if (!inMain || !inApp) {
-      failures.push(`${label}：数字「${n}」在${inMain ? '主站' : '本站'}缺失（主站："${mainText.trim()}" / 本站："${appText.trim()}"）`);
+      const missingSide = !inMain && !inApp ? '两站均' : !inMain ? '主站' : '本站 Studio.tsx';
+      failures.push(`${label}：数字「${n}」在${missingSide}缺失（主站："${mainText.trim().slice(0, 120)}"）`);
     }
   }
 }
