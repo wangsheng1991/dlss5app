@@ -1,0 +1,361 @@
+{
+  "generatedAt": "2026-12-23T15:06:51.849Z",
+  "date": "2026-12-23",
+  "existingCoverage": {
+    "dlss5appIndexedEntries": 37,
+    "dlss5mainSitemapEntries": 160
+  },
+  "sources": {
+    "github": {
+      "status": "ok",
+      "count": 21,
+      "errors": []
+    },
+    "huggingface": {
+      "status": "ok",
+      "count": 13,
+      "errors": []
+    },
+    "gscWeekly": {
+      "status": "ok",
+      "count": 11,
+      "sourceFile": "raw-20261221/queries-7d.json",
+      "errors": []
+    }
+  },
+  "counts": {
+    "scanned": 45,
+    "keptAfterThemeAndSpamGate": 37,
+    "buildNew": 7,
+    "updateExisting": 6,
+    "holdVerify": 10
+  },
+  "topBuildNew": [
+    {
+      "source": "github",
+      "keyword": "DLSS5-Autopilot",
+      "title": "Kizzuwatnaa/DLSS5-Autopilot — Adds DLSS 5 to games that don't have it. Finds your games, installs it, and checks that it actually runs. Uninstall puts",
+      "url": "https://github.com/Kizzuwatnaa/DLSS5-Autopilot",
+      "signal": {
+        "stars": 1064,
+        "pushedAt": "2026-12-23",
+        "license": "MIT"
+      },
+      "text": "Kizzuwatnaa/DLSS5-Autopilot Adds DLSS 5 to games that don't have it. Finds your games, installs it, and checks that it actually runs. Uninstall puts the game back. amd dlss dlss5 dxvk frame-generation game-modding linux neural-rendering nvidia optiscaler proton radeon ray-reconstruction reshade rtx rtx-remix steam-deck upscaling video-upscaling windows",
+      "score": 100,
+      "verdict": "BUILD_NEW",
+      "reason": "Strong theme fit + verifiable signal + no existing page overlap. Route to dlss5.app.",
+      "recommendedSite": "dlss5.app",
+      "overlap": {
+        "app": null,
+        "main": null
+      },
+      "suggestedSlug": "dlss5-autopilot-dlss-5-guide"
+    },
+    {
+      "source": "github",
+      "keyword": "dlss-nr-on-intel",
+      "title": "Uzbekunknown/dlss-nr-on-intel — Now you can run DLSS 5 NR on Intel Arc GPU. Code only. No NVIDIA binaries, no weights.",
+      "url": "https://github.com/Uzbekunknown/dlss-nr-on-intel",
+      "signal": {
+        "stars": 121,
+        "pushedAt": "2026-12-23",
+        "license": "Apache-2.0"
+      },
+      "text": "Uzbekunknown/dlss-nr-on-intel Now you can run DLSS 5 NR on Intel Arc GPU. Code only. No NVIDIA binaries, no weights. alchemist battlemage dlss-5 dlss-nr dlss-nr-on-intel dlss5 dxvk intel-arc lunar-lake neural-rendering vulkan xmx",
+      "score": 95,
+      "verdict": "BUILD_NEW",
+      "reason": "Strong theme fit + verifiable signal + no existing page overlap. Route to dlss5.app.",
+      "recommendedSite": "dlss5.app",
+      "overlap": {
+        "app": null,
+        "main": null
+      },
+      "suggestedSlug": "dlss-nr-on-intel-dlss-5-guide"
+    },
+    {
+      "source": "github",
+      "keyword": "FrameGen-Manager-Next",
+      "title": "XiaoQAQ10086/FrameGen-Manager-Next — 一键为RTX20-50系部署帧生成及DLSS5的软件工具，同时支持为RTX20和30系开启AI插帧。ANR帧生成支持GTX 16系及RTX20-50系，A卡5000-9000系及i卡全系",
+      "url": "https://github.com/XiaoQAQ10086/FrameGen-Manager-Next",
+      "signal": {
+        "stars": 193,
+        "pushedAt": "2026-12-23",
+        "license": "MIT"
+      },
+      "text": "XiaoQAQ10086/FrameGen-Manager-Next 一键为RTX20-50系部署帧生成及DLSS5的软件工具，同时支持为RTX20和30系开启AI插帧。ANR帧生成支持GTX 16系及RTX20-50系，A卡5000-9000系及i卡全系 dlss electron rust windows",
+      "score": 95,
+      "verdict": "BUILD_NEW",
+      "reason": "Strong theme fit + verifiable signal + no existing page overlap. Route to dlss5.app.",
+      "recommendedSite": "dlss5.app",
+      "overlap": {
+        "app": null,
+        "main": null
+      },
+      "suggestedSlug": "framegen-manager-next-dlss-5-guide"
+    },
+    {
+      "source": "github",
+      "keyword": "dlss-5-injector-tool",
+      "title": "Husnainali66/dlss-5-injector-tool — Neural DLSS 5 Injector Toolkit for Modders: DLAA Edition",
+      "url": "https://github.com/Husnainali66/dlss-5-injector-tool",
+      "signal": {
+        "stars": 119,
+        "pushedAt": "2026-12-23",
+        "license": "MIT"
+      },
+      "text": "Husnainali66/dlss-5-injector-tool Neural DLSS 5 Injector Toolkit for Modders: DLAA Edition dlaa dlss dlss5 gaming gaming-tools neural-rendering reshade",
+      "score": 88,
+      "verdict": "BUILD_NEW",
+      "reason": "Strong theme fit + verifiable signal + no existing page overlap. Route to dlss5.app.",
+      "recommendedSite": "dlss5.app",
+      "overlap": {
+        "app": null,
+        "main": null
+      },
+      "suggestedSlug": "dlss-5-injector-tool-dlss-5-guide"
+    },
+    {
+      "source": "github",
+      "keyword": "HexEn",
+      "title": "Wildbiftek/HexEn — HexEn (Hexagon Neural Visual Enhancer): real-time DLSS 5 relighting on the Qualcomm Hexagon V81 NPU for Snapdragon X2 El",
+      "url": "https://github.com/Wildbiftek/HexEn",
+      "signal": {
+        "stars": 21,
+        "pushedAt": "2026-12-23",
+        "license": "MIT"
+      },
+      "text": "Wildbiftek/HexEn HexEn (Hexagon Neural Visual Enhancer): real-time DLSS 5 relighting on the Qualcomm Hexagon V81 NPU for Snapdragon X2 Elite. Bring your own weights. arm64 dlss game-overlay hexagon image-enhancement neon neural-rendering npu qairt qnn qualcomm real-time-rendering snapdragon windows-on-arm",
+      "score": 82,
+      "verdict": "BUILD_NEW",
+      "reason": "Strong theme fit + verifiable signal + no existing page overlap. Route to dlss5.app.",
+      "recommendedSite": "dlss5.app",
+      "overlap": {
+        "app": null,
+        "main": null
+      },
+      "suggestedSlug": "hexen-dlss-5-guide"
+    }
+  ],
+  "updateExisting": [
+    {
+      "source": "gsc-weekly",
+      "keyword": "dlss 5",
+      "title": "GSC query: \"dlss 5\" (2 clicks / 225 imp / pos 1.2)",
+      "url": null,
+      "signal": {
+        "clicks": 2,
+        "impressions": 225,
+        "position": 1.2,
+        "window": "7d",
+        "capturedAt": "2026-12-21"
+      },
+      "text": "dlss 5",
+      "score": 59,
+      "verdict": "UPDATE_EXISTING",
+      "reason": "Already covered on dlss5.app (/en/blog/can-i-run-dlss-5-on-my-gpu). Refresh that page instead of creating a duplicate.",
+      "recommendedSite": "dlss5.app",
+      "overlap": {
+        "app": "/en/blog/can-i-run-dlss-5-on-my-gpu",
+        "main": "/podcast/gpt-6-astra-vs-claude-opus-5-5-dlss-5-style-prompts"
+      },
+      "suggestedSlug": "dlss-5-dlss-5-guide"
+    },
+    {
+      "source": "huggingface",
+      "keyword": "dlss5-onnx",
+      "title": "HF model: taowen/dlss5-onnx",
+      "url": "https://huggingface.co/taowen/dlss5-onnx",
+      "signal": {
+        "downloads": 0,
+        "likes": 9,
+        "lastModified": "2026-09-09",
+        "license": null
+      },
+      "text": "taowen/dlss5-onnx onnx image-to-image research dlss amd int8 region:us",
+      "score": 53,
+      "verdict": "UPDATE_EXISTING",
+      "reason": "Already covered on dlss5.app (/en/open-source). Refresh that page instead of creating a duplicate.",
+      "recommendedSite": "dlss5.app",
+      "overlap": {
+        "app": "/en/open-source",
+        "main": null
+      },
+      "suggestedSlug": "dlss5-onnx-dlss-5-guide"
+    },
+    {
+      "source": "huggingface",
+      "keyword": "open-dlss5-nr",
+      "title": "HF model: OxBee/open-dlss5-nr",
+      "url": "https://huggingface.co/OxBee/open-dlss5-nr",
+      "signal": {
+        "downloads": 0,
+        "likes": 0,
+        "lastModified": "2026-09-05",
+        "license": null
+      },
+      "text": "OxBee/open-dlss5-nr license:openmdw-1.1 region:us",
+      "score": 53,
+      "verdict": "UPDATE_EXISTING",
+      "reason": "Already covered on dlss5.app (/en/blog/dlss5-pytorch-neural-rendering-guide). Refresh that page instead of creating a duplicate.",
+      "recommendedSite": "dlss5.app",
+      "overlap": {
+        "app": "/en/blog/dlss5-pytorch-neural-rendering-guide",
+        "main": null
+      },
+      "suggestedSlug": "open-dlss5-nr-dlss-5-guide"
+    },
+    {
+      "source": "huggingface",
+      "keyword": "open-dlss5-nr",
+      "title": "HF model: alpindale/open-dlss5-nr",
+      "url": "https://huggingface.co/alpindale/open-dlss5-nr",
+      "signal": {
+        "downloads": 0,
+        "likes": 3,
+        "lastModified": "2026-09-03",
+        "license": null
+      },
+      "text": "alpindale/open-dlss5-nr license:openmdw-1.1 region:us",
+      "score": 53,
+      "verdict": "UPDATE_EXISTING",
+      "reason": "Already covered on dlss5.app (/en/blog/dlss5-pytorch-neural-rendering-guide). Refresh that page instead of creating a duplicate.",
+      "recommendedSite": "dlss5.app",
+      "overlap": {
+        "app": "/en/blog/dlss5-pytorch-neural-rendering-guide",
+        "main": null
+      },
+      "suggestedSlug": "open-dlss5-nr-dlss-5-guide"
+    },
+    {
+      "source": "gsc-weekly",
+      "keyword": "dlss5",
+      "title": "GSC query: \"dlss5\" (0 clicks / 59 imp / pos 1.7)",
+      "url": null,
+      "signal": {
+        "clicks": 0,
+        "impressions": 59,
+        "position": 1.7,
+        "window": "7d",
+        "capturedAt": "2026-12-21"
+      },
+      "text": "dlss5",
+      "score": 53,
+      "verdict": "UPDATE_EXISTING",
+      "reason": "Already covered on dlss5.app (/en/blog/dlss5-artistic-vision-debate-honest-assessment). Refresh that page instead of creating a duplicate.",
+      "recommendedSite": "dlss5.app",
+      "overlap": {
+        "app": "/en/blog/dlss5-artistic-vision-debate-honest-assessment",
+        "main": "/marketing/reddit/dlss5-reddit-comparisons.html"
+      },
+      "suggestedSlug": "dlss5-dlss-5-guide"
+    }
+  ],
+  "holdVerify": [
+    {
+      "source": "github",
+      "keyword": "nvidia-dlss-5-swapper",
+      "title": "Oyukill/nvidia-dlss-5-swapper — NVIDIA DLSS 5 Swapper: Desktop Utility for Swapping DLSS 5 Libraries",
+      "url": "https://github.com/Oyukill/nvidia-dlss-5-swapper",
+      "signal": {
+        "stars": 165,
+        "pushedAt": "2026-12-23",
+        "license": null
+      },
+      "text": "Oyukill/nvidia-dlss-5-swapper NVIDIA DLSS 5 Swapper: Desktop Utility for Swapping DLSS 5 Libraries delay dlss-5-swapper-windows-download dlss5 dlss5-2026 dlss5-feeder dlss5-oneclick dlss5-renodx dlss5-universal fps-editor-fleet-fixture game-development lag-fix nvidia-gpu optiscaler-client solo-developer solo-maintainer solo-project sololearn tweak windowstool windowstoolbox",
+      "score": 88,
+      "verdict": "HOLD_VERIFY",
+      "reason": "Missing explicit license on GitHub repository; verify code rights and binaries before recommending.",
+      "recommendedSite": "dlss5.app",
+      "overlap": {
+        "app": null,
+        "main": null
+      },
+      "suggestedSlug": "nvidia-dlss-5-swapper-dlss-5-guide"
+    },
+    {
+      "source": "github",
+      "keyword": "dlss5-launch-tool",
+      "title": "ElGuaj1/dlss5-launch-tool — DLSS5 Launch Tool: Configure and Manage DLSS 5 Frame Generation on NVIDIA and AMD GPUs",
+      "url": "https://github.com/ElGuaj1/dlss5-launch-tool",
+      "signal": {
+        "stars": 164,
+        "pushedAt": "2026-12-23",
+        "license": null
+      },
+      "text": "ElGuaj1/dlss5-launch-tool DLSS5 Launch Tool: Configure and Manage DLSS 5 Frame Generation on NVIDIA and AMD GPUs amd amd-gpu cs2-stutter-fix dlss-5 dlss5 dlss5-universal frame-generation fsr mod-manager modding nvidia nvidia-gpu radeon super-resolution",
+      "score": 88,
+      "verdict": "HOLD_VERIFY",
+      "reason": "Missing explicit license on GitHub repository; verify code rights and binaries before recommending.",
+      "recommendedSite": "dlss5.app",
+      "overlap": {
+        "app": null,
+        "main": null
+      },
+      "suggestedSlug": "dlss5-launch-tool-dlss-5-guide"
+    },
+    {
+      "source": "github",
+      "keyword": "NeuralAlias-DLSS-DLAA-Neural-Rendering-for-any-DirectX-11-12-game",
+      "title": "cfitz3219/NeuralAlias-DLSS-DLAA-Neural-Rendering-for-any-DirectX-11-12-game — Next-generation graphics for games that never got them: DLSS & DLAA, AMD FSR 3.1, DLSS 5 Neural Rendering and Frame Gene",
+      "url": "https://github.com/cfitz3219/NeuralAlias-DLSS-DLAA-Neural-Rendering-for-any-DirectX-11-12-game",
+      "signal": {
+        "stars": 25,
+        "pushedAt": "2026-12-23",
+        "license": "NOASSERTION"
+      },
+      "text": "cfitz3219/NeuralAlias-DLSS-DLAA-Neural-Rendering-for-any-DirectX-11-12-game Next-generation graphics for games that never got them: DLSS & DLAA, AMD FSR 3.1, DLSS 5 Neural Rendering and Frame Generation for DirectX 11 and 12 PC games, tuned live, in-game, from a sleek in-game menu. No Reshade install needed. amd-fsr directx-11 directx-12 dlss-4-5 dlss4 dlss5-rtx dlss5-tool fsr3 gaming-mod neural-rendering pc-game pc-games pc-gaming pc-tools",
+      "score": 82,
+      "verdict": "HOLD_VERIFY",
+      "reason": "Missing explicit license on GitHub repository; verify code rights and binaries before recommending.",
+      "recommendedSite": "dlss5.app",
+      "overlap": {
+        "app": null,
+        "main": null
+      },
+      "suggestedSlug": "neuralalias-dlss-dlaa-neural-rendering-for-any-directx-11-12-gam"
+    },
+    {
+      "source": "github",
+      "keyword": "ralor-dlss5-enhancer",
+      "title": "Sleiman-Eid/ralor-dlss5-enhancer — Tune your visual pipeline, swap presets, and shape the look you want.",
+      "url": "https://github.com/Sleiman-Eid/ralor-dlss5-enhancer",
+      "signal": {
+        "stars": 170,
+        "pushedAt": "2026-12-23",
+        "license": null
+      },
+      "text": "Sleiman-Eid/ralor-dlss5-enhancer Tune your visual pipeline, swap presets, and shape the look you want. comfyui comfyui-nodes dlaa dlss dlss5 gaming gaming-tools neural-rendering nvidia reshade rtx video-enhancement",
+      "score": 81,
+      "verdict": "HOLD_VERIFY",
+      "reason": "Missing explicit license on GitHub repository; verify code rights and binaries before recommending.",
+      "recommendedSite": "dlss5.app",
+      "overlap": {
+        "app": null,
+        "main": null
+      },
+      "suggestedSlug": "ralor-dlss5-enhancer-dlss-5-guide"
+    },
+    {
+      "source": "github",
+      "keyword": "Roblox-ReShade-Bridge",
+      "title": "VaasuHUB/Roblox-ReShade-Bridge — RobloxShadeHost 2026: Enhance Roblox Graphics with ReShade Presets",
+      "url": "https://github.com/VaasuHUB/Roblox-ReShade-Bridge",
+      "signal": {
+        "stars": 73,
+        "pushedAt": "2026-12-23",
+        "license": null
+      },
+      "text": "VaasuHUB/Roblox-ReShade-Bridge RobloxShadeHost 2026: Enhance Roblox Graphics with ReShade Presets dlss5 overlay presets reshade roblox shaders",
+      "score": 81,
+      "verdict": "HOLD_VERIFY",
+      "reason": "Missing explicit license on GitHub repository; verify code rights and binaries before recommending.",
+      "recommendedSite": "dlss5.app",
+      "overlap": {
+        "app": null,
+        "main": null
+      },
+      "suggestedSlug": "roblox-reshade-bridge-dlss-5-guide"
+    }
+  ]
+}

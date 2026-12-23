@@ -11,7 +11,9 @@
     "check:consistency": "node scripts/check-two-site-gpu-consistency.mjs",
     "lint": "tsc --noEmit",
     "indexnow:submit": "node scripts/indexnow.mjs",
-    "check:seo": "node scripts/check-seo-head.mjs"
+    "check:seo": "node scripts/check-seo-head.mjs",
+    "check:quality": "node scripts/check-topic-quality.mjs",
+    "radar": "node scripts/keyword-radar.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.29.0",
