@@ -7,6 +7,27 @@
     <language>zh-cn</language>
     <atom:link href="https://www.dlss5.app/rss-zh.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>dlss-nr-on-intel 指南：在 Intel Arc XMX 上通过 Vulkan 运行 DLSS-NR 实验</title>
+      <link>https://www.dlss5.app/zh-CN/blog/dlss-nr-on-intel-dlss-5-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/zh-CN/blog/dlss-nr-on-intel-dlss-5-guide</guid>
+      <description>详解 Apache-2.0 项目 Uzbekunknown/dlss-nr-on-intel 如何通过 Vulkan cooperative matrix 在 Intel Arc XMX 上复现 DLSS-NR 推理，以及性能开销与授权边界。</description>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>DLSS5-Autopilot 指南：游戏库识别、注入路线与反作弊边界</title>
+      <link>https://www.dlss5.app/zh-CN/blog/dlss5-autopilot-dlss-5-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/zh-CN/blog/dlss5-autopilot-dlss-5-guide</guid>
+      <description>解析 MIT 开源项目 Kizzuwatnaa/DLSS5-Autopilot 如何扫描游戏库并管理 DX11/DX12/Vulkan 接入路线，同时明确联机反作弊风险与授权边界。</description>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>FrameGen-Manager-Next 指南：多卡帧生成与 DLSS 5 部署、备份回滚与边界</title>
+      <link>https://www.dlss5.app/zh-CN/blog/framegen-manager-next-dlss-5-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/zh-CN/blog/framegen-manager-next-dlss-5-guide</guid>
+      <description>解析 MIT 开源项目 XiaoQAQ10086/FrameGen-Manager-Next（Rust + Electron 重写）如何管理多卡帧生成、ANR 与 DLSS 5 组件部署及备份回滚，并明确边界。</description>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>DLSS5-Pytorch（dlssnr-pytorch）指南：网络复现、二次开发与授权边界</title>
       <link>https://www.dlss5.app/zh-CN/blog/dlss5-pytorch-neural-rendering-guide</link>
       <guid isPermaLink="true">https://www.dlss5.app/zh-CN/blog/dlss5-pytorch-neural-rendering-guide</guid>

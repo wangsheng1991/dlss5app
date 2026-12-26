@@ -7,6 +7,27 @@
     <language>en</language>
     <atom:link href="https://www.dlss5.app/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>dlss-nr-on-intel Guide: Running DLSS-NR on Intel Arc XMX via Vulkan</title>
+      <link>https://www.dlss5.app/en/blog/dlss-nr-on-intel-dlss-5-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/en/blog/dlss-nr-on-intel-dlss-5-guide</guid>
+      <description>How Uzbekunknown/dlss-nr-on-intel reimplements DLSS Neural Rendering on Intel Arc GPUs using Vulkan cooperative matrix instructions, plus honest performance and license limits.</description>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>DLSS5-Autopilot Guide: Game Library Detection, Injection Routes &amp; Risks</title>
+      <link>https://www.dlss5.app/en/blog/dlss5-autopilot-dlss-5-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/en/blog/dlss5-autopilot-dlss-5-guide</guid>
+      <description>How Kizzuwatnaa/DLSS5-Autopilot automates DLSS 5 setup across DX11, DX12 and Vulkan games, plus anti-cheat warnings, license boundaries and browser alternatives.</description>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>FrameGen-Manager-Next Guide: Multi-GPU Deployment, Backups &amp; Limits</title>
+      <link>https://www.dlss5.app/en/blog/framegen-manager-next-dlss-5-guide</link>
+      <guid isPermaLink="true">https://www.dlss5.app/en/blog/framegen-manager-next-dlss-5-guide</guid>
+      <description>Overview of XiaoQAQ10086/FrameGen-Manager-Next, a Rust and Electron rewrite for managing frame-generation and DLSS 5 components with backup/rollback and anti-cheat rules.</description>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>DLSS5-Pytorch (dlssnr-pytorch) Guide: Model Research &amp; Boundaries</title>
       <link>https://www.dlss5.app/en/blog/dlss5-pytorch-neural-rendering-guide</link>
       <guid isPermaLink="true">https://www.dlss5.app/en/blog/dlss5-pytorch-neural-rendering-guide</guid>

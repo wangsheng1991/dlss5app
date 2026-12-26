@@ -64,6 +64,12 @@ The introduction of the **DLSS 5 architecture** signals a clear direction for NV
 
 For gamers and creators, understanding the **DLSS 5 architecture** is key to understanding why upgrading to Blackwell (RTX 5090, RTX 5080, etc.) might be necessary for the next generation of visual fidelity. It is not just an iterative software update; it is a complete reimagining of how a GPU renders a frame.
 
+## Primary Sources & Next Steps
+
+- [NVIDIA GeForce RTX 50 Series (Blackwell)](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/) — official hardware architecture overview.
+- [NVIDIA DLSS Technology](https://www.nvidia.com/en-us/geforce/technologies/dlss/) and [NVIDIA DLSS Developer Documentation](https://developer.nvidia.com/rtx/dlss).
+- Check individual GPU evidence in the [supported cards checker](/en/supported-cards), compare models side by side in [GPU Compare](/en/compare), or browse community reimplementations in the [DLSS 5 Open-Source Windows Hub](/en/open-source).
+
 <!-- ============================================================
      CHINESE VERSION (中文版)
      ============================================================ -->
@@ -119,3 +125,9 @@ Blackwell 架构引入了第五代 Tensor Core。在处理 DLSS 5 所需的庞�
 **DLSS 5 架构**的引入标志着 NVIDIA 明确的发展方向。未来的 GPU 设计可能会优先考虑 Tensor Core 性能和 AI 处理能力，而不是传统的光栅化甚至专用的 RT Core。
 
 对于游戏玩家和创作者来说，理解 **DLSS 5 架构**是理解为什么升级到 Blackwell（RTX 5090、RTX 5080 等）可能是获得下一代视觉保真度所必需的关键。这不仅仅是一个迭代的软件更新；这是对 GPU 如何渲染帧的彻底重构。
+
+## 一手来源与相关入口
+
+- [NVIDIA GeForce RTX 50 系列（Blackwell）官方页](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/) —— 官方硬件架构总览。
+- [NVIDIA DLSS 官方页](https://www.nvidia.com/en-us/geforce/technologies/dlss/) 与 [NVIDIA DLSS 开发者文档](https://developer.nvidia.com/rtx/dlss)。
+- 前往 [支持显卡检测器](/zh-CN/supported-cards) 查看逐卡证据、在 [显卡对比工具](/zh-CN/compare) 并排比较规格，或在 [DLSS 5 开源生态与 Windows 资源下载中心](/zh-CN/open-source) 了解独立推理研究项目。

@@ -9,6 +9,48 @@ const toTraditionalChinese = OpenCC.Converter({ from: 'cn', to: 'tw' });
 
 export const blogPosts = [
   {
+    slug: 'dlss5-autopilot-dlss-5-guide',
+    title: {
+      en: 'DLSS5-Autopilot Guide: Game Library Detection, Injection Routes & Risks',
+      zh: 'DLSS5-Autopilot 指南：游戏库识别、注入路线与反作弊边界'
+    },
+    description: {
+      en: 'How Kizzuwatnaa/DLSS5-Autopilot automates DLSS 5 setup across DX11, DX12 and Vulkan games, plus anti-cheat warnings, license boundaries and browser alternatives.',
+      zh: '解析 MIT 开源项目 Kizzuwatnaa/DLSS5-Autopilot 如何扫描游戏库并管理 DX11/DX12/Vulkan 接入路线，同时明确联机反作弊风险与授权边界。'
+    },
+    date: '2026-12-25',
+    image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1600',
+    featured: true
+  },
+  {
+    slug: 'dlss-nr-on-intel-dlss-5-guide',
+    title: {
+      en: 'dlss-nr-on-intel Guide: Running DLSS-NR on Intel Arc XMX via Vulkan',
+      zh: 'dlss-nr-on-intel 指南：在 Intel Arc XMX 上通过 Vulkan 运行 DLSS-NR 实验'
+    },
+    description: {
+      en: 'How Uzbekunknown/dlss-nr-on-intel reimplements DLSS Neural Rendering on Intel Arc GPUs using Vulkan cooperative matrix instructions, plus honest performance and license limits.',
+      zh: '详解 Apache-2.0 项目 Uzbekunknown/dlss-nr-on-intel 如何通过 Vulkan cooperative matrix 在 Intel Arc XMX 上复现 DLSS-NR 推理，以及性能开销与授权边界。'
+    },
+    date: '2026-12-25',
+    image: 'https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&q=80&w=1600',
+    featured: false
+  },
+  {
+    slug: 'framegen-manager-next-dlss-5-guide',
+    title: {
+      en: 'FrameGen-Manager-Next Guide: Multi-GPU Deployment, Backups & Limits',
+      zh: 'FrameGen-Manager-Next 指南：多卡帧生成与 DLSS 5 部署、备份回滚与边界'
+    },
+    description: {
+      en: 'Overview of XiaoQAQ10086/FrameGen-Manager-Next, a Rust and Electron rewrite for managing frame-generation and DLSS 5 components with backup/rollback and anti-cheat rules.',
+      zh: '解析 MIT 开源项目 XiaoQAQ10086/FrameGen-Manager-Next（Rust + Electron 重写）如何管理多卡帧生成、ANR 与 DLSS 5 组件部署及备份回滚，并明确边界。'
+    },
+    date: '2026-12-25',
+    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1600',
+    featured: false
+  },
+  {
     slug: 'optiscaler-dlss-5-guide',
     title: {
       en: 'OptiScaler & DLSS 5 Guide: Upscaling Proxy, Motion Vectors & Limits',
@@ -20,7 +62,7 @@ export const blogPosts = [
     },
     date: '2026-12-22',
     image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1600',
-    featured: true
+    featured: false
   },
   {
     slug: 'veyra-nrvideo-real-time-enhancement-guide',

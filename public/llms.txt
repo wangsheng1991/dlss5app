@@ -1,6 +1,6 @@
 # Neural Architect — DLSS 5 GPU Checker
 
-> Independent DLSS 5 resource hub: DLSS 5 Visual Online browser enhancer, GPU compatibility checker for 31 GeForce RTX models, source-linked games tracker, side-by-side GPU comparator, curated open-source Windows directory, and a separate Studio evidence track. The current sitemap contains 172 URLs, including four Japanese/Korean sample routes.
+> Independent DLSS 5 resource hub: DLSS 5 Visual Online browser enhancer, GPU compatibility checker for 31 GeForce RTX models, source-linked games tracker, side-by-side GPU comparator, curated open-source Windows directory, and a separate Studio evidence track. The current sitemap contains 181 URLs, including four Japanese/Korean sample routes.
 
 ## Checker
 - [DLSS 5 GPU evidence checker (English)](https://www.dlss5.app/en): Search 31 GeForce RTX models by VRAM, architecture, status and the NVIDIA source behind each conclusion.
@@ -28,6 +28,9 @@
 - [DLSS5NVIDIA Studio download](https://www.dlss5nvidia.com/download): Companion product page for the local Studio request flow and measured sessions.
 
 ## Guides
+- [DLSS5-Autopilot guide](https://www.dlss5.app/en/blog/dlss5-autopilot-dlss-5-guide): Game library detection, injection routes, anti-cheat rules and licensing boundaries.
+- [dlss-nr-on-intel guide](https://www.dlss5.app/en/blog/dlss-nr-on-intel-dlss-5-guide): Running reimplemented DLSS-NR on Intel Arc XMX via Vulkan cooperative matrix.
+- [FrameGen-Manager-Next guide](https://www.dlss5.app/en/blog/framegen-manager-next-dlss-5-guide): Rust/Electron Windows manager for multi-GPU frame generation, ANR and rollback backups.
 - [OptiScaler & DLSS 5 guide](https://www.dlss5.app/en/blog/optiscaler-dlss-5-guide): Upscaling proxy, motion vectors, OptiScaler_DLSSNR and anti-cheat rules.
 - [Veyra-NRVideo real-time video guide](https://www.dlss5.app/en/blog/veyra-nrvideo-real-time-enhancement-guide): DirectX 12 capture card, video and streaming enhancement pipeline.
 - [Magpie DLSS 5 window scaling guide](https://www.dlss5.app/en/blog/magpie-dlss-5-window-scaling-guide): Open-source Lossless Scaling alternative and experimental window forks.
@@ -56,7 +59,7 @@
 - Site: Neural Architect at https://www.dlss5.app; independent and not affiliated with NVIDIA.
 - Scope: 31 GeForce RTX models; RTX 50 / Blackwell is the confirmed scope in the current evidence set, RTX 40 is unconfirmed, and RTX 30/20 remain outside the current official list.
 - Evidence rule: community claims are not promoted to a support guarantee without an official NVIDIA source.
-- Machine-readable page list: https://www.dlss5.app/sitemap.xml (172 URLs: 168 standard en/zh-CN/zh-TW pages plus four ja/ko sample routes).
+- Machine-readable page list: https://www.dlss5.app/sitemap.xml (181 URLs: 177 standard en/zh-CN/zh-TW pages plus four ja/ko sample routes).
 
 ## Related sites
 - [DLSS5NVIDIA visual conversion tools](https://www.dlss5nvidia.com/download): Product and tool workflows for free online conversion and the local Studio request path; use this when the user wants to process an image or video.

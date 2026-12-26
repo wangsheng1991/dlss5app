@@ -123,7 +123,9 @@ The AI upscaling tools you can use online today, including ours, operate on simi
 
 ---
 
-*Sources: NVIDIA GTC 2026 official announcement · WCCFTech roundup · VideoCardz · fxguide · MindStudio AI · AI Expert Magazine*
+*Sources: [NVIDIA DLSS Official Page](https://www.nvidia.com/en-us/geforce/technologies/dlss/) · [NVIDIA GeForce RTX 50 Series](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/) · [NVIDIA DLSS Developer Docs](https://developer.nvidia.com/rtx/dlss)*
+
+*Next steps: check your GPU in the [supported cards checker](/en/supported-cards), track titles in the [DLSS 5 Games Compatibility Tracker](/en/games), explore community tools in the [DLSS 5 Open-Source Windows Hub](/en/open-source), or test enhancement live in [DLSS 5 Visual Online](/en/visual-enhancer).*
 
 *This site is not affiliated with or endorsed by NVIDIA Corporation.*
 
@@ -222,3 +224,11 @@ DLSS 5 是绑定特定硬件的实时游戏内技术。但它的底层逻辑—�
 你现在能在线使用的 AI 超分工具，包括我们的，遵循类似原理：分析图像内容，理解场景语义，生成原图中没有的细节。区别在于我们能处理任何图片、来自任何来源、在任何设备上——不需要 RTX 5090。
 
 → **[立即体验——上传任意图片看看效果](/__studio__)**
+
+---
+
+*参考来源：[NVIDIA DLSS 官方页](https://www.nvidia.com/en-us/geforce/technologies/dlss/) · [NVIDIA GeForce RTX 50 系列](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/) · [NVIDIA DLSS 开发者文档](https://developer.nvidia.com/rtx/dlss)*
+
+*下一步：在 [支持显卡检测器](/zh-CN/supported-cards) 核对型号、在 [DLSS 5 游戏兼容性追踪表](/zh-CN/games) 查看名单、前往 [DLSS 5 开源生态与 Windows 资源下载中心](/zh-CN/open-source) 查阅社区工具，或在 [DLSS 5 Visual Online](/zh-CN/visual-enhancer) 直接在线测试增强对比。*
+
+*本站与 NVIDIA Corporation 无隶属或背书关系。*

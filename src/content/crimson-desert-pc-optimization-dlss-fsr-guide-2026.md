@@ -98,6 +98,14 @@ If you're taking screenshots in Crimson Desert — and with Black Space Engine's
 
 → **[Enhance your Crimson Desert screenshots — try free](/__studio__)**
 
+---
+
+## Primary Sources & Next Steps
+
+- [Crimson Desert Official Website (Pearl Abyss)](https://crimsondesert.pearlabyss.com/) — official game info and updates.
+- [NVIDIA DLSS Technology](https://www.nvidia.com/en-us/geforce/technologies/dlss/) and [AMD FSR Technologies](https://www.amd.com/en/products/graphics/technologies/fidelityfx/fsr.html) — official upscaling documentation.
+- Check live DLSS 5 game confirmation status in our [DLSS 5 Games Compatibility Tracker](/en/games), verify your GPU in the [supported cards checker](/en/supported-cards), or enhance screenshots in [DLSS 5 Visual Online](/en/visual-enhancer).
+
 <!-- ============================================================
      CHINESE VERSION (中文版)
      ============================================================ -->
@@ -167,3 +175,11 @@ DLSS 5 要到 2026 年秋季才发布，《绯红荒漠》目前不在已确认�
 如果你在《绯红荒漠》中截图——凭借 Black Space Engine 的画面，你绝对应该截——可以用 AI 图像超分工具进一步提升细节、光照和清晰度。我们的在线工具使用与 DLSS 5 神经渲染同样原理的扩散模型 AI，不需要 RTX 5090。
 
 → **[免费增强你的绯红荒漠截图](/__studio__)**
+
+---
+
+## 一手来源与相关入口
+
+- [《绯红荒漠》官网（Pearl Abyss）](https://crimsondesert.pearlabyss.com/) —— 官方游戏信息与更新。
+- [NVIDIA DLSS 官方页](https://www.nvidia.com/en-us/geforce/technologies/dlss/) 与 [AMD FSR 官方页](https://www.amd.com/en/products/graphics/technologies/fidelityfx/fsr.html) —— 官方超分文档。
+- 前往 [DLSS 5 游戏兼容性追踪表](/zh-CN/games) 查看最新确认状态，在 [支持显卡检测器](/zh-CN/supported-cards) 核对显卡，或用 [DLSS 5 Visual Online](/zh-CN/visual-enhancer) 在线增强截图。

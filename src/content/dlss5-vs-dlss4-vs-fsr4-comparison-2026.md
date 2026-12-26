@@ -96,6 +96,14 @@ That same principle applies to online AI image enhancement. Our tool uses diffus
 
 → **[Try free AI image upscaling — no GPU needed](/__studio__)**
 
+---
+
+## Primary Sources & Next Steps
+
+- [NVIDIA DLSS Technology](https://www.nvidia.com/en-us/geforce/technologies/dlss/) and [NVIDIA GeForce RTX 50 Series](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/).
+- [AMD FSR Technologies](https://www.amd.com/en/products/graphics/technologies/fidelityfx/fsr.html) — official FSR compatibility and feature overview.
+- Compare specific cards in [GPU Compare](/en/compare), check support status in the [supported cards checker](/en/supported-cards), or test image enhancement directly in [DLSS 5 Visual Online](/en/visual-enhancer).
+
 <!-- ============================================================
      CHINESE VERSION (中文版)
      ============================================================ -->
@@ -164,3 +172,11 @@ AMD 终于全面转向机器学习超分和帧生成。这些功能仅在 RDNA 4
 **准备新购：** RTX 50 系列给你完整的技术栈——现在有 DLSS 4.5 多帧生成，秋天有 DLSS 5。RTX 5070 Ti 是性价比最优的选择。
 
 **AMD 用户：** FSR 4 真的很优秀。除非你特别想要 DLSS 5 神经渲染，否则没必要换生态。
+
+---
+
+## 一手来源与相关入口
+
+- [NVIDIA DLSS 官方页](https://www.nvidia.com/en-us/geforce/technologies/dlss/) 与 [NVIDIA GeForce RTX 50 系列官方页](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/)。
+- [AMD FSR 官方页](https://www.amd.com/en/products/graphics/technologies/fidelityfx/fsr.html) —— 官方 FSR 特性与兼容性说明。
+- 在 [显卡对比工具](/zh-CN/compare) 并排比较型号、在 [支持显卡检测器](/zh-CN/supported-cards) 核对证据，或直接打开 [DLSS 5 Visual Online](/zh-CN/visual-enhancer) 在线体验增强对比。

@@ -95,6 +95,14 @@ That's a design philosophy, not just a feature. We think it's the right one — 
 
 → **[Experience AI image enhancement with full transparency and control](/__studio__)**
 
+---
+
+## Primary Sources & Next Steps
+
+- [NVIDIA DLSS Technology](https://www.nvidia.com/en-us/geforce/technologies/dlss/) — official DLSS overview and neural rendering announcements.
+- [NVIDIA DLSS Developer Documentation](https://developer.nvidia.com/rtx/dlss) — developer integration references and controls.
+- Inspect real before/after comparisons with full user control in [DLSS 5 Visual Online](/en/visual-enhancer), or track game-level support in the [DLSS 5 Games Compatibility Tracker](/en/games).
+
 <!-- ============================================================
      CHINESE VERSION (中文版)
      ============================================================ -->
@@ -174,3 +182,11 @@ DLSS 5 不是从定义上威胁艺术灵魂。它是在默认配置、当前实�
 这是一种设计哲学，不只是功能特性。我们认为这是正确的——DLSS 5 的争议是一个很好的理由。
 
 → **[体验完全透明可控的 AI 图像增强](/__studio__)**
+
+---
+
+## 一手来源与相关入口
+
+- [NVIDIA DLSS 官方页](https://www.nvidia.com/en-us/geforce/technologies/dlss/) —— 官方 DLSS 与神经渲染信息。
+- [NVIDIA DLSS 开发者文档](https://developer.nvidia.com/rtx/dlss) —— 开发者接入参考与控制项。
+- 前往 [DLSS 5 Visual Online](/zh-CN/visual-enhancer) 拖动滑块亲自对比前后差异，或在 [DLSS 5 游戏兼容性追踪表](/zh-CN/games) 查看各游戏支持状态。

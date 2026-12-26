@@ -95,6 +95,15 @@ The practical difference is access: DLSS 5 requires a $600+ GPU and a supported 
 
 → **[Try free AI image upscaling — no GPU, no install needed](/__studio__)**
 
+---
+
+## Primary Sources & Next Steps
+
+- [Real-ESRGAN (GitHub)](https://github.com/xinntao/Real-ESRGAN) and [Real-ESRGAN-ncnn-vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan) — upstream open-source repositories.
+- [Upscayl (GitHub)](https://github.com/upscayl/upscayl) — open-source desktop wrapper repository.
+- [Topaz Gigapixel (Official Site)](https://www.topazlabs.com/topaz-gigapixel) — commercial desktop product page.
+- Want to test image enhancement directly in the browser? Open [DLSS 5 Visual Online](/en/visual-enhancer), or browse open-source tools inside the [DLSS 5 Open-Source Windows Hub](/en/open-source).
+
 <!-- ============================================================
      CHINESE VERSION (中文版)
      ============================================================ -->
@@ -164,3 +173,12 @@ Windows/Mac/Linux 全平台，界面友好，零成本，质量出色。本质�
 | 游戏截图增强 | 在线工具或 Real-ESRGAN |
 
 → **[免费试用 AI 图片超分——无需 GPU，无需安装](/__studio__)**
+
+---
+
+## 一手来源与相关入口
+
+- [Real-ESRGAN（GitHub）](https://github.com/xinntao/Real-ESRGAN) 与 [Real-ESRGAN-ncnn-vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan) —— 开源上游仓库。
+- [Upscayl（GitHub）](https://github.com/upscayl/upscayl) —— 开源桌面端仓库。
+- [Topaz Gigapixel（官网）](https://www.topazlabs.com/topaz-gigapixel) —— 商业桌面产品页。
+- 想在浏览器直接对比和增强图片，打开 [DLSS 5 Visual Online](/zh-CN/visual-enhancer)；更多开源项目见 [DLSS 5 开源生态与 Windows 资源下载中心](/zh-CN/open-source)。
