@@ -3,6 +3,9 @@ import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 import './i18n';
+import { initClarity } from './lib/clarity';
+
+initClarity();
 
 // The static snapshot serves crawlers and visitors without JavaScript. React 19
 // hoists Helmet's tags but does not adopt tags outside its root. Hand these four

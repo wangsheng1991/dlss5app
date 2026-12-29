@@ -12,6 +12,7 @@ import {
   Upload,
 } from 'lucide-react';
 import ImageSlider from '../components/ImageSlider';
+import { trackEvent } from '../lib/analytics';
 import {
   ENHANCE_FACTORS,
   ENHANCE_MAX_EDGE,
@@ -61,6 +62,7 @@ export default function VisualEnhancer() {
   const [resultUrl, setResultUrl] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [downloading, setDownloading] = useState(false);
+  const [autoResizedNote, setAutoResizedNote] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -106,6 +108,7 @@ export default function VisualEnhancer() {
   const handleFilePicked = (candidate: File | undefined | null) => {
     if (!candidate) return;
     setErrorMsg('');
+    setAutoResizedNote('');
     setResultUrl('');
     setTaskId('');
     setPhase('idle');
@@ -120,32 +123,60 @@ export default function VisualEnhancer() {
       );
       return;
     }
-    if (candidate.size > MAX_UPLOAD_BYTES) {
-      setErrorMsg(
-        isEn
-          ? `Image exceeds the ${MAX_UPLOAD_MIB} MiB limit.`
-          : isTw
-            ? `圖片超過 ${MAX_UPLOAD_MIB} MiB 上限。`
-            : `图片超过 ${MAX_UPLOAD_MIB} MiB 上限。`,
-      );
-      return;
-    }
 
     const probeUrl = URL.createObjectURL(candidate);
     const img = new Image();
-    img.onload = () => {
+    img.onload = async () => {
       URL.revokeObjectURL(probeUrl);
-      if (img.naturalWidth * img.naturalHeight > MAX_IMAGE_PIXELS) {
-        setErrorMsg(
-          isEn
-            ? 'Image exceeds 16 MP (4096 × 4096). Please resize it first.'
-            : isTw
-              ? '圖片超過 16 MP（4096 × 4096）上限，請先縮小尺寸。'
-              : '图片超过 16 MP（4096 × 4096）上限，请先缩小尺寸。',
-        );
+      const origW = img.naturalWidth;
+      const origH = img.naturalHeight;
+      const overPixels = origW * origH > MAX_IMAGE_PIXELS;
+      const overBytes = candidate.size > MAX_UPLOAD_BYTES;
+
+      if (!overPixels && !overBytes) {
+        setFile(candidate);
+        trackEvent('visual_enhancer_image_selected', { locale, resized: false });
         return;
       }
-      setFile(candidate);
+
+      // Auto-downscale oversized photos (> 16 MP or > 10 MiB) locally so users never hit upload rejections.
+      let scale = 1;
+      if (overPixels) scale = Math.sqrt((MAX_IMAGE_PIXELS * 0.94) / (origW * origH));
+      if (overBytes && scale > 0.85) scale = Math.min(scale, Math.sqrt((MAX_UPLOAD_BYTES * 0.72) / candidate.size));
+      const targetW = Math.max(1, Math.floor(origW * scale));
+      const targetH = Math.max(1, Math.floor(origH * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        setErrorMsg(isEn ? `Image exceeds ${MAX_UPLOAD_MIB} MiB / 16 MP.` : isTw ? `圖片超過 ${MAX_UPLOAD_MIB} MiB / 16 MP 上限。` : `图片超过 ${MAX_UPLOAD_MIB} MiB / 16 MP 上限。`);
+        return;
+      }
+      ctx.drawImage(img, 0, 0, targetW, targetH);
+      for (const quality of [0.9, 0.82, 0.72]) {
+        const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+        if (blob && blob.size > 0 && blob.size <= MAX_UPLOAD_BYTES) {
+          const base = candidate.name.replace(/\.[^.]+$/, '') || 'dlss5app-input';
+          setFile(new File([blob], `${base}.jpg`, { type: 'image/jpeg' }));
+          setAutoResizedNote(
+            isEn
+              ? `Auto-optimized from ${origW}×${origH} to ${targetW}×${targetH} for reliable upload.`
+              : isTw
+                ? `已自動從 ${origW}×${origH} 最佳化為 ${targetW}×${targetH} 以提升上傳成功率。`
+                : `已自动从 ${origW}×${origH} 优化为 ${targetW}×${targetH} 以避免上传失败。`,
+          );
+          trackEvent('visual_enhancer_image_selected', { locale, resized: true });
+          return;
+        }
+      }
+      setErrorMsg(
+        isEn
+          ? `Image exceeds the ${MAX_UPLOAD_MIB} MiB / 16 MP limit even after compression.`
+          : isTw
+            ? `壓縮後仍超過 ${MAX_UPLOAD_MIB} MiB / 16 MP 上限，請換一張較小圖片。`
+            : `压缩后仍超过 ${MAX_UPLOAD_MIB} MiB / 16 MP 上限，请换一张较小图片。`,
+      );
     };
     img.onerror = () => {
       URL.revokeObjectURL(probeUrl);
@@ -239,16 +270,34 @@ export default function VisualEnhancer() {
         throw new Error(ticket.error || 'Could not create upload ticket.');
       }
 
-      const putRes = await fetch(ticket.upload_url, {
-        method: 'PUT',
-        headers: ticket.headers || { 'Content-Type': file.type },
-        body: file,
-      });
-      if (!putRes.ok) {
+      let putOk = false;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const putRes = await fetch(ticket.upload_url, {
+            method: 'PUT',
+            headers: ticket.headers || { 'Content-Type': file.type },
+            body: file,
+          });
+          if (putRes.ok) {
+            putOk = true;
+            break;
+          }
+        } catch {
+          // retry once on transient network hiccup
+        }
+        if (attempt === 0) await new Promise(r => setTimeout(r, 1200));
+      }
+      if (!putOk) {
+        trackEvent('visual_enhancer_upload_failure', { locale, mode });
         throw new Error(
-          isEn ? 'Image upload failed. Please try again.' : isTw ? '圖片上傳失敗，請重試。' : '图片上传失败，请重试。',
+          isEn
+            ? 'Image upload was interrupted by a network issue. Click retry or try a smaller image.'
+            : isTw
+              ? '網路波動導致圖片上傳中斷，請點擊重試或換一張較小圖片。'
+              : '网络波动导致图片上传中断，请点击重试或换一张较小图片。',
         );
       }
+      trackEvent('visual_enhancer_upload_success', { locale, mode });
 
       const submitRes = await fetch('/api/visual-enhance?action=submit', {
         method: 'POST',
@@ -581,6 +630,9 @@ export default function VisualEnhancer() {
                     </span>
                   )}
                 </span>
+              )}
+              {autoResizedNote && (
+                <span className="text-xs text-primary">{autoResizedNote}</span>
               )}
             </div>
           )}

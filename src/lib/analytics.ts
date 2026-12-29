@@ -30,5 +30,14 @@ export function trackPageView(path: string, language: string) {
     page_location: `${window.location.origin}${path}`,
     page_title: document.title,
     language,
+    site_host: window.location.hostname,
+  });
+}
+
+export function trackEvent(eventName: string, params: Record<string, AnalyticsValue> = {}) {
+  if (typeof window === 'undefined') return;
+  window.gtag?.('event', eventName, {
+    site_host: window.location.hostname,
+    ...params,
   });
 }
