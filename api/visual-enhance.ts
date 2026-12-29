@@ -16,7 +16,12 @@ const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const MAX_IMAGE_PIXELS = 16_777_216;
 const DEFAULT_BASE_URL = 'https://dashboard.alphanetplus.com';
 const ALLOWED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
-const HOURLY_LIMIT = Math.max(1, Number(process.env.VISUAL_ENHANCE_HOURLY_LIMIT || 10));
+const DAILY_FREE_LIMIT = Math.max(
+  1,
+  Number(process.env.VISUAL_ENHANCE_DAILY_LIMIT || process.env.VISUAL_ENHANCE_HOURLY_LIMIT || 3),
+);
+const UPGRADE_PRICING_URL =
+  'https://www.dlss5nvidia.com/pricing?utm_source=dlss5app&utm_medium=quota_gate&utm_campaign=visual_enhancer';
 
 const PRESET_PROMPTS: Record<string, (w: number, h: number) => string> = {
   enhance: (w, h) =>
@@ -29,20 +34,20 @@ const PRESET_PROMPTS: Record<string, (w: number, h: number) => string> = {
     'Redraw as a polished game concept-art visual reference. Preserve composition and avoid text.',
 };
 
-// Lightweight per-instance sliding-window rate guard (best effort on serverless).
+// Lightweight per-instance 24h sliding-window quota guard (best effort on serverless).
 const rateBuckets = new Map<string, number[]>();
 
-function checkRateLimit(ip: string): boolean {
+function consumeDailyQuota(ip: string): { allowed: boolean; remaining: number; limit: number } {
   const now = Date.now();
-  const windowMs = 60 * 60 * 1000;
+  const windowMs = 24 * 60 * 60 * 1000;
   const recent = (rateBuckets.get(ip) || []).filter((ts) => now - ts < windowMs);
-  if (recent.length >= HOURLY_LIMIT) {
+  if (recent.length >= DAILY_FREE_LIMIT) {
     rateBuckets.set(ip, recent);
-    return false;
+    return { allowed: false, remaining: 0, limit: DAILY_FREE_LIMIT };
   }
   recent.push(now);
   rateBuckets.set(ip, recent);
-  return true;
+  return { allowed: true, remaining: Math.max(0, DAILY_FREE_LIMIT - recent.length), limit: DAILY_FREE_LIMIT };
 }
 
 const roundTo16 = (v: number) => Math.max(16, Math.round(v / 16) * 16);
@@ -135,6 +140,7 @@ export default async function handler(req: ReqLike, res: ResLike) {
       maxEdge: ENHANCE_MAX_EDGE,
       maxUploadBytes: MAX_UPLOAD_BYTES,
       maxPixels: MAX_IMAGE_PIXELS,
+      dailyFreeLimit: DAILY_FREE_LIMIT,
     });
   }
 
@@ -180,9 +186,14 @@ export default async function handler(req: ReqLike, res: ResLike) {
 
     if (action === 'submit') {
       if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-      if (!checkRateLimit(ip)) {
+      const quota = consumeDailyQuota(ip);
+      if (!quota.allowed) {
         return res.status(429).json({
-          error: 'Hourly limit reached on this instance. Please try again shortly.',
+          code: 'quota_exceeded',
+          error: `Daily free limit (${quota.limit} images) reached. Upgrade on DLSS5NVIDIA Pro for monthly credits, batch desktop processing and more tools.`,
+          quotaLimit: quota.limit,
+          quotaRemaining: 0,
+          upgradeUrl: UPGRADE_PRICING_URL,
         });
       }
 
@@ -229,6 +240,8 @@ export default async function handler(req: ReqLike, res: ResLike) {
         outputHeight: out.height,
         effectiveFactor: out.effectiveFactor,
         clamped: out.clamped,
+        quotaLimit: quota.limit,
+        quotaRemaining: quota.remaining,
       });
     }
 

@@ -29,6 +29,31 @@ import {
 
 const canonicalHost = 'https://www.dlss5.app';
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const DEFAULT_DAILY_FREE_LIMIT = 3;
+const PRICING_BASE_URL = 'https://www.dlss5nvidia.com/pricing';
+
+const todayQuotaKey = () => `dlss5app:ve:daily:${new Date().toISOString().slice(0, 10)}`;
+
+function readLocalDailyUsed(): number {
+  try {
+    const raw = window.localStorage.getItem(todayQuotaKey());
+    const n = Number(raw);
+    return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function writeLocalDailyUsed(count: number) {
+  try {
+    window.localStorage.setItem(todayQuotaKey(), String(Math.max(0, Math.floor(count))));
+  } catch {
+    // ignore private-mode storage errors
+  }
+}
+
+const pricingUrl = (placement: 'quota_gate' | 'result_upsell' | 'quota_pill') =>
+  `${PRICING_BASE_URL}?utm_source=dlss5app&utm_medium=${placement}&utm_campaign=visual_enhancer`;
 
 type JobPhase = 'idle' | 'uploading' | 'queued' | 'running' | 'succeeded' | 'failed';
 
@@ -48,6 +73,9 @@ export default function VisualEnhancer() {
 
   // Live API health state
   const [apiStatus, setApiStatus] = useState<'checking' | 'ready' | 'unconfigured' | 'offline'>('checking');
+  const [dailyLimit, setDailyLimit] = useState(DEFAULT_DAILY_FREE_LIMIT);
+  const [dailyUsed, setDailyUsed] = useState(() => (typeof window !== 'undefined' ? readLocalDailyUsed() : 0));
+  const [quotaReached, setQuotaReached] = useState(false);
 
   // Own-image upload & processing state
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -69,12 +97,17 @@ export default function VisualEnhancer() {
     fetch('/api/visual-enhance?action=health', { cache: 'no-store' })
       .then(async res => {
         if (!res.ok) return null;
-        return (await res.json()) as { configured?: boolean };
+        return (await res.json()) as { configured?: boolean; dailyFreeLimit?: number };
       })
       .then(data => {
         if (cancelled) return;
         if (!data) setApiStatus('offline');
-        else setApiStatus(data.configured ? 'ready' : 'unconfigured');
+        else {
+          setApiStatus(data.configured ? 'ready' : 'unconfigured');
+          if (typeof data.dailyFreeLimit === 'number' && data.dailyFreeLimit >= 1) {
+            setDailyLimit(data.dailyFreeLimit);
+          }
+        }
       })
       .catch(() => {
         if (!cancelled) setApiStatus('offline');
@@ -218,6 +251,7 @@ export default function VisualEnhancer() {
         if (data.status === 'SUCCEEDED' && data.resultUrl) {
           setResultUrl(data.resultUrl);
           setPhase('succeeded');
+          trackEvent('visual_enhancer_success', { locale, mode });
           return;
         }
         if (data.status === 'FAILED') {
@@ -241,8 +275,16 @@ export default function VisualEnhancer() {
     };
   }, [taskId, phase, isEn, isTw]);
 
+  const remainingFree = Math.max(0, dailyLimit - dailyUsed);
+  const isQuotaBlocked = quotaReached || remainingFree <= 0;
+
   const handleSubmit = async () => {
     if (!file || !dims || apiStatus !== 'ready') return;
+    if (isQuotaBlocked) {
+      setQuotaReached(true);
+      trackEvent('visual_enhancer_quota_reached', { locale, mode, source: 'client' });
+      return;
+    }
     setErrorMsg('');
     setResultUrl('');
     setPhase('uploading');
@@ -310,11 +352,33 @@ export default function VisualEnhancer() {
           height: dims.height,
         }),
       });
-      const job = (await submitRes.json()) as { taskId?: string; error?: string };
+      const job = (await submitRes.json()) as {
+        taskId?: string;
+        code?: string;
+        error?: string;
+        quotaLimit?: number;
+        quotaRemaining?: number;
+      };
+      if (submitRes.status === 429 || job.code === 'quota_exceeded') {
+        const limit = typeof job.quotaLimit === 'number' ? job.quotaLimit : dailyLimit;
+        setDailyLimit(limit);
+        setDailyUsed(limit);
+        writeLocalDailyUsed(limit);
+        setQuotaReached(true);
+        setPhase('idle');
+        trackEvent('visual_enhancer_quota_reached', { locale, mode, source: 'server_429' });
+        return;
+      }
       if (!submitRes.ok || !job.taskId) {
         throw new Error(job.error || 'Could not start processing task.');
       }
 
+      const nextUsed =
+        typeof job.quotaRemaining === 'number'
+          ? Math.max(dailyUsed + 1, (job.quotaLimit || dailyLimit) - job.quotaRemaining)
+          : dailyUsed + 1;
+      setDailyUsed(nextUsed);
+      writeLocalDailyUsed(nextUsed);
       setTaskId(job.taskId);
       setPhase('queued');
     } catch (err) {
@@ -332,6 +396,7 @@ export default function VisualEnhancer() {
   };
 
   const downloadImage = async (url: string, fileName: string) => {
+    trackEvent('visual_enhancer_download', { locale, mode });
     setDownloading(true);
     try {
       const res = await fetch(url);
@@ -708,16 +773,91 @@ export default function VisualEnhancer() {
             </div>
           )}
 
+          {/* Free daily quota pill + Pro shortcut */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-outline-variant/25 bg-surface-container/60 px-4 py-2.5 text-xs">
+            <span className="text-on-surface-variant">
+              {isEn ? (
+                <>
+                  Free browser quota today (no login):{' '}
+                  <strong className={remainingFree > 0 ? 'text-primary' : 'text-amber-300'}>
+                    {remainingFree} / {dailyLimit} left
+                  </strong>
+                </>
+              ) : isTw ? (
+                <>
+                  今日免登入免費體驗額度：{' '}
+                  <strong className={remainingFree > 0 ? 'text-primary' : 'text-amber-300'}>
+                    剩餘 {remainingFree} / {dailyLimit} 次
+                  </strong>
+                </>
+              ) : (
+                <>
+                  今日免登录免费体验额度：{' '}
+                  <strong className={remainingFree > 0 ? 'text-primary' : 'text-amber-300'}>
+                    剩余 {remainingFree} / {dailyLimit} 次
+                  </strong>
+                </>
+              )}
+            </span>
+            <a
+              href={pricingUrl('quota_pill')}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('visual_enhancer_upgrade_click', { placement: 'quota_pill', locale, mode })}
+              className="inline-flex items-center gap-1 font-headline font-bold text-primary hover:underline"
+            >
+              {isEn ? 'Need batch / higher limits? DLSS5NVIDIA Pro' : isTw ? '需要批量 / 更多額度？查看 Pro 方案' : '需要批量 / 更多额度？查看 Pro 方案'}
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          {isQuotaBlocked && !resultUrl && (
+            <div
+              role="region"
+              aria-label={isEn ? 'Upgrade for more credits' : isTw ? '升級以獲取更多額度' : '升级以获取更多额度'}
+              className="rounded-2xl border border-primary/40 bg-primary/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div className="space-y-1.5">
+                <p className="font-headline font-bold text-white text-base">
+                  {isEn
+                    ? `You’ve used all ${dailyLimit} free no-login runs for today`
+                    : isTw
+                      ? `今日 ${dailyLimit} 次免登入免費體驗已用完`
+                      : `今日 ${dailyLimit} 次免登录免费体验已用完`}
+                </p>
+                <p className="text-xs text-on-surface-variant leading-relaxed">
+                  {isEn
+                    ? 'Unlock monthly credits, batch desktop processing (DLSS5 Enhance), portrait retouch, background cutout and higher-volume runs on our companion billing portal.'
+                    : isTw
+                      ? '前往主站會員中心解鎖月度額度、Windows / macOS 批量桌面工具、人物精修、去背與更多 AI 影像工具。'
+                      : '前往主站会员中心解锁月度额度、Windows / macOS 批量桌面工具、人物精修、抠图与更多 AI 影像工具。'}
+                </p>
+              </div>
+              <a
+                href={pricingUrl('quota_gate')}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('visual_enhancer_upgrade_click', { placement: 'quota_gate', locale, mode })}
+                className="inline-flex items-center justify-center gap-2 shrink-0 px-5 py-3 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm hover:opacity-90"
+              >
+                {isEn ? 'View Pro Plans' : isTw ? '查看 Pro 方案' : '查看 Pro 方案'}
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+          )}
+
           {!resultUrl ? (
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                disabled={!file || !dims || busy || apiStatus !== 'ready'}
+                disabled={!file || !dims || busy || apiStatus !== 'ready' || isQuotaBlocked}
                 onClick={() => void handleSubmit()}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm hover:opacity-90 transition-opacity disabled:opacity-45 disabled:cursor-not-allowed"
               >
                 {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-                {isEn ? 'Run Visual Enhancer' : isTw ? '開始視覺增強' : '开始视觉增强'}
+                {isQuotaBlocked
+                  ? (isEn ? 'Daily free quota reached' : isTw ? '今日免費額度已用完' : '今日免费额度已用完')
+                  : (isEn ? 'Run Visual Enhancer' : isTw ? '開始視覺增強' : '开始视觉增强')}
               </button>
               {file && !busy && (
                 <button
@@ -756,6 +896,34 @@ export default function VisualEnhancer() {
                   <RefreshCw className="w-4 h-4" />
                   {isEn ? 'Process another image' : isTw ? '處理另一張圖片' : '处理另一张图片'}
                 </button>
+              </div>
+              <div className="rounded-2xl border border-primary/30 bg-surface-container p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <p className="font-headline font-bold text-white text-sm">
+                    {isEn
+                      ? 'Like the result? Unlock batch runs & desktop processing'
+                      : isTw
+                        ? '滿意這次效果？解鎖批量處理與更多工具'
+                        : '满意这次效果？解锁批量处理与更多工具'}
+                  </p>
+                  <p className="text-xs text-on-surface-variant leading-relaxed">
+                    {isEn
+                      ? `Remaining free today: ${remainingFree} / ${dailyLimit}. DLSS5NVIDIA Pro adds monthly credits, Windows/macOS batch desktop app, character outfit/retouch and background tools.`
+                      : isTw
+                        ? `今日剩餘免費額度：${remainingFree} / ${dailyLimit}。升級 DLSS5NVIDIA Pro 可獲月度額度、批量桌面端、人物換裝精修與去背工具。`
+                        : `今日剩余免费额度：${remainingFree} / ${dailyLimit}。升级 DLSS5NVIDIA Pro 可获月度额度、批量桌面端、人物换装精修与抠图工具。`}
+                  </p>
+                </div>
+                <a
+                  href={pricingUrl('result_upsell')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('visual_enhancer_upgrade_click', { placement: 'result_upsell', locale, mode })}
+                  className="inline-flex items-center justify-center gap-1.5 shrink-0 px-4 py-2.5 rounded-xl border border-primary/60 text-primary font-headline font-bold text-xs hover:bg-primary hover:text-on-primary transition-colors"
+                >
+                  {isEn ? 'Upgrade on DLSS5NVIDIA →' : isTw ? '前往 Pro 方案 →' : '前往 Pro 方案 →'}
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
           )}
