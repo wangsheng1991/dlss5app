@@ -616,15 +616,15 @@ export default function VisualEnhancer() {
                 <p className="leading-relaxed">
                   {apiStatus === 'unconfigured'
                     ? (isEn
-                        ? 'This deployment does not have ALPHANET_API_KEY configured yet, so live uploads are paused here. All 7 built-in examples above remain fully interactive.'
+                        ? 'Live processing is temporarily paused on this preview deployment. All 7 built-in examples above remain fully interactive.'
                         : isTw
-                          ? '目前部署環境尚未設定 ALPHANET_API_KEY，因此暫停處理自訂上傳圖片。上方 7 組內建範例仍可完整互動體驗。'
-                          : '当前部署环境尚未配置 ALPHANET_API_KEY，因此暂未启用自定义上传处理。上方 7 组内置示例仍可流畅体验。')
+                          ? '目前預覽環境暫停處理自訂上傳圖片。上方 7 組內建範例仍可完整互動體驗。'
+                          : '当前预览环境暂未启用自定义上传处理。上方 7 组内置示例仍可流畅体验。')
                     : (isEn
-                        ? 'The live processing endpoint is unreachable in this preview environment (static dev server). Deploy to Vercel with ALPHANET_API_KEY enabled to run live uploads.'
+                        ? 'The live processing endpoint is unreachable in this preview environment. Try again shortly or use the hosted enhancer.'
                         : isTw
-                          ? '目前環境無法連線至後端處理介面（可能為純靜態預覽）。部署至 Vercel 並設定 ALPHANET_API_KEY 後即可直接處理。'
-                          : '当前环境无法连接到后端处理接口（可能为纯静态预览）。部署到 Vercel 并配置 ALPHANET_API_KEY 后即可直接处理。')}
+                          ? '目前環境暫時無法連線至後端處理介面，請稍後重試或使用託管增強頁。'
+                          : '当前环境暂时无法连接到后端处理接口，请稍后重试或使用托管增强页。')}
                 </p>
               </div>
               <a
