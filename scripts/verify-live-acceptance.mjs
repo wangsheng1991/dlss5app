@@ -51,6 +51,7 @@ async function main() {
     'https://www.dlss5.app/zh-CN/video-enhancer',
     'https://www.dlss5.app/zh-TW/video-enhancer',
     'https://www.dlss5.app/en/open-source',
+    'https://www.dlss5.app/examples/desktop/dlss5-enhance-desktop.webp',
     'https://www.dlss5.app/en/gpu/rtx4060ti',
     'https://www.dlss5.app/en/compare',
     'https://www.dlss5.app/en/blog/dlss5-autopilot-dlss-5-guide',
@@ -61,7 +62,7 @@ async function main() {
   const badAppRoutes = appRouteResults.filter((r) => r.status !== 200).map((r) => `${r.url}(${r.status})`);
   const videoHtmlOk = appRouteResults[2].text.includes('DLSS 5 Video Enhancer') && appRouteResults[2].text.includes('Veyra-NRVideo');
   const openSourceHtmlOk = appRouteResults[5].text.includes('DLSS5-Autopilot') && appRouteResults[5].text.includes('FrameGen-Manager-Next');
-  const gpuHtmlOk = appRouteResults[6].text.includes('windows-runnable-today') && appRouteResults[6].text.includes('/video-enhancer');
+  const gpuHtmlOk = appRouteResults[7].text.includes('windows-runnable-today') && appRouteResults[7].text.includes('/video-enhancer');
   const [sitemap, rssEn, rssZh] = await Promise.all([
     fetchText('https://www.dlss5.app/sitemap.xml'),
     fetchText('https://www.dlss5.app/rss.xml'),
@@ -106,6 +107,7 @@ async function main() {
     'Magpie-v0.13.1-x64.zip',
     'FrameGenManagerNext-2.8.1-win-Setup.exe',
     'Make Blurry Games & Video Windows Crisp',
+    'dlss5-enhance-desktop.webp',
   ];
   const missingAppTokens = appTokens.filter((t) => !appBundleText.includes(t));
   record(

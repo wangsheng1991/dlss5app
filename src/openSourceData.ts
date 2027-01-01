@@ -26,9 +26,35 @@ export type PackageStatus =
 
 export type LocalizedText = { en: string; 'zh-CN': string; 'zh-TW': string };
 
+export interface FlagshipSplitVisual {
+  mode: 'split';
+  before: string;
+  after: string;
+  width: number;
+  height: number;
+  leftTag: LocalizedText;
+  rightTag: LocalizedText;
+  caption: LocalizedText;
+  disclosure: LocalizedText;
+}
+
+export interface FlagshipAppUiVisual {
+  mode: 'app-ui';
+  image: string;
+  width: number;
+  height: number;
+  badge: LocalizedText;
+  caption: LocalizedText;
+  zoomHint: LocalizedText;
+}
+
+export type FlagshipVisual = FlagshipSplitVisual | FlagshipAppUiVisual;
+
 export interface FlagshipWindowsApp {
   id: string;
   name: string;
+  /** Visual preview banner shown at the top of each flagship card. */
+  visual: FlagshipVisual;
   /** Problem-first headline so any user knows what it solves in 2 seconds. */
   headline: LocalizedText;
   /** Concrete pain point the user is experiencing right now. */
@@ -61,6 +87,21 @@ export const FLAGSHIP_WINDOWS_APPS: FlagshipWindowsApp[] = [
   {
     id: 'magpie',
     name: 'Magpie',
+    visual: {
+      mode: 'split',
+      before: '/examples/game-style/game-cyber-1-before.jpg',
+      after: '/examples/game-style/game-cyber-1-after.jpg',
+      width: 768,
+      height: 512,
+      leftTag: { en: '720p Window', 'zh-CN': '720p 窗口原画', 'zh-TW': '720p 視窗原畫' },
+      rightTag: { en: 'Scaled Full-Screen', 'zh-CN': '实时高清放大', 'zh-TW': '即時高清放大' },
+      caption: {
+        en: 'Hover or click · Win + Shift + A scales any window cleanly',
+        'zh-CN': '鼠标划过/点击对比 · Win + Shift + A 一键全屏放大',
+        'zh-TW': '滑鼠移入/點擊對比 · Win + Shift + A 一鍵全螢幕放大',
+      },
+      disclosure: { en: 'Visual preview', 'zh-CN': '效果示意', 'zh-TW': '效果示意' },
+    },
     headline: {
       en: 'Make Blurry Games & Video Windows Crisp — Zero Ban Risk',
       'zh-CN': '老游戏 / 模糊视频窗口一键变高清，绝不改文件、零封号风险',
@@ -127,6 +168,21 @@ export const FLAGSHIP_WINDOWS_APPS: FlagshipWindowsApp[] = [
   {
     id: 'dlss5-autopilot',
     name: 'DLSS5-Autopilot',
+    visual: {
+      mode: 'split',
+      before: '/examples/game-style/game-fantasy-1-before.jpg',
+      after: '/examples/game-style/game-fantasy-1-after.jpg',
+      width: 687,
+      height: 572,
+      leftTag: { en: 'Stock Game', 'zh-CN': '默认单机画面', 'zh-TW': '預設單機畫面' },
+      rightTag: { en: '1-Click Preset', 'zh-CN': '一键预设增强', 'zh-TW': '一鍵預設增強' },
+      caption: {
+        en: 'Hover or click · Auto-scans Steam / Epic / GOG with 1-click restore',
+        'zh-CN': '鼠标划过/点击对比 · 自动扫描单机库并保留一键备份',
+        'zh-TW': '滑鼠移入/點擊對比 · 自動掃描單機庫並保留一鍵備份',
+      },
+      disclosure: { en: 'Visual preview', 'zh-CN': '效果示意', 'zh-TW': '效果示意' },
+    },
     headline: {
       en: '1-Click Single-Player DLSS 5 & OptiScaler Setup (No Manual .ini)',
       'zh-CN': '一键给单机游戏自动配好 DLSS 5 / OptiScaler，不用手改配置',
@@ -193,6 +249,21 @@ export const FLAGSHIP_WINDOWS_APPS: FlagshipWindowsApp[] = [
   {
     id: 'veyra-nrvideo',
     name: 'Veyra-NRVideo',
+    visual: {
+      mode: 'split',
+      before: '/examples/real-video/f1-input-frame.jpg',
+      after: '/examples/real-video/f1-reference-frame.jpg',
+      width: 1280,
+      height: 720,
+      leftTag: { en: '720p Video Input', 'zh-CN': '720p 原始视频帧', 'zh-TW': '720p 原始影片幀' },
+      rightTag: { en: 'Enhanced Frame', 'zh-CN': '实时增强参考', 'zh-TW': '即時增強參考' },
+      caption: {
+        en: 'Real 720p frame comparison · MP4 / MKV & PS5/Switch capture cards',
+        'zh-CN': '实拍 720p 视频帧对比 · 支持本地影片与主机 HDMI 采集卡',
+        'zh-TW': '實拍 720p 影片幀對比 · 支援本機影片與主機 HDMI 擷取卡',
+      },
+      disclosure: { en: '720p frame', 'zh-CN': '720p 抽帧', 'zh-TW': '720p 抽幀' },
+    },
     headline: {
       en: 'Turn PS5/Switch Capture Cards & 720p Local MP4s Crisp & Fluid',
       'zh-CN': '把 PS5/Switch 采集卡画面和本地 720p 影片，实时变清晰流畅',
@@ -259,6 +330,21 @@ export const FLAGSHIP_WINDOWS_APPS: FlagshipWindowsApp[] = [
   {
     id: 'framegen-manager-next',
     name: 'FrameGen-Manager-Next',
+    visual: {
+      mode: 'split',
+      before: '/examples/game-style/game-sci-fi-1-before.jpg',
+      after: '/examples/game-style/game-sci-fi-1-after.jpg',
+      width: 768,
+      height: 512,
+      leftTag: { en: 'Base Render', 'zh-CN': '原始渲染', 'zh-TW': '原始渲染' },
+      rightTag: { en: 'FrameGen Console', 'zh-CN': '补帧与渲染预设', 'zh-TW': '補幀與渲染預設' },
+      caption: {
+        en: 'Hover or click · Multi-GPU Frame Gen & reversible per-game backups',
+        'zh-CN': '鼠标划过/点击对比 · 统一管理补帧后端与逐游戏自动备份',
+        'zh-TW': '滑鼠移入/點擊對比 · 統一管理補幀後端與逐遊戲自動備份',
+      },
+      disclosure: { en: 'Visual preview', 'zh-CN': '效果示意', 'zh-TW': '效果示意' },
+    },
     headline: {
       en: 'Boost Single-Player FPS with Multi-GPU Frame Gen & Auto Backups',
       'zh-CN': '单机游戏帧率不够高？统一管理补帧方案、双卡协作与自动备份',
@@ -325,6 +411,21 @@ export const FLAGSHIP_WINDOWS_APPS: FlagshipWindowsApp[] = [
   {
     id: 'optiscaler',
     name: 'OptiScaler',
+    visual: {
+      mode: 'split',
+      before: '/examples/enhancer/case-architecture-low.jpg',
+      after: '/examples/enhancer/case-architecture.jpg',
+      width: 1200,
+      height: 800,
+      leftTag: { en: 'Locked Upscaler', 'zh-CN': '原生单一超分', 'zh-TW': '原生單一超分' },
+      rightTag: { en: 'DLSS / FSR / XeSS', 'zh-CN': 'Insert 面板自由切换', 'zh-TW': 'Insert 選單自由切換' },
+      caption: {
+        en: 'Hover or click · Press Insert in-game to swap upscalers & sharpness',
+        'zh-CN': '鼠标划过/点击对比 · 游戏内按 Insert 实时切换超分管线',
+        'zh-TW': '滑鼠移入/點擊對比 · 遊戲內按 Insert 即時切換超分管線',
+      },
+      disclosure: { en: 'Visual preview', 'zh-CN': '效果示意', 'zh-TW': '效果示意' },
+    },
     headline: {
       en: 'Swap DLSS, FSR & XeSS Live Inside Single-Player Games (Pro Engine)',
       'zh-CN': '让 AMD / Intel 和老 RTX 卡也能在单机里自由切换超分管线',
@@ -391,6 +492,19 @@ export const FLAGSHIP_WINDOWS_APPS: FlagshipWindowsApp[] = [
   {
     id: 'our-enhancer-cli',
     name: 'DLSS5 Enhance Desktop',
+    visual: {
+      mode: 'app-ui',
+      image: '/examples/desktop/dlss5-enhance-desktop.webp',
+      width: 1280,
+      height: 935,
+      badge: { en: 'Real App UI', 'zh-CN': '实机界面', 'zh-TW': '實機介面' },
+      caption: {
+        en: 'Actual DLSS5 Enhance v0.1.1 desktop queue with 1-click Compare & Show',
+        'zh-CN': 'DLSS5 Enhance v0.1.1 真实桌面界面：批量队列、自动跳过与 Compare 对比',
+        'zh-TW': 'DLSS5 Enhance v0.1.1 真實桌面介面：批次佇列、自動略過與 Compare 對比',
+      },
+      zoomHint: { en: 'Zoom UI', 'zh-CN': '点击放大', 'zh-TW': '點擊放大' },
+    },
     headline: {
       en: 'Batch-Enhance Whole Screenshot Folders & Build Compare Reports',
       'zh-CN': '几十张模糊截图 / 视频帧，拖进文件夹一键批量变高清出对比图',

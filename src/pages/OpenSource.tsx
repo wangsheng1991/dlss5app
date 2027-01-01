@@ -18,6 +18,7 @@ import {
   Sparkles,
   Star,
 } from 'lucide-react';
+import CardVisualPreview, { type CardVisualConfig } from '../components/CardVisualPreview';
 import { trackEvent } from '../lib/analytics';
 import {
   CATEGORY_LABELS,
@@ -29,6 +30,7 @@ import {
   WINDOWS_SCENARIOS,
   getOpenSourceFaq,
   type FlagshipGoalId,
+  type FlagshipVisual,
   type ProjectCategory,
 } from '../openSourceData';
 
@@ -41,6 +43,31 @@ function goalIcon(goal: Exclude<FlagshipGoalId, 'all'>) {
   if (goal === 'singleplayer') return <Gamepad2 className="w-4 h-4 text-primary shrink-0" />;
   if (goal === 'video') return <Film className="w-4 h-4 text-primary shrink-0" />;
   return <Layers className="w-4 h-4 text-primary shrink-0" />;
+}
+
+function localizeVisual(visual: FlagshipVisual, locale: 'en' | 'zh-CN' | 'zh-TW'): CardVisualConfig {
+  if (visual.mode === 'app-ui') {
+    return {
+      mode: 'app-ui',
+      image: visual.image,
+      width: visual.width,
+      height: visual.height,
+      badge: visual.badge[locale],
+      caption: visual.caption[locale],
+      zoomHint: visual.zoomHint[locale],
+    };
+  }
+  return {
+    mode: 'split',
+    before: visual.before,
+    after: visual.after,
+    width: visual.width,
+    height: visual.height,
+    leftTag: visual.leftTag[locale],
+    rightTag: visual.rightTag[locale],
+    caption: visual.caption[locale],
+    disclosure: visual.disclosure[locale],
+  };
 }
 
 export default function OpenSource() {
@@ -268,14 +295,21 @@ export default function OpenSource() {
 
           {/* Flagship Boutique Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-            {visibleFlagship.map(app => {
+            {visibleFlagship.map((app, index) => {
               const isExpanded = expandedAppId === app.id;
               return (
                 <article
                   key={app.id}
-                  className="rounded-3xl border border-primary/30 bg-surface-container-low p-6 flex flex-col justify-between gap-5 shadow-[0_12px_32px_rgba(0,0,0,0.28)]"
+                  className="rounded-3xl border border-primary/30 bg-surface-container-low p-5 md:p-6 flex flex-col justify-between gap-4 shadow-[0_12px_32px_rgba(0,0,0,0.28)]"
                 >
                   <div className="space-y-4">
+                    {/* Top 16:9 Interactive Visual Preview Banner */}
+                    <CardVisualPreview
+                      visual={localizeVisual(app.visual, locale)}
+                      alt={`${app.name} — ${app.headline[locale]}`}
+                      priority={index < 2}
+                    />
+
                     {/* Problem-First Header: brand strip on top, big clear outcome headline below */}
                     <div className="space-y-2.5">
                       <div className="flex items-center justify-between gap-2">

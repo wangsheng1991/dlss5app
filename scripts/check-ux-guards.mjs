@@ -96,8 +96,13 @@ for (const token of ['video_enhancer_tool_click', 'video_enhancer_upgrade_click'
   if (!videoPage.includes(token)) failures.push(`src/pages/VideoEnhancer.tsx: missing required marker "${token}"`);
 }
 
+const cardPreview = readFileSync(join(root, 'src/components/CardVisualPreview.tsx'), 'utf8');
+if (!cardPreview.includes('aspect-video') || !cardPreview.includes('width={visual.width}') || !cardPreview.includes('height={visual.height}')) {
+  failures.push('src/components/CardVisualPreview.tsx: visual previews must lock aspect-video and explicit width/height to prevent CLS');
+}
+
 const openSourcePage = readFileSync(join(root, 'src/pages/OpenSource.tsx'), 'utf8');
-for (const token of ['FLAGSHIP_WINDOWS_APPS', 'DEVELOPER_RESEARCH_PROJECTS', 'open_source_scenario_select', 'windows-safe-install', 'windows-quick-matrix', 'app.headline', 'app.painPoint', 'app.outcome']) {
+for (const token of ['FLAGSHIP_WINDOWS_APPS', 'DEVELOPER_RESEARCH_PROJECTS', 'CardVisualPreview', 'open_source_scenario_select', 'windows-safe-install', 'windows-quick-matrix', 'app.headline', 'app.painPoint', 'app.outcome']) {
   if (!openSourcePage.includes(token)) failures.push(`src/pages/OpenSource.tsx: missing required marker "${token}"`);
 }
 

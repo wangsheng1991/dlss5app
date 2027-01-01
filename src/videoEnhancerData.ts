@@ -52,9 +52,25 @@ export const VIDEO_FRAME_SAMPLES: VideoFrameSample[] = [
   },
 ];
 
+export interface VideoToolVisual {
+  mode: 'split' | 'app-ui';
+  before?: string;
+  after?: string;
+  image?: string;
+  width: number;
+  height: number;
+  leftTag?: Record<VideoLocale, string>;
+  rightTag?: Record<VideoLocale, string>;
+  badge?: Record<VideoLocale, string>;
+  caption: Record<VideoLocale, string>;
+  disclosure?: Record<VideoLocale, string>;
+  zoomHint?: Record<VideoLocale, string>;
+}
+
 export interface VideoToolItem {
   id: string;
   name: string;
+  visual: VideoToolVisual;
   badge: Record<VideoLocale, string>;
   bestFor: Record<VideoLocale, string>;
   platform: string;
@@ -71,6 +87,17 @@ export const VIDEO_TOOLS_MATRIX: VideoToolItem[] = [
   {
     id: 'veyra-nrvideo',
     name: 'Veyra-NRVideo',
+    visual: {
+      mode: 'split',
+      before: '/examples/real-video/f1-input-frame.jpg',
+      after: '/examples/real-video/f1-reference-frame.jpg',
+      width: 1280,
+      height: 720,
+      leftTag: { en: '720p Source', 'zh-CN': '720p 原画', 'zh-TW': '720p 原畫' },
+      rightTag: { en: 'DX12 Enhanced', 'zh-CN': 'DX12 增强', 'zh-TW': 'DX12 增強' },
+      caption: { en: 'Real-time capture card & local MP4 enhancement', 'zh-CN': '主机采集卡与本地视频实时超分插帧', 'zh-TW': '主機擷取卡與本機影片即時超分插幀' },
+      disclosure: { en: '720p frame', 'zh-CN': '720p 抽帧', 'zh-TW': '720p 抽幀' },
+    },
     badge: {
       en: 'Real-time Capture & Video',
       'zh-CN': '实时采集卡 / 本地视频',
@@ -109,6 +136,17 @@ export const VIDEO_TOOLS_MATRIX: VideoToolItem[] = [
   {
     id: 'dlss5-video-player',
     name: 'DLSS5 Video Player',
+    visual: {
+      mode: 'split',
+      before: '/examples/real-video/f2-input-frame.jpg',
+      after: '/examples/real-video/f2-reference-frame.jpg',
+      width: 1280,
+      height: 720,
+      leftTag: { en: 'Original Frame', 'zh-CN': '原始视频帧', 'zh-TW': '原始影片幀' },
+      rightTag: { en: 'Side-by-Side Test', 'zh-CN': '逐帧对比测试', 'zh-TW': '逐幀對比測試' },
+      caption: { en: 'Inspect local video upscaling frame by frame', 'zh-CN': '专为本地视频逐帧对比超分与补帧测试', 'zh-TW': '專為本機影片逐幀對比超分與補幀測試' },
+      disclosure: { en: '720p frame', 'zh-CN': '720p 抽帧', 'zh-TW': '720p 抽幀' },
+    },
     badge: {
       en: 'Local Video Player',
       'zh-CN': '本地视频对比播放器',
@@ -147,6 +185,17 @@ export const VIDEO_TOOLS_MATRIX: VideoToolItem[] = [
   {
     id: 'magpie-window',
     name: 'Magpie (Window Scaling)',
+    visual: {
+      mode: 'split',
+      before: '/examples/game-style/game-cyber-1-before.jpg',
+      after: '/examples/game-style/game-cyber-1-after.jpg',
+      width: 768,
+      height: 512,
+      leftTag: { en: 'Windowed Player', 'zh-CN': '窗口化播放器', 'zh-TW': '視窗化播放器' },
+      rightTag: { en: 'Scaled Full-Screen', 'zh-CN': '一键全屏放大', 'zh-TW': '一鍵全螢幕放大' },
+      caption: { en: 'Works over PotPlayer, MPC-HC & browser video', 'zh-CN': '直接放大 PotPlayer / 浏览器视频，不改文件', 'zh-TW': '直接放大 PotPlayer / 瀏覽器影片，不改檔案' },
+      disclosure: { en: 'Visual preview', 'zh-CN': '效果示意', 'zh-TW': '效果示意' },
+    },
     badge: {
       en: 'Any Player Window',
       'zh-CN': '任意播放器窗口放大',
@@ -185,6 +234,15 @@ export const VIDEO_TOOLS_MATRIX: VideoToolItem[] = [
   {
     id: 'dlss5-studio-offline',
     name: 'DLSS 5 Studio (Offline Video Track)',
+    visual: {
+      mode: 'app-ui',
+      image: '/examples/desktop/dlss5-enhance-desktop.webp',
+      width: 1280,
+      height: 935,
+      badge: { en: 'Desktop Track', 'zh-CN': '桌面实机界面', 'zh-TW': '桌面實機介面' },
+      caption: { en: 'Offline RTX 20+ H.264 export + companion batch desktop app', 'zh-CN': '离线 RTX 20+ 视频导出 + 配套桌面批量工具', 'zh-TW': '離線 RTX 20+ 影片匯出 + 配套桌面批次工具' },
+      zoomHint: { en: 'Zoom UI', 'zh-CN': '点击放大', 'zh-TW': '點擊放大' },
+    },
     badge: {
       en: 'Offline H.264 Export',
       'zh-CN': '离线 H.264 视频导出',

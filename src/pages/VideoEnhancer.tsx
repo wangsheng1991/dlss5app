@@ -10,6 +10,7 @@ import {
   MonitorPlay,
   Sparkles,
 } from 'lucide-react';
+import CardVisualPreview, { type CardVisualConfig } from '../components/CardVisualPreview';
 import ImageSlider from '../components/ImageSlider';
 import { trackEvent } from '../lib/analytics';
 import {
@@ -295,72 +296,97 @@ export default function VideoEnhancer() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {VIDEO_TOOLS_MATRIX.map(tool => (
-              <article
-                key={tool.id}
-                className="rounded-2xl border border-outline-variant/25 bg-surface-container-low p-6 flex flex-col justify-between gap-5"
-              >
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-xl font-headline font-bold text-white">{tool.name}</h3>
-                    <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-primary/15 border border-primary/40 text-primary">
-                      {tool.badge[locale]}
-                    </span>
+            {VIDEO_TOOLS_MATRIX.map(tool => {
+              const cardVisual: CardVisualConfig =
+                tool.visual.mode === 'app-ui'
+                  ? {
+                      mode: 'app-ui',
+                      image: tool.visual.image || '/examples/desktop/dlss5-enhance-desktop.webp',
+                      width: tool.visual.width,
+                      height: tool.visual.height,
+                      badge: (tool.visual.badge || tool.badge)[locale],
+                      caption: tool.visual.caption[locale],
+                      zoomHint: tool.visual.zoomHint?.[locale] || (isEn ? 'Zoom' : '放大'),
+                    }
+                  : {
+                      mode: 'split',
+                      before: tool.visual.before || '/examples/real-video/f1-input-frame.jpg',
+                      after: tool.visual.after || '/examples/real-video/f1-reference-frame.jpg',
+                      width: tool.visual.width,
+                      height: tool.visual.height,
+                      leftTag: tool.visual.leftTag?.[locale] || 'Input',
+                      rightTag: tool.visual.rightTag?.[locale] || 'Enhanced',
+                      caption: tool.visual.caption[locale],
+                      disclosure: tool.visual.disclosure?.[locale] || (isEn ? 'Preview' : '示意'),
+                    };
+              return (
+                <article
+                  key={tool.id}
+                  className="rounded-2xl border border-outline-variant/25 bg-surface-container-low p-5 md:p-6 flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-3.5">
+                    <CardVisualPreview visual={cardVisual} alt={`${tool.name} — ${tool.badge[locale]}`} />
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-xl font-headline font-bold text-white">{tool.name}</h3>
+                      <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-primary/15 border border-primary/40 text-primary">
+                        {tool.badge[locale]}
+                      </span>
+                    </div>
+                    <p className="text-xs text-on-surface-variant/85 font-semibold">
+                      {tool.platform} · {tool.mode[locale]}
+                    </p>
+                    <p className="text-sm text-on-surface-variant leading-relaxed">{tool.bestFor[locale]}</p>
+                    <p className="text-xs text-amber-200/90 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2">
+                      {tool.boundary[locale]}
+                    </p>
                   </div>
-                  <p className="text-xs text-on-surface-variant/85 font-semibold">
-                    {tool.platform} · {tool.mode[locale]}
-                  </p>
-                  <p className="text-sm text-on-surface-variant leading-relaxed">{tool.bestFor[locale]}</p>
-                  <p className="text-xs text-amber-200/90 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2">
-                    {tool.boundary[locale]}
-                  </p>
-                </div>
 
-                <div className="flex flex-wrap gap-3 pt-3 border-t border-outline-variant/15 text-xs font-headline font-bold">
-                  {tool.isExternal ? (
-                    <a
-                      href={tool.primaryHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => trackEvent('video_enhancer_tool_click', { locale, toolId: tool.id })}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary hover:opacity-90"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      {tool.primaryLabel[locale]}
-                    </a>
-                  ) : (
-                    <Link
-                      to={`/${lang}${tool.primaryHref}`}
-                      onClick={() => trackEvent('video_enhancer_tool_click', { locale, toolId: tool.id })}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary hover:opacity-90"
-                    >
-                      {tool.primaryLabel[locale]}
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  )}
-                  {tool.secondaryHref && tool.secondaryLabel && (
-                    tool.secondaryHref.startsWith('http') ? (
+                  <div className="flex flex-wrap gap-3 pt-3 border-t border-outline-variant/15 text-xs font-headline font-bold">
+                    {tool.isExternal ? (
                       <a
-                        href={tool.secondaryHref}
+                        href={tool.primaryHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-outline-variant/40 text-white hover:border-primary/60"
+                        onClick={() => trackEvent('video_enhancer_tool_click', { locale, toolId: tool.id })}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary hover:opacity-90"
                       >
-                        {tool.secondaryLabel[locale]}
-                        <ExternalLink className="w-3.5 h-3.5" />
+                        <Download className="w-3.5 h-3.5" />
+                        {tool.primaryLabel[locale]}
                       </a>
                     ) : (
                       <Link
-                        to={`/${lang}${tool.secondaryHref}`}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-outline-variant/40 text-white hover:border-primary/60"
+                        to={`/${lang}${tool.primaryHref}`}
+                        onClick={() => trackEvent('video_enhancer_tool_click', { locale, toolId: tool.id })}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary hover:opacity-90"
                       >
-                        {tool.secondaryLabel[locale]}
+                        {tool.primaryLabel[locale]}
+                        <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
-                    )
-                  )}
-                </div>
-              </article>
-            ))}
+                    )}
+                    {tool.secondaryHref && tool.secondaryLabel && (
+                      tool.secondaryHref.startsWith('http') ? (
+                        <a
+                          href={tool.secondaryHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-outline-variant/40 text-white hover:border-primary/60"
+                        >
+                          {tool.secondaryLabel[locale]}
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      ) : (
+                        <Link
+                          to={`/${lang}${tool.secondaryHref}`}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-outline-variant/40 text-white hover:border-primary/60"
+                        >
+                          {tool.secondaryLabel[locale]}
+                        </Link>
+                      )
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 
