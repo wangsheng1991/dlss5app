@@ -87,11 +87,11 @@ export default function OpenSource() {
       : `严选 ${FLAGSHIP_WINDOWS_APPS.length} 款开箱即用的 Windows 精品工具（Magpie、DLSS5-Autopilot、Veyra-NRVideo、FrameGen-Manager-Next、OptiScaler、DLSS5 Enhance），附明确 Release 下载文件名、30 秒安装与回滚步骤，并另设 ${DEVELOPER_RESEARCH_PROJECTS.length} 个开发者跨卡研究仓库。`;
 
   const goalButtons: Array<[FlagshipGoalId, string]> = [
-    ['all', isEn ? `All ${FLAGSHIP_WINDOWS_APPS.length} Flagship` : isTw ? `全部 ${FLAGSHIP_WINDOWS_APPS.length} 款精品` : `全部 ${FLAGSHIP_WINDOWS_APPS.length} 款精品`],
-    ['window', isEn ? 'Zero-Risk Window Scaling' : isTw ? '零風險視窗放大' : '零风险窗口放大'],
-    ['singleplayer', isEn ? 'Single-Player Games' : isTw ? '單機遊戲增強' : '单机游戏增强'],
-    ['video', isEn ? 'Video & Capture' : isTw ? '影片與擷取卡' : '视频与采集卡'],
-    ['desktop', isEn ? 'Batch Desktop' : isTw ? '桌面批次工具' : '桌面批量工具'],
+    ['all', isEn ? `All ${FLAGSHIP_WINDOWS_APPS.length} Solutions` : isTw ? `全部 ${FLAGSHIP_WINDOWS_APPS.length} 個方案` : `全部 ${FLAGSHIP_WINDOWS_APPS.length} 个方案`],
+    ['window', isEn ? 'Blurry Window / Zero Ban Risk' : isTw ? '怕封號 / 舊遊戲視窗糊' : '怕封号 / 老游戏窗口糊'],
+    ['singleplayer', isEn ? 'Single-Player Visuals & FPS' : isTw ? '單機想提畫質提幀率' : '单机想提画质提帧率'],
+    ['video', isEn ? 'Blurry MP4 / PS5 Capture' : isTw ? '本機影片 / 擷取卡糊' : '本地视频 / 采集卡糊'],
+    ['desktop', isEn ? 'Batch-Fix Many Screenshots' : isTw ? '要批次修一堆截圖' : '要批量修一堆截图'],
   ];
 
   const devTabs: Array<[DevCategory, string]> = [
@@ -231,17 +231,17 @@ export default function OpenSource() {
             <div className="space-y-1.5">
               <h2 id="flagship-heading" className="text-2xl md:text-3xl font-headline font-bold text-white">
                 {isEn
-                  ? `Ready-to-Run Windows Flagships (${visibleFlagship.length})`
+                  ? `Pick by Problem You Want to Solve (${visibleFlagship.length})`
                   : isTw
-                    ? `即下即用 Windows 精品工具（${visibleFlagship.length} 款）`
-                    : `即下即用 Windows 精品工具（${visibleFlagship.length} 款）`}
+                    ? `按你要解決的問題直接選軟體（${visibleFlagship.length} 款精品）`
+                    : `按你要解决的问题直接选软件（${visibleFlagship.length} 款精品）`}
               </h2>
               <p className="text-sm text-on-surface-variant">
                 {isEn
-                  ? 'Every app below ships a ready Windows .exe or portable .zip. Click "Setup & Rollback" on any card to see the exact file to download.'
+                  ? 'No guessing what a GitHub repo name means — every card leads with the exact problem it solves, what you get immediately, and which Windows file to download.'
                   : isTw
-                    ? '以下工具均提供現成 Windows .exe 或綠色 .zip，展開卡片內的「安裝與回滾指南」即可查看該下載哪個檔案與 3 步上手流程。'
-                    : '以下工具均提供现成 Windows .exe 或绿色 .zip，展开卡片内的「安装与回滚指南」即可查看该下载哪个文件与 3 步上手流程。'}
+                    ? '不用猜英文倉庫名是什麼——每張卡一眼寫清「解決什麼痛點 → 裝完立刻能幹嘛」，展開即可看該下哪個檔與 10 秒回滾。'
+                    : '不用猜英文仓库名是什么——每张卡一眼写清「解决什么痛点 → 装完立刻能干嘛」，展开即可看该下哪个文件与 10 秒回滚。'}
               </p>
             </div>
           </div>
@@ -276,39 +276,48 @@ export default function OpenSource() {
                   className="rounded-3xl border border-primary/30 bg-surface-container-low p-6 flex flex-col justify-between gap-5 shadow-[0_12px_32px_rgba(0,0,0,0.28)]"
                 >
                   <div className="space-y-4">
-                    {/* Card Header — aligned & never collides */}
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-start gap-3 min-w-0">
-                        <div className="w-10 h-10 rounded-xl bg-primary/15 border border-primary/35 flex items-center justify-center shrink-0 mt-0.5">
-                          {goalIcon(app.goal)}
-                        </div>
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="text-xl font-headline font-bold text-white leading-tight">
-                              {app.name}
-                            </h3>
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/15 border border-primary/35 text-primary text-[11px] font-bold whitespace-nowrap">
-                              <Star className="w-3 h-3" />
-                              {app.starsLabel}
-                            </span>
+                    {/* Problem-First Header: brand strip on top, big clear outcome headline below */}
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0 flex-wrap">
+                          <div className="w-7 h-7 rounded-lg bg-primary/15 border border-primary/35 flex items-center justify-center shrink-0">
+                            {goalIcon(app.goal)}
                           </div>
-                          <p className="mt-1 text-xs text-on-surface-variant flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                            <span className="text-primary/90 font-semibold">{app.goalLabel[locale]}</span>
-                            <span>·</span>
-                            <span className="font-mono text-white/80">{app.latestVersion}</span>
-                            <span>·</span>
-                            <span>{app.licenseSpdx}</span>
-                          </p>
+                          <span className="font-headline font-bold text-sm text-primary">
+                            {app.name}
+                          </span>
+                          <span className="text-xs font-mono text-white/75">{app.latestVersion}</span>
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/5 border border-outline-variant/30 text-white/85 text-[11px] font-semibold whitespace-nowrap">
+                            <Star className="w-3 h-3 text-primary" />
+                            {app.starsLabel}
+                          </span>
+                          <span className="text-[11px] text-on-surface-variant">{app.licenseSpdx}</span>
                         </div>
+                        <span className="shrink-0 text-[11px] font-headline font-bold px-2.5 py-1 rounded-full bg-primary/15 border border-primary/35 text-primary whitespace-nowrap">
+                          {app.installBadge[locale]}
+                        </span>
                       </div>
-                      <span className="shrink-0 text-[11px] font-headline font-bold px-2.5 py-1 rounded-full bg-white/5 border border-outline-variant/35 text-white/90 whitespace-nowrap">
-                        {app.installBadge[locale]}
-                      </span>
+
+                      <h3 className="text-lg md:text-xl font-headline font-bold text-white leading-snug">
+                        {app.headline[locale]}
+                      </h3>
                     </div>
 
-                    <p className="text-sm text-white/85 leading-relaxed">
-                      {app.tagline[locale]}
-                    </p>
+                    {/* Problem -> Outcome visual callout */}
+                    <div className="rounded-2xl bg-black/30 border border-outline-variant/20 p-3.5 space-y-2.5 text-xs md:text-[13px] leading-relaxed">
+                      <div className="flex items-start gap-2.5">
+                        <span className="shrink-0 mt-0.5 px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-200 font-headline font-bold text-[10px] uppercase tracking-wider">
+                          {isEn ? 'Pain' : isTw ? '痛點' : '痛点'}
+                        </span>
+                        <p className="text-on-surface-variant">{app.painPoint[locale]}</p>
+                      </div>
+                      <div className="flex items-start gap-2.5 pt-2 border-t border-outline-variant/15">
+                        <span className="shrink-0 mt-0.5 px-2 py-0.5 rounded bg-primary/15 border border-primary/35 text-primary font-headline font-bold text-[10px] uppercase tracking-wider">
+                          {isEn ? 'Result' : isTw ? '效果' : '效果'}
+                        </span>
+                        <p className="text-white/90 font-medium">{app.outcome[locale]}</p>
+                      </div>
+                    </div>
 
                     {/* 2x2 Decision Grid */}
                     <div className="grid grid-cols-2 gap-2.5 text-xs">
@@ -442,35 +451,35 @@ export default function OpenSource() {
           </div>
         </section>
 
-        {/* Quick Side-by-Side Comparison Matrix */}
+        {/* Quick Side-by-Side Comparison Matrix (Problem -> Recommended Software) */}
         <section aria-labelledby="windows-quick-matrix" className="space-y-4">
           <h2 id="windows-quick-matrix" className="text-2xl md:text-3xl font-headline font-bold text-white">
             {isEn
-              ? '5-Second Comparison: Which One Should You Install?'
+              ? '5-Second Decision Table: Match Your Problem to the Right App'
               : isTw
-                ? '5 秒橫向對比：我該裝哪一款？'
-                : '5 秒横向对比：我该装哪一款？'}
+                ? '5 秒對號入座：依你的問題直接找到該裝哪一款'
+                : '5 秒对号入座：按你的问题直接找到该装哪一款'}
           </h2>
           <div className="rounded-2xl border border-outline-variant/25 bg-surface-container-low overflow-x-auto">
-            <table className="w-full text-left text-xs md:text-sm border-collapse min-w-[720px]">
+            <table className="w-full text-left text-xs md:text-sm border-collapse min-w-[760px]">
               <thead className="bg-surface-container text-on-surface-variant text-[11px] uppercase tracking-wider">
                 <tr>
-                  <th className="px-4 py-3.5 font-bold">{isEn ? 'Windows Tool' : isTw ? '工具名稱' : '工具名称'}</th>
-                  <th className="px-4 py-3.5 font-bold">{isEn ? 'Best For' : isTw ? '核心用途' : '核心用途'}</th>
-                  <th className="px-4 py-3.5 font-bold">{isEn ? 'Package' : isTw ? '安裝形態' : '安装形态'}</th>
+                  <th className="px-4 py-3.5 font-bold">{isEn ? 'What You Want to Solve' : isTw ? '你要解決的問題' : '你要解决的问题'}</th>
+                  <th className="px-4 py-3.5 font-bold">{isEn ? 'Install This App' : isTw ? '直接裝這款' : '直接装这款'}</th>
+                  <th className="px-4 py-3.5 font-bold">{isEn ? 'Package' : isTw ? '安裝包' : '安装包'}</th>
                   <th className="px-4 py-3.5 font-bold">{isEn ? 'GPUs' : isTw ? '支援顯示卡' : '支持显卡'}</th>
                   <th className="px-4 py-3.5 font-bold">{isEn ? 'Safety' : isTw ? '安全邊界' : '安全边界'}</th>
-                  <th className="px-4 py-3.5 font-bold text-right">{isEn ? 'Official Link' : isTw ? '官方下載' : '官方下载'}</th>
+                  <th className="px-4 py-3.5 font-bold text-right">{isEn ? 'Download' : isTw ? '官方下載' : '官方下载'}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline-variant/15">
                 {FLAGSHIP_WINDOWS_APPS.map(app => (
                   <tr key={app.id} className="hover:bg-white/[0.02] transition-colors">
-                    <td className="px-4 py-3.5 font-headline font-bold text-white whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-white font-medium">{app.scenarioShort[locale]}</td>
+                    <td className="px-4 py-3.5 font-headline font-bold text-primary whitespace-nowrap">
                       {app.name}
-                      <span className="ml-2 text-[11px] font-normal text-primary">{app.latestVersion}</span>
+                      <span className="ml-1.5 text-[11px] font-mono text-white/70">{app.latestVersion}</span>
                     </td>
-                    <td className="px-4 py-3.5 text-on-surface-variant">{app.goalLabel[locale]}</td>
                     <td className="px-4 py-3.5 text-white/85 whitespace-nowrap">
                       {app.installBadge[locale]} ({app.assetSize})
                     </td>

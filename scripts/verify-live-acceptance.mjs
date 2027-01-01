@@ -105,6 +105,7 @@ async function main() {
     'DLSS5-Autopilot-rs.exe',
     'Magpie-v0.13.1-x64.zip',
     'FrameGenManagerNext-2.8.1-win-Setup.exe',
+    'Make Blurry Games & Video Windows Crisp',
   ];
   const missingAppTokens = appTokens.filter((t) => !appBundleText.includes(t));
   record(

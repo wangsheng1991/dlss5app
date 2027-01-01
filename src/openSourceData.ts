@@ -29,6 +29,14 @@ export type LocalizedText = { en: string; 'zh-CN': string; 'zh-TW': string };
 export interface FlagshipWindowsApp {
   id: string;
   name: string;
+  /** Problem-first headline so any user knows what it solves in 2 seconds. */
+  headline: LocalizedText;
+  /** Concrete pain point the user is experiencing right now. */
+  painPoint: LocalizedText;
+  /** Concrete outcome right after installing/running the tool. */
+  outcome: LocalizedText;
+  /** One-line scenario cell for Column 1 of the comparison matrix. */
+  scenarioShort: LocalizedText;
   tagline: LocalizedText;
   goal: Exclude<FlagshipGoalId, 'all'>;
   goalLabel: LocalizedText;
@@ -53,6 +61,26 @@ export const FLAGSHIP_WINDOWS_APPS: FlagshipWindowsApp[] = [
   {
     id: 'magpie',
     name: 'Magpie',
+    headline: {
+      en: 'Make Blurry Games & Video Windows Crisp — Zero Ban Risk',
+      'zh-CN': '老游戏 / 模糊视频窗口一键变高清，绝不改文件、零封号风险',
+      'zh-TW': '舊遊戲 / 模糊影片視窗一鍵變高清，不改檔案、零封鎖風險',
+    },
+    painPoint: {
+      en: '720p/1080p older games or web videos look blurry on a 2K/4K screen, and you refuse to inject DLLs that risk anti-cheat bans.',
+      'zh-CN': '720p/1080p 老游戏或播放器在 2K/4K 屏上发糊，又不敢往游戏里塞补丁怕被反作弊封号。',
+      'zh-TW': '720p/1080p 舊遊戲或播放器在 2K/4K 螢幕上模糊，又不敢往遊戲塞補丁怕觸發反作弊。',
+    },
+    outcome: {
+      en: 'Press Win + Shift + A on any windowed game or player to scale it full-screen cleanly on NVIDIA, AMD or Intel GPUs.',
+      'zh-CN': '任意窗口按 Win + Shift + A 实时高清放大铺满全屏，N/A/I 全显卡通用，删文件夹即卸载。',
+      'zh-TW': '任意視窗按 Win + Shift + A 即時高清放大滿版，N/A/I 全顯示卡通用，刪資料夾即移除。',
+    },
+    scenarioShort: {
+      en: 'Blurry game/video window, zero game-file edits wanted',
+      'zh-CN': '老游戏/视频窗口糊，绝对不想改游戏文件',
+      'zh-TW': '舊遊戲/影片視窗糊，絕不想動遊戲檔案',
+    },
     tagline: {
       en: 'Zero-risk real-time window upscaling for any windowed game or video player — zero game-folder modifications.',
       'zh-CN': '零封号风险的任意窗口实时放大神器，支持老游戏、浏览器与本地播放器，完全不改游戏文件。',
@@ -99,6 +127,26 @@ export const FLAGSHIP_WINDOWS_APPS: FlagshipWindowsApp[] = [
   {
     id: 'dlss5-autopilot',
     name: 'DLSS5-Autopilot',
+    headline: {
+      en: '1-Click Single-Player DLSS 5 & OptiScaler Setup (No Manual .ini)',
+      'zh-CN': '一键给单机游戏自动配好 DLSS 5 / OptiScaler，不用手改配置',
+      'zh-TW': '一鍵幫單機遊戲自動配好 DLSS 5 / OptiScaler，免手改設定檔',
+    },
+    painPoint: {
+      en: 'Manually copying proxy DLLs and editing .ini files per game is error-prone, and breaking a 100 GB install is painful.',
+      'zh-CN': '想在单机里试神经渲染/超分，但自己找文件、改 .ini 太折腾，还怕改坏 100 GB 游戏重下。',
+      'zh-TW': '想在單機測試神經渲染/超分，但手動放檔案、改 .ini 太折騰，又怕弄壞上百 GB 遊戲。',
+    },
+    outcome: {
+      en: '20 MB native Rust app scans your Steam/Epic/GOG single-player library, applies presets in one click and restores stock files anytime.',
+      'zh-CN': '20 MB 轻量 Rust 单文件自动扫描 Steam/Epic/GOG 单机库，一键套用预设、不满意一键复原。',
+      'zh-TW': '20 MB 輕量 Rust 單檔自動掃描 Steam/Epic/GOG 單機庫，一鍵套用預設、隨時一鍵還原。',
+    },
+    scenarioShort: {
+      en: 'Auto-configure single-player games without manual configs',
+      'zh-CN': '单机游戏一键配好 DLSS 5 / OptiScaler',
+      'zh-TW': '單機遊戲一鍵配好 DLSS 5 / OptiScaler',
+    },
     tagline: {
       en: 'Lightweight native Rust Windows manager that scans your single-player Steam/Epic/GOG games and configures presets with 1-click restore.',
       'zh-CN': 'Rust 编写的 20 MB 轻量单机管理工具，自动扫描 Steam/Epic/GOG 游戏库配置预设并支持一键还原。',
@@ -145,6 +193,26 @@ export const FLAGSHIP_WINDOWS_APPS: FlagshipWindowsApp[] = [
   {
     id: 'veyra-nrvideo',
     name: 'Veyra-NRVideo',
+    headline: {
+      en: 'Turn PS5/Switch Capture Cards & 720p Local MP4s Crisp & Fluid',
+      'zh-CN': '把 PS5/Switch 采集卡画面和本地 720p 影片，实时变清晰流畅',
+      'zh-TW': '把 PS5/Switch 擷取卡畫面與本機 720p 影片，即時變清晰流暢',
+    },
+    painPoint: {
+      en: 'Console HDMI capture feeds and older low-bitrate MP4/MKV files look soft and choppy in normal media players.',
+      'zh-CN': '主机采集卡接电脑画面发糊，老电影/录屏码率低还卡顿掉帧，普通播放器只能硬拉分辨率。',
+      'zh-TW': '主機擷取卡接電腦畫面模糊，舊影片/錄影低碼率又卡頓，一般播放器只能硬拉解析度。',
+    },
+    outcome: {
+      en: 'Runs a dedicated DX12 GPU super-resolution + frame-generation pipeline on local video files or live capture sources.',
+      'zh-CN': '载入本地 MP4/MKV 或 HDMI 采集卡源，用显卡 DX12 实时跑 AI 超分 + 插帧，不碰游戏目录。',
+      'zh-TW': '載入本機 MP4/MKV 或 HDMI 擷取卡源，透過 DX12 即時跑 AI 超分 + 補幀，不碰遊戲目錄。',
+    },
+    scenarioShort: {
+      en: 'Upscale PS5/Switch capture cards or local MP4/MKV videos',
+      'zh-CN': 'PS5/Switch 采集卡或本地 MP4 实时变清晰',
+      'zh-TW': 'PS5/Switch 擷取卡或本機 MP4 即時變清晰',
+    },
     tagline: {
       en: 'Dedicated DX12 Windows enhancer for PS5/Switch capture cards, local MP4/MKV videos and live streams with SHA-256 verification.',
       'zh-CN': '专为 PS5/Switch 主机采集卡、本地 MP4/MKV 与串流打造的 Windows DX12 实时画质增强与插帧软件。',
@@ -191,6 +259,26 @@ export const FLAGSHIP_WINDOWS_APPS: FlagshipWindowsApp[] = [
   {
     id: 'framegen-manager-next',
     name: 'FrameGen-Manager-Next',
+    headline: {
+      en: 'Boost Single-Player FPS with Multi-GPU Frame Gen & Auto Backups',
+      'zh-CN': '单机游戏帧率不够高？统一管理补帧方案、双卡协作与自动备份',
+      'zh-TW': '單機遊戲幀率不夠高？統一管理補幀方案、雙卡協作與自動備份',
+    },
+    painPoint: {
+      en: 'A single-player game lacks native frame gen, or switching backends across dual GPUs manually turns game folders into a mess.',
+      'zh-CN': '单机游戏原生没给补帧，或想在多显卡/不同补帧后端间切换，手工换文件极易把目录搞乱。',
+      'zh-TW': '單機遊戲原生沒有補幀，或想在多顯示卡/不同後端間切換，手動替換檔案容易把目錄弄亂。',
+    },
+    outcome: {
+      en: 'Manage per-game frame-generation & adaptive rendering presets from one visual console with reversible automatic backups.',
+      'zh-CN': '在图形化控制台按游戏管理补帧与自适应预设，每次改动自动建可逆备份，出问题秒回滚。',
+      'zh-TW': '在圖形控制台依遊戲管理補幀與自適應預設，每次變更自動建立可逆備份，出問題秒還原。',
+    },
+    scenarioShort: {
+      en: 'Low single-player FPS — manage Frame Gen & backups visually',
+      'zh-CN': '单机帧率低，想统一管理补帧与自动备份',
+      'zh-TW': '單機幀率低，想統一管理補幀與自動備份',
+    },
     tagline: {
       en: 'Rust + Electron desktop console coordinating multi-GPU frame generation, adaptive presets and reversible per-game backups.',
       'zh-CN': 'MIT 开源 Rust + Electron 桌面控制台，统一管理多显卡帧生成、自适应渲染预设与逐游戏可逆备份。',
@@ -237,6 +325,26 @@ export const FLAGSHIP_WINDOWS_APPS: FlagshipWindowsApp[] = [
   {
     id: 'optiscaler',
     name: 'OptiScaler',
+    headline: {
+      en: 'Swap DLSS, FSR & XeSS Live Inside Single-Player Games (Pro Engine)',
+      'zh-CN': '让 AMD / Intel 和老 RTX 卡也能在单机里自由切换超分管线',
+      'zh-TW': '讓 AMD / Intel 與舊 RTX 卡也能在單機自由切換超分管線',
+    },
+    painPoint: {
+      en: 'A game ships only one vendor upscaler (e.g. DLSS only, no FSR/XeSS), or advanced users want granular motion-vector tuning.',
+      'zh-CN': '很多游戏只锁某一家超分（比如只有 DLSS 没有 FSR/XeSS），或进阶玩家想精细调校画质与锐化。',
+      'zh-TW': '許多遊戲只鎖單一廠商超分（如僅有 DLSS 無 FSR/XeSS），或進階玩家想微調畫質與銳化。',
+    },
+    outcome: {
+      en: 'Drop into a single-player game folder and press Insert in-game to swap upscalers and tune sharpness in real time.',
+      'zh-CN': '放入单机目录后游戏内按 Insert 呼出面板，实时切换 DLSS/FSR/XeSS 管线并调优参数。',
+      'zh-TW': '放入單機目錄後於遊戲內按 Insert 呼出選單，即時切換 DLSS/FSR/XeSS 管線與參數。',
+    },
+    scenarioShort: {
+      en: 'Power users: swap DLSS/FSR/XeSS live inside single-player games',
+      'zh-CN': '高阶玩家：单机内自由切换 DLSS / FSR / XeSS',
+      'zh-TW': '進階玩家：單機內自由切換 DLSS / FSR / XeSS',
+    },
     tagline: {
       en: 'The foundational open-source upscaling proxy (14k★) bridging DLSS, FSR and XeSS using native game motion vectors and depth.',
       'zh-CN': '社区底层标杆（1.4 万 Star），利用单机游戏原生运动向量与深度缓冲桥接 DLSS / FSR / XeSS 管线。',
@@ -283,6 +391,26 @@ export const FLAGSHIP_WINDOWS_APPS: FlagshipWindowsApp[] = [
   {
     id: 'our-enhancer-cli',
     name: 'DLSS5 Enhance Desktop',
+    headline: {
+      en: 'Batch-Enhance Whole Screenshot Folders & Build Compare Reports',
+      'zh-CN': '几十张模糊截图 / 视频帧，拖进文件夹一键批量变高清出对比图',
+      'zh-TW': '數十張模糊截圖 / 影片幀，拖進資料夾一鍵批次變高清出對比圖',
+    },
+    painPoint: {
+      en: 'Uploading one screenshot at a time in a browser is slow when you have 20–100 captures or video keyframes and no RTX 50 GPU.',
+      'zh-CN': '手头有几十张游戏截图、概念图或视频关键帧要增强，在网页一张张传太慢，本地又没高端显卡。',
+      'zh-TW': '手上有數十張遊戲截圖、概念圖或影片關鍵幀要增強，網頁逐張上傳太慢，本機又沒高階顯示卡。',
+    },
+    outcome: {
+      en: 'Pick one folder on any Windows PC to cloud-enhance in batch and auto-generate an interactive before/after compare.html.',
+      'zh-CN': '任意 Windows 电脑都能跑，选中整个文件夹批量云端增强，自动生成可拖动对比的 HTML 报告。',
+      'zh-TW': '任意 Windows 電腦皆可執行，選取整個資料夾批次雲端增強，自動產生可拖曳對比的 HTML 報告。',
+    },
+    scenarioShort: {
+      en: 'Batch-enhance dozens of screenshots/keyframes on any Windows PC',
+      'zh-CN': '几十张截图/视频帧批量变高清，任意电脑可用',
+      'zh-TW': '數十張截圖/影片幀批次變高清，任意電腦可用',
+    },
     tagline: {
       en: 'Our MIT batch desktop client for Windows x64: enhance whole screenshot folders and export interactive before/after HTML reports.',
       'zh-CN': '本团队 MIT 开源的 Windows 批量增强桌面端：拖入整个截图文件夹批量处理并自动生成前后对比 HTML 报告。',
