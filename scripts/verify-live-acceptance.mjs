@@ -101,8 +101,10 @@ async function main() {
     'video_enhancer_upgrade_click',
     'open_source_scenario_select',
     'windows-runnable-today',
-    'DLSS5-Autopilot',
-    'FrameGen-Manager-Next',
+    'windows-quick-matrix',
+    'DLSS5-Autopilot-rs.exe',
+    'Magpie-v0.13.1-x64.zip',
+    'FrameGenManagerNext-2.8.1-win-Setup.exe',
   ];
   const missingAppTokens = appTokens.filter((t) => !appBundleText.includes(t));
   record(

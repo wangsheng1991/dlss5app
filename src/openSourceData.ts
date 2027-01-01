@@ -14,6 +14,8 @@ export type WindowsScenarioId =
   | 'desktop-no-mod'
   | 'research-crossgpu';
 
+export type FlagshipGoalId = 'all' | 'window' | 'singleplayer' | 'video' | 'desktop';
+
 export type PackageStatus =
   | 'upstream-releases'
   | 'source-build'
@@ -21,6 +23,311 @@ export type PackageStatus =
   | 'win-mac-release'
   | 'partial-source'
   | 'pending-verify';
+
+export type LocalizedText = { en: string; 'zh-CN': string; 'zh-TW': string };
+
+export interface FlagshipWindowsApp {
+  id: string;
+  name: string;
+  tagline: LocalizedText;
+  goal: Exclude<FlagshipGoalId, 'all'>;
+  goalLabel: LocalizedText;
+  starsLabel: string;
+  latestVersion: string;
+  licenseSpdx: string;
+  installBadge: LocalizedText;
+  recommendedAsset: string;
+  assetSize: string;
+  difficulty: LocalizedText;
+  gpuSupport: LocalizedText;
+  safetyLabel: LocalizedText;
+  safetyTone: 'safe' | 'singleplayer';
+  setupSteps: { en: [string, string, string]; 'zh-CN': [string, string, string]; 'zh-TW': [string, string, string] };
+  rollbackStep: LocalizedText;
+  releaseUrl: string;
+  repoUrl: string;
+  guideSlug?: string;
+}
+
+export const FLAGSHIP_WINDOWS_APPS: FlagshipWindowsApp[] = [
+  {
+    id: 'magpie',
+    name: 'Magpie',
+    tagline: {
+      en: 'Zero-risk real-time window upscaling for any windowed game or video player — zero game-folder modifications.',
+      'zh-CN': '零封号风险的任意窗口实时放大神器，支持老游戏、浏览器与本地播放器，完全不改游戏文件。',
+      'zh-TW': '零封鎖風險的任意視窗即時放大工具，支援舊遊戲、瀏覽器與本機播放器，完全不改遊戲檔案。',
+    },
+    goal: 'window',
+    goalLabel: { en: 'Window Scaling', 'zh-CN': '窗口无损放大', 'zh-TW': '視窗無損放大' },
+    starsLabel: '17.1k',
+    latestVersion: 'v0.13.1',
+    licenseSpdx: 'GPL-3.0',
+    installBadge: { en: 'Portable .zip', 'zh-CN': '绿色免装 .zip', 'zh-TW': '免安裝 .zip' },
+    recommendedAsset: 'Magpie-v0.13.1-x64.zip',
+    assetSize: '9.6 MB',
+    difficulty: { en: 'Beginner · 1 min', 'zh-CN': '新手 · 1 分钟', 'zh-TW': '新手 · 1 分鐘' },
+    gpuSupport: { en: 'Any GPU (RTX / AMD / Intel)', 'zh-CN': '全显卡通用（N/A/I 卡）', 'zh-TW': '全顯示卡通用（N/A/I 卡）' },
+    safetyLabel: { en: 'Zero game-file edits', 'zh-CN': '零注入 · 不触碰游戏文件', 'zh-TW': '零注入 · 不觸碰遊戲檔案' },
+    safetyTone: 'safe',
+    setupSteps: {
+      en: [
+        'Download Magpie-v0.13.1-x64.zip (9.6 MB) from Releases and unzip to any folder.',
+        'Run Magpie.exe, choose a scaling profile (e.g. FSR / Anime4K), and switch your game or video player to Windowed mode.',
+        'Press Win + Shift + A on the target window to scale full-screen instantly.',
+      ],
+      'zh-CN': [
+        '在 Releases 下载 Magpie-v0.13.1-x64.zip（9.6 MB），解压到任意英文路径文件夹。',
+        '双击运行 Magpie.exe，选好缩放算法（如 FSR / Anime4K），将目标游戏或播放器切为窗口模式。',
+        '切回目标窗口按下快捷键 Win + Shift + A，即可一键全屏放大。',
+      ],
+      'zh-TW': [
+        '在 Releases 下載 Magpie-v0.13.1-x64.zip（9.6 MB），解壓至任意英文路徑資料夾。',
+        '執行 Magpie.exe，選好縮放模式（如 FSR / Anime4K），將遊戲或播放器切為視窗模式。',
+        '切回目標視窗按下 Win + Shift + A，即可一鍵全螢幕放大。',
+      ],
+    },
+    rollbackStep: {
+      en: 'Close Magpie and delete the unzipped folder — nothing is written into your game directories or registry.',
+      'zh-CN': '退出 Magpie 并直接删除解压目录即可彻底清理，不残留任何游戏目录文件。',
+      'zh-TW': '關閉 Magpie 並直接刪除解壓資料夾即可完整清理，不殘留任何遊戲目錄檔案。',
+    },
+    releaseUrl: 'https://github.com/Blinue/Magpie/releases',
+    repoUrl: 'https://github.com/Blinue/Magpie',
+    guideSlug: 'magpie-dlss-5-window-scaling-guide',
+  },
+  {
+    id: 'dlss5-autopilot',
+    name: 'DLSS5-Autopilot',
+    tagline: {
+      en: 'Lightweight native Rust Windows manager that scans your single-player Steam/Epic/GOG games and configures presets with 1-click restore.',
+      'zh-CN': 'Rust 编写的 20 MB 轻量单机管理工具，自动扫描 Steam/Epic/GOG 游戏库配置预设并支持一键还原。',
+      'zh-TW': 'Rust 編寫的 20 MB 輕量單機管理工具，自動掃描 Steam/Epic/GOG 遊戲庫套用預設並支援一鍵還原。',
+    },
+    goal: 'singleplayer',
+    goalLabel: { en: 'Single-Player Manager', 'zh-CN': '单机游戏一键管理', 'zh-TW': '單機遊戲一鍵管理' },
+    starsLabel: '1,070',
+    latestVersion: 'v3.0.1',
+    licenseSpdx: 'MIT',
+    installBadge: { en: 'Rust .exe / .zip', 'zh-CN': 'Rust 单文件 .exe', 'zh-TW': 'Rust 單檔 .exe' },
+    recommendedAsset: 'DLSS5-Autopilot-rs.exe',
+    assetSize: '20.7 MB',
+    difficulty: { en: 'Beginner · 2 min', 'zh-CN': '新手 · 2 分钟', 'zh-TW': '新手 · 2 分鐘' },
+    gpuSupport: { en: 'NVIDIA RTX / AMD Radeon', 'zh-CN': 'NVIDIA RTX / AMD 显卡', 'zh-TW': 'NVIDIA RTX / AMD 顯示卡' },
+    safetyLabel: { en: 'Single-player only', 'zh-CN': '仅限单机 · 勿用于联机', 'zh-TW': '僅限單機 · 勿用於連線' },
+    safetyTone: 'singleplayer',
+    setupSteps: {
+      en: [
+        'Download DLSS5-Autopilot-rs.exe (20.7 MB native Rust binary) or DLSS5-Autopilot-v3.0.1-win64.zip (9.3 MB) from Releases.',
+        'Launch the app and let it scan your offline single-player game libraries (skip all multiplayer / anti-cheat titles).',
+        'Pick one single-player title, apply the preset, and keep the automatic backup enabled.',
+      ],
+      'zh-CN': [
+        '在 Releases 下载 DLSS5-Autopilot-rs.exe（20.7 MB Rust 单文件）或 win64.zip（9.3 MB）。',
+        '运行程序扫描本地单机游戏库（务必跳过所有带反作弊的多人联机游戏）。',
+        '选中一款单机游戏应用预设，并保留默认的自动备份选项。',
+      ],
+      'zh-TW': [
+        '在 Releases 下載 DLSS5-Autopilot-rs.exe（20.7 MB Rust 單檔）或 win64.zip（9.3 MB）。',
+        '啟動程式掃描本機單機遊戲庫（務必跳過所有帶反作弊的多人連線遊戲）。',
+        '選擇一款單機遊戲套用預設，並保留內建自動備份開關。',
+      ],
+    },
+    rollbackStep: {
+      en: 'Click Restore inside DLSS5-Autopilot for that game, or run Steam "Verify integrity of game files".',
+      'zh-CN': '在软件内对该游戏点「还原/恢复备份」，或在 Steam 右键「验证游戏文件完整性」即可复原。',
+      'zh-TW': '於軟體內對該遊戲點擊「還原備份」，或在 Steam 執行「驗證遊戲檔案完整性」即可復原。',
+    },
+    releaseUrl: 'https://github.com/Kizzuwatnaa/DLSS5-Autopilot/releases',
+    repoUrl: 'https://github.com/Kizzuwatnaa/DLSS5-Autopilot',
+    guideSlug: 'dlss5-autopilot-dlss-5-guide',
+  },
+  {
+    id: 'veyra-nrvideo',
+    name: 'Veyra-NRVideo',
+    tagline: {
+      en: 'Dedicated DX12 Windows enhancer for PS5/Switch capture cards, local MP4/MKV videos and live streams with SHA-256 verification.',
+      'zh-CN': '专为 PS5/Switch 主机采集卡、本地 MP4/MKV 与串流打造的 Windows DX12 实时画质增强与插帧软件。',
+      'zh-TW': '專為 PS5/Switch 主機擷取卡、本機 MP4/MKV 與串流打造的 Windows DX12 即時畫質增強與插幀軟體。',
+    },
+    goal: 'video',
+    goalLabel: { en: 'Video & Capture', 'zh-CN': '视频与采集卡增强', 'zh-TW': '影片與擷取卡增強' },
+    starsLabel: '7.4k',
+    latestVersion: 'v2.2.7',
+    licenseSpdx: 'GPL-3.0',
+    installBadge: { en: '.exe / Portable', 'zh-CN': '安装包 / 绿色版', 'zh-TW': '安裝包 / 免安裝版' },
+    recommendedAsset: 'Veyra-2.2.7-NVIDIA-win64-setup.exe',
+    assetSize: '~807 MB',
+    difficulty: { en: 'Intermediate · 3 min', 'zh-CN': '进阶 · 3 分钟', 'zh-TW': '進階 · 3 分鐘' },
+    gpuSupport: { en: 'NVIDIA / AMD (Separate Builds)', 'zh-CN': '分 N 卡 / A 卡独立版（DX12）', 'zh-TW': '分 N 卡 / A 卡獨立版（DX12）' },
+    safetyLabel: { en: 'Standalone player (no mod)', 'zh-CN': '独立视频端 · 不改游戏', 'zh-TW': '獨立影片端 · 不改遊戲' },
+    safetyTone: 'safe',
+    setupSteps: {
+      en: [
+        'Pick the build matching your GPU on Releases: NVIDIA-win64-setup.exe or AMD-win64-setup.exe (verify against SHA256SUMS.txt).',
+        'Run the Windows installer (or extract the portable zip) on Windows 10/11 with updated GPU drivers.',
+        'Open a local MP4/MKV file or select your HDMI capture card source to enable real-time upscaling and frame generation.',
+      ],
+      'zh-CN': [
+        '在 Releases 按显卡选择对应安装包（NVIDIA-win64 或 AMD-win64），并可对照 SHA256SUMS.txt 核验哈希。',
+        '在已更新显卡驱动的 Windows 10/11 上完成安装（或解压 portable 绿色版）。',
+        '载入本地 MP4/MKV 或选择 HDMI 采集卡输入，即可开启 DX12 实时超分与插帧。',
+      ],
+      'zh-TW': [
+        '在 Releases 依顯示卡選擇對應安裝包（NVIDIA-win64 或 AMD-win64），並可核對 SHA256SUMS.txt。',
+        '在已更新驅動的 Windows 10/11 上完成安裝（或解壓 portable 免安裝版）。',
+        '載入本機 MP4/MKV 或選擇 HDMI 擷取卡輸入，即可啟用 DX12 即時超分與插幀。',
+      ],
+    },
+    rollbackStep: {
+      en: 'Uninstall via Windows Settings → Apps (or delete the portable folder). Never touches installed games.',
+      'zh-CN': '在 Windows「设置 → 应用」直接卸载（绿色版直接删除目录），完全不涉及游戏文件。',
+      'zh-TW': '於 Windows「設定 → 應用程式」直接解除安裝（免安裝版直接刪資料夾），不涉及遊戲檔案。',
+    },
+    releaseUrl: 'https://github.com/Likely7/Veyra-NRVideo/releases',
+    repoUrl: 'https://github.com/Likely7/Veyra-NRVideo',
+    guideSlug: 'veyra-nrvideo-real-time-enhancement-guide',
+  },
+  {
+    id: 'framegen-manager-next',
+    name: 'FrameGen-Manager-Next',
+    tagline: {
+      en: 'Rust + Electron desktop console coordinating multi-GPU frame generation, adaptive presets and reversible per-game backups.',
+      'zh-CN': 'MIT 开源 Rust + Electron 桌面控制台，统一管理多显卡帧生成、自适应渲染预设与逐游戏可逆备份。',
+      'zh-TW': 'MIT 開源 Rust + Electron 桌面控制台，統一管理多顯示卡幀生成、自適應渲染預設與逐遊戲可逆備份。',
+    },
+    goal: 'singleplayer',
+    goalLabel: { en: 'FrameGen & Backups', 'zh-CN': '帧生成与备份管理', 'zh-TW': '幀生成與備份管理' },
+    starsLabel: '216',
+    latestVersion: 'v2.8.1',
+    licenseSpdx: 'MIT',
+    installBadge: { en: 'Windows .exe Setup', 'zh-CN': 'Windows .exe 安装包', 'zh-TW': 'Windows .exe 安裝包' },
+    recommendedAsset: 'FrameGenManagerNext-2.8.1-win-Setup.exe',
+    assetSize: '226.9 MB',
+    difficulty: { en: 'Intermediate · 3 min', 'zh-CN': '进阶 · 3 分钟', 'zh-TW': '進階 · 3 分鐘' },
+    gpuSupport: { en: 'NVIDIA / AMD / Dual-GPU', 'zh-CN': 'NVIDIA / AMD / 双卡组合', 'zh-TW': 'NVIDIA / AMD / 雙卡組合' },
+    safetyLabel: { en: 'Single-player only', 'zh-CN': '仅限单机 · 带回滚备份', 'zh-TW': '僅限單機 · 附還原備份' },
+    safetyTone: 'singleplayer',
+    setupSteps: {
+      en: [
+        'Download FrameGenManagerNext-2.8.1-win-Setup.exe (226.9 MB) from GitHub Releases and install.',
+        'Add your offline single-player game directory and review the detected GPU / FrameGen backend.',
+        'Enable backup before toggling presets so every file change remains one-click reversible.',
+      ],
+      'zh-CN': [
+        '在 Releases 下载 FrameGenManagerNext-2.8.1-win-Setup.exe（226.9 MB）并运行安装。',
+        '添加本地单机游戏目录，确认检测到的显卡与帧生成后端。',
+        '在应用预设前保持备份开启，确保所有改动随时可一键回退。',
+      ],
+      'zh-TW': [
+        '在 Releases 下載 FrameGenManagerNext-2.8.1-win-Setup.exe（226.9 MB）並完成安裝。',
+        '加入本機單機遊戲目錄，確認偵測到的顯示卡與幀生成後端。',
+        '套用預設前保持備份開啟，確保所有變更皆可一鍵回退。',
+      ],
+    },
+    rollbackStep: {
+      en: 'Use the built-in Rollback button per game before uninstalling the manager from Windows Apps.',
+      'zh-CN': '卸载软件前先在对应游戏条目点击「一键回滚」，再通过 Windows 应用管理卸载。',
+      'zh-TW': '解除安裝前先在對應遊戲條目點擊「一鍵還原」，再透過 Windows 應用程式管理移除。',
+    },
+    releaseUrl: 'https://github.com/XiaoQAQ10086/FrameGen-Manager-Next/releases',
+    repoUrl: 'https://github.com/XiaoQAQ10086/FrameGen-Manager-Next',
+    guideSlug: 'framegen-manager-next-dlss-5-guide',
+  },
+  {
+    id: 'optiscaler',
+    name: 'OptiScaler',
+    tagline: {
+      en: 'The foundational open-source upscaling proxy (14k★) bridging DLSS, FSR and XeSS using native game motion vectors and depth.',
+      'zh-CN': '社区底层标杆（1.4 万 Star），利用单机游戏原生运动向量与深度缓冲桥接 DLSS / FSR / XeSS 管线。',
+      'zh-TW': '社群底層標竿（1.4 萬 Star），利用單機遊戲原生運動向量與深度緩衝橋接 DLSS / FSR / XeSS 管線。',
+    },
+    goal: 'singleplayer',
+    goalLabel: { en: 'Core Game Proxy', 'zh-CN': '底层单机超分引擎', 'zh-TW': '底層單機超分引擎' },
+    starsLabel: '14.0k',
+    latestVersion: 'Stable / Nightly',
+    licenseSpdx: 'GPL-3.0',
+    installBadge: { en: 'Manual DLL Proxy', 'zh-CN': '手动代理压缩包', 'zh-TW': '手動代理壓縮檔' },
+    recommendedAsset: 'Latest stable release archive (skip nightly unless testing)',
+    assetSize: '~5–15 MB',
+    difficulty: { en: 'Advanced · 5 min', 'zh-CN': '高级 · 5 分钟', 'zh-TW': '進階 · 5 分鐘' },
+    gpuSupport: { en: 'RTX / AMD / Intel Arc', 'zh-CN': 'RTX / AMD / Intel Arc 全支持', 'zh-TW': 'RTX / AMD / Intel Arc 全支援' },
+    safetyLabel: { en: 'Single-player only', 'zh-CN': '仅限单机 · 禁联机反作弊', 'zh-TW': '僅限單機 · 禁連線反作弊' },
+    safetyTone: 'singleplayer',
+    setupSteps: {
+      en: [
+        'Download the latest stable release archive from GitHub Releases (beginners should use DLSS5-Autopilot instead of manual setup).',
+        'Extract into your single-player game executable folder and run the included setup script to pick the proxy DLL name.',
+        'Launch the game and press Insert to open the in-game OptiScaler overlay and tune presets.',
+      ],
+      'zh-CN': [
+        '在 Releases 下载最新稳定版压缩包（新手建议直接用上方的 DLSS5-Autopilot 自动管理）。',
+        '解压至单机游戏主程序（.exe）同级目录，按指引运行配置脚本选择代理 DLL 名称。',
+        '启动单机游戏后按 Insert 键呼出内置面板，实时切换超分与锐化参数。',
+      ],
+      'zh-TW': [
+        '在 Releases 下載最新穩定版壓縮檔（新手建議優先使用上方的 DLSS5-Autopilot）。',
+        '解壓至單機遊戲主程式（.exe）同層目錄，依指引執行設定腳本選定代理 DLL 名稱。',
+        '啟動單機遊戲後按 Insert 鍵開啟內建選單，即時調整超分與銳化參數。',
+      ],
+    },
+    rollbackStep: {
+      en: 'Delete the extracted OptiScaler files (and nvngx.ini / proxy DLL) from the game folder, then verify files in Steam.',
+      'zh-CN': '删除游戏目录中解压进去的 OptiScaler 文件与配置文件，并在 Steam 验证游戏完整性即可完全还原。',
+      'zh-TW': '刪除遊戲目錄中放入的 OptiScaler 相關檔案與設定檔，再透過 Steam 驗證完整性即可完整還原。',
+    },
+    releaseUrl: 'https://github.com/optiscaler/OptiScaler/releases',
+    repoUrl: 'https://github.com/optiscaler/OptiScaler',
+    guideSlug: 'optiscaler-dlss-5-guide',
+  },
+  {
+    id: 'our-enhancer-cli',
+    name: 'DLSS5 Enhance Desktop',
+    tagline: {
+      en: 'Our MIT batch desktop client for Windows x64: enhance whole screenshot folders and export interactive before/after HTML reports.',
+      'zh-CN': '本团队 MIT 开源的 Windows 批量增强桌面端：拖入整个截图文件夹批量处理并自动生成前后对比 HTML 报告。',
+      'zh-TW': '本團隊 MIT 開源的 Windows 批次增強桌面端：拖入整個截圖資料夾批次處理並自動產生前後對比 HTML 報告。',
+    },
+    goal: 'desktop',
+    goalLabel: { en: 'Batch Desktop Tool', 'zh-CN': '官方团队桌面批量端', 'zh-TW': '官方團隊桌面批次端' },
+    starsLabel: 'Team App',
+    latestVersion: 'v0.1.1',
+    licenseSpdx: 'MIT',
+    installBadge: { en: 'Windows x64 .exe', 'zh-CN': 'Windows x64 .exe', 'zh-TW': 'Windows x64 .exe' },
+    recommendedAsset: 'DLSS5.Enhance-0.1.1-win-x64-Setup.exe',
+    assetSize: '116 MB',
+    difficulty: { en: 'Beginner · 1 min', 'zh-CN': '新手 · 1 分钟', 'zh-TW': '新手 · 1 分鐘' },
+    gpuSupport: { en: 'Any Windows PC (Cloud API)', 'zh-CN': '任意 Windows 电脑（云端推理）', 'zh-TW': '任意 Windows 電腦（雲端推論）' },
+    safetyLabel: { en: 'Zero game-file edits · SHA-256', 'zh-CN': '不改游戏 · 附 SHA-256 校验', 'zh-TW': '不改遊戲 · 附 SHA-256 校驗' },
+    safetyTone: 'safe',
+    setupSteps: {
+      en: [
+        'Download DLSS5.Enhance-0.1.1-win-x64-Setup.exe (116 MB) and verify against SHA256.txt on Releases.',
+        'Install (unsigned preview may show SmartScreen — verify hash first) and select any local folder of screenshots or keyframes.',
+        'Run batch enhancement (uses website cloud API & credits) and open the generated before/after compare.html.',
+      ],
+      'zh-CN': [
+        '在 Releases 下载 DLSS5.Enhance-0.1.1-win-x64-Setup.exe（116 MB），可先对照同页 SHA256.txt 校验哈希。',
+        '完成安装（未签名预览版可能触发 SmartScreen，核对哈希后放行），选择本地截图或视频帧文件夹。',
+        '一键批量处理（复用网站云端 API 与额度），完成后自动打开交互式 compare.html 对照结果。',
+      ],
+      'zh-TW': [
+        '在 Releases 下載 DLSS5.Enhance-0.1.1-win-x64-Setup.exe（116 MB），可先比對同頁 SHA256.txt。',
+        '完成安裝（未簽章預覽版可能顯示 SmartScreen，核對雜湊後執行），選擇本機截圖或影格資料夾。',
+        '一鍵批次處理（使用網站雲端 API 與額度），完成後自動開啟互動式 compare.html 對照結果。',
+      ],
+    },
+    rollbackStep: {
+      en: 'Uninstall from Windows Settings → Apps. Original images are never overwritten.',
+      'zh-CN': '在 Windows「设置 → 应用」卸载即可，处理过程中绝不覆盖你的原始图片。',
+      'zh-TW': '於 Windows「設定 → 應用程式」移除即可，處理過程絕不覆蓋原始圖片。',
+    },
+    releaseUrl: 'https://github.com/wangsheng1991/dlss5-enhancer-cli/releases/tag/v0.1.1',
+    repoUrl: 'https://github.com/wangsheng1991/dlss5-enhancer-cli',
+  },
+];
+
+export const FLAGSHIP_APP_IDS = new Set(FLAGSHIP_WINDOWS_APPS.map(app => app.id));
 
 export interface OpenSourceProject {
   id: string;
@@ -31,151 +338,145 @@ export interface OpenSourceProject {
   repoUrl?: string;
   releaseUrl?: string;
   platforms: string[];
-  licenseNote: { en: string; 'zh-CN': string; 'zh-TW': string };
+  licenseNote: LocalizedText;
   packageStatus: PackageStatus;
   featured?: boolean;
-  summary: { en: string; 'zh-CN': string; 'zh-TW': string };
-  caveat?: { en: string; 'zh-CN': string; 'zh-TW': string };
+  summary: LocalizedText;
+  caveat?: LocalizedText;
 }
 
 export interface WindowsScenarioCard {
   id: WindowsScenarioId;
-  title: { en: string; 'zh-CN': string; 'zh-TW': string };
-  desc: { en: string; 'zh-CN': string; 'zh-TW': string };
+  title: LocalizedText;
+  desc: LocalizedText;
 }
 
 export const WINDOWS_SCENARIOS: WindowsScenarioCard[] = [
   {
     id: 'singleplayer-game',
     title: {
-      en: 'Single-Player Game Hooks',
-      'zh-CN': '单机游戏注入与补帧',
-      'zh-TW': '單機遊戲注入與補幀',
+      en: 'Single-Player Games',
+      'zh-CN': '单机游戏代理',
+      'zh-TW': '單機遊戲代理',
     },
     desc: {
       en: 'OptiScaler, Autopilot & FrameGen managers for offline games.',
-      'zh-CN': 'OptiScaler、Autopilot、FrameGen 管理器（仅限单机）。',
-      'zh-TW': 'OptiScaler、Autopilot、FrameGen 管理器（僅限單機）。',
+      'zh-CN': 'OptiScaler、Autopilot 与 FrameGen 管理器（仅限单机）。',
+      'zh-TW': 'OptiScaler、Autopilot 與 FrameGen 管理器（僅限單機）。',
     },
   },
   {
     id: 'window-scaling',
     title: {
-      en: 'Window Scaling (No Mod)',
-      'zh-CN': '窗口无损放大（免改文件）',
-      'zh-TW': '視窗無損放大（免改檔案）',
+      en: 'Window Scaling',
+      'zh-CN': '窗口无损放大',
+      'zh-TW': '視窗無損放大',
     },
     desc: {
       en: 'Scale windowed games & players without injecting DLLs.',
-      'zh-CN': 'Magpie 等工具直接缩放任意窗口，不改动游戏目录。',
-      'zh-TW': 'Magpie 等工具直接縮放任意視窗，不改動遊戲目錄。',
+      'zh-CN': 'Magpie 直接放大任意窗口，零封号风险不改游戏目录。',
+      'zh-TW': 'Magpie 直接放大任意視窗，零封鎖風險不改遊戲目錄。',
     },
   },
   {
     id: 'video-capture',
     title: {
-      en: 'Local Video & Capture Cards',
-      'zh-CN': '本地视频与采集卡增强',
-      'zh-TW': '本機影片與擷取卡增強',
+      en: 'Video & Capture',
+      'zh-CN': '视频与采集卡',
+      'zh-TW': '影片與擷取卡',
     },
     desc: {
       en: 'Veyra-NRVideo, DLSS5 Video Player & player scaling.',
-      'zh-CN': '面向 PS5/Switch 采集卡、本地 MP4/MKV 与串流。',
-      'zh-TW': '面向 PS5/Switch 擷取卡、本機 MP4/MKV 與串流。',
+      'zh-CN': '面向 PS5/Switch 采集卡、本地 MP4/MKV 与串流增强。',
+      'zh-TW': '面向 PS5/Switch 擷取卡、本機 MP4/MKV 與串流增強。',
     },
   },
   {
     id: 'desktop-no-mod',
     title: {
-      en: 'Standalone Desktop Apps',
-      'zh-CN': '独立桌面工具（脱离游戏）',
-      'zh-TW': '獨立桌面工具（脫離遊戲）',
+      en: 'Desktop Clients',
+      'zh-CN': '独立桌面工具',
+      'zh-TW': '獨立桌面工具',
     },
     desc: {
-      en: 'Tauri & Electron apps for image/folder workflows on Windows.',
-      'zh-CN': '脱离游戏运行的 Tauri / Electron 图片与配置桌面端。',
-      'zh-TW': '脫離遊戲執行的 Tauri / Electron 圖片與設定桌面端。',
+      en: 'Standalone Tauri & Electron apps decoupled from games.',
+      'zh-CN': '脱离游戏运行的桌面批量与配置工具，开箱即用。',
+      'zh-TW': '脫離遊戲執行的桌面批次與設定工具，開箱即用。',
     },
   },
   {
     id: 'research-crossgpu',
     title: {
-      en: 'AMD / Intel / PyTorch Research',
-      'zh-CN': 'AMD / Intel / 开源推理研究',
-      'zh-TW': 'AMD / Intel / 開源推論研究',
+      en: 'Cross-GPU Research',
+      'zh-CN': '跨卡推理研究',
+      'zh-TW': '跨卡推論研究',
     },
     desc: {
       en: 'Vulkan, PyTorch, ONNX & MLX neural-rendering codebases.',
-      'zh-CN': 'Vulkan、PyTorch、ONNX 与 MLX 跨硬件独立推理复现。',
-      'zh-TW': 'Vulkan、PyTorch、ONNX 與 MLX 跨硬體獨立推論復現。',
+      'zh-CN': 'AMD、Intel Arc、PyTorch、ONNX 与 MLX 源码复现。',
+      'zh-TW': 'AMD、Intel Arc、PyTorch、ONNX 與 MLX 原始碼復現。',
     },
   },
 ];
 
-export const CATEGORY_LABELS: Record<
-  ProjectCategory,
-  { en: string; 'zh-CN': string; 'zh-TW': string }
-> = {
+export const CATEGORY_LABELS: Record<ProjectCategory, LocalizedText> = {
   realtime: {
-    en: 'Real-Time Game & Video Frameworks',
-    'zh-CN': '实时游戏与视频增强框架',
-    'zh-TW': '即時遊戲與影片增強框架',
+    en: 'Real-Time Game & Video',
+    'zh-CN': '实时游戏与视频框架',
+    'zh-TW': '即時遊戲與影片框架',
   },
   inference: {
-    en: 'Standalone Model Inference & Research',
-    'zh-CN': 'DLSS 5 模型独立推理与二次开发',
-    'zh-TW': 'DLSS 5 模型獨立推論與二次開發',
+    en: 'Model Inference & Research',
+    'zh-CN': '模型推理与跨卡研究',
+    'zh-TW': '模型推論與跨卡研究',
   },
   tauri: {
-    en: 'Tauri Standalone Desktop Apps',
-    'zh-CN': 'Tauri 独立桌面应用',
-    'zh-TW': 'Tauri 獨立桌面應用',
+    en: 'Tauri Desktop Source',
+    'zh-CN': 'Tauri 桌面应用源码',
+    'zh-TW': 'Tauri 桌面應用原始碼',
   },
   adapters: {
-    en: 'Game Adapters & Product References',
-    'zh-CN': '游戏适配分支与产品参考',
-    'zh-TW': '遊戲適配分支與產品參考',
+    en: 'Game Adapters & References',
+    'zh-CN': '游戏适配与参考项目',
+    'zh-TW': '遊戲適配與參考專案',
   },
   ours: {
-    en: 'Our Open-Source Tools',
-    'zh-CN': '本团队开源工具',
-    'zh-TW': '本團隊開源工具',
+    en: 'Team CLI & Datasets',
+    'zh-CN': '本团队 CLI 与数据集',
+    'zh-TW': '本團隊 CLI 與資料集',
   },
 };
 
-export const PACKAGE_STATUS_LABELS: Record<
-  PackageStatus,
-  { en: string; 'zh-CN': string; 'zh-TW': string }
-> = {
+export const PACKAGE_STATUS_LABELS: Record<PackageStatus, LocalizedText> = {
   'upstream-releases': {
-    en: 'Upstream GitHub Releases',
-    'zh-CN': '上游 GitHub Releases',
-    'zh-TW': '上游 GitHub Releases',
+    en: 'GitHub Releases',
+    'zh-CN': '上游 Releases',
+    'zh-TW': '上游 Releases',
   },
   'source-build': {
-    en: 'Source / CI Windows build',
-    'zh-CN': '源码 / Windows CI 构建',
-    'zh-TW': '原始碼 / Windows CI 建置',
+    en: 'Source / Build',
+    'zh-CN': '需源码构建',
+    'zh-TW': '需原始碼建置',
   },
   'mac-release': {
-    en: 'Release available (macOS)',
-    'zh-CN': '已有 Release（macOS）',
-    'zh-TW': '已有 Release（macOS）',
+    en: 'macOS Release',
+    'zh-CN': 'macOS 发行版',
+    'zh-TW': 'macOS 發行版',
   },
   'win-mac-release': {
-    en: 'Release available (Windows + macOS)',
-    'zh-CN': '已有 Release（Windows + macOS）',
-    'zh-TW': '已有 Release（Windows + macOS）',
+    en: 'Win + macOS',
+    'zh-CN': 'Win + macOS',
+    'zh-TW': 'Win + macOS',
   },
   'partial-source': {
-    en: 'Partial source only',
-    'zh-CN': '仅部分源码公开',
-    'zh-TW': '僅部分原始碼公開',
+    en: 'Reference only',
+    'zh-CN': '仅作参考',
+    'zh-TW': '僅供參考',
   },
   'pending-verify': {
-    en: 'Repo URL pending verification',
-    'zh-CN': '原仓库待复核',
-    'zh-TW': '原倉庫待複核',
+    en: 'Pending verify',
+    'zh-CN': '仓库待复核',
+    'zh-TW': '倉庫待複核',
   },
 };
 
@@ -190,7 +491,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repoUrl: 'https://github.com/optiscaler/OptiScaler',
     releaseUrl: 'https://github.com/optiscaler/OptiScaler/releases',
     platforms: ['Windows', 'DX12 / DX11 / Vulkan'],
-    licenseNote: { en: 'Open source (check repo LICENSE)', 'zh-CN': '开源（以仓库 LICENSE 为准）', 'zh-TW': '開源（以倉庫 LICENSE 為準）' },
+    licenseNote: { en: 'GPL-3.0 (14k+ stars)', 'zh-CN': 'GPL-3.0（1.4 万+ Stars）', 'zh-TW': 'GPL-3.0（1.4 萬+ Stars）' },
     packageStatus: 'upstream-releases',
     featured: true,
     summary: {
@@ -213,7 +514,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repoUrl: 'https://github.com/Likely7/Veyra-NRVideo',
     releaseUrl: 'https://github.com/Likely7/Veyra-NRVideo/releases',
     platforms: ['Windows', 'DX12'],
-    licenseNote: { en: 'Open source (check repo LICENSE)', 'zh-CN': '开源（以仓库 LICENSE 为准）', 'zh-TW': '開源（以倉庫 LICENSE 為準）' },
+    licenseNote: { en: 'GPL-3.0 (7.4k+ stars)', 'zh-CN': 'GPL-3.0（7,400+ Stars）', 'zh-TW': 'GPL-3.0（7,400+ Stars）' },
     packageStatus: 'upstream-releases',
     featured: true,
     summary: {
@@ -236,13 +537,13 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repoUrl: 'https://github.com/Blinue/Magpie',
     releaseUrl: 'https://github.com/Blinue/Magpie/releases',
     platforms: ['Windows 10/11'],
-    licenseNote: { en: 'Open source (upstream Blinue/Magpie)', 'zh-CN': '开源（上游 Blinue/Magpie）', 'zh-TW': '開源（上游 Blinue/Magpie）' },
+    licenseNote: { en: 'GPL-3.0 (17.1k+ stars)', 'zh-CN': 'GPL-3.0（1.7 万+ Stars）', 'zh-TW': 'GPL-3.0（1.7 萬+ Stars）' },
     packageStatus: 'upstream-releases',
     featured: true,
     summary: {
-      en: 'Lightweight Windows window upscaler. Community experimental forks (such as Shangyuwang11/DLSS5-AnyWindow and A-ENTROPY/magpie-dlss5-amd) explore DLSS-style neural rendering directly on game windows.',
-      'zh-CN': '轻量级 Windows 窗口放大框架；社区实验分支（如 Shangyuwang11/DLSS5-AnyWindow）正在探索面向任意游戏窗口的实时增强与补帧，直接对标 Lossless Scaling。',
-      'zh-TW': '輕量級 Windows 視窗放大框架；社群實驗分支（如 Shangyuwang11/DLSS5-AnyWindow）正探索針對任意遊戲視窗的即時增強與補幀，直接對標 Lossless Scaling。',
+      en: 'Lightweight Windows window upscaler. Community experimental forks explore DLSS-style neural rendering directly on game windows.',
+      'zh-CN': '轻量级 Windows 窗口放大框架；社区实验分支正在探索面向任意游戏窗口的实时增强与补帧，直接对标 Lossless Scaling。',
+      'zh-TW': '輕量級 Windows 視窗放大框架；社群實驗分支正探索針對任意遊戲視窗的即時增強與補幀，直接對標 Lossless Scaling。',
     },
   },
   {
@@ -265,7 +566,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
   // 2. Standalone model inference & research
   {
     id: 'dlssnr-pytorch',
-    name: 'DLSS5-Pytorch (dlssnr-pytorch)',
+    name: 'DLSS5-Pytorch',
     category: 'inference',
     scenarios: ['research-crossgpu'],
     guideSlug: 'dlss5-pytorch-neural-rendering-guide',
@@ -287,7 +588,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
   },
   {
     id: 'dlssnr-amd',
-    name: 'DLSSNR-AMD (DLSS-NR-on-AMD)',
+    name: 'DLSSNR-AMD',
     category: 'inference',
     scenarios: ['research-crossgpu'],
     guideSlug: 'dlssnr-amd-vulkan-inference-guide',
@@ -441,19 +742,14 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     guideSlug: 'dlss5-autopilot-dlss-5-guide',
     repoUrl: 'https://github.com/Kizzuwatnaa/DLSS5-Autopilot',
     releaseUrl: 'https://github.com/Kizzuwatnaa/DLSS5-Autopilot/releases',
-    platforms: ['Windows 10/11', 'Steam / Epic / GOG scan'],
-    licenseNote: { en: 'MIT open source (1,070+ stars verified 2027-01-01)', 'zh-CN': 'MIT 开源（2027-01-01 核验 1,070+ Stars）', 'zh-TW': 'MIT 開源（2027-01-01 核驗 1,070+ Stars）' },
+    platforms: ['Windows 10/11', 'Rust binary'],
+    licenseNote: { en: 'MIT (1,070+ stars verified 2027-01-01)', 'zh-CN': 'MIT 开源（1,070+ Stars）', 'zh-TW': 'MIT 開源（1,070+ Stars）' },
     packageStatus: 'upstream-releases',
     featured: true,
     summary: {
-      en: 'MIT-licensed Windows desktop utility that scans installed single-player game libraries and automates OptiScaler/neural-rendering preset setup with one-click restore.',
-      'zh-CN': 'MIT 协议 Windows 桌面工具，自动扫描本地单机游戏库并管理 OptiScaler / 神经渲染配置，支持一键回滚备份。',
-      'zh-TW': 'MIT 授權 Windows 桌面工具，自動掃描本機單機遊戲庫並管理 OptiScaler / 神經渲染設定，支援一鍵還原備份。',
-    },
-    caveat: {
-      en: 'Single-player only. Never enable injection hooks on anti-cheat multiplayer titles; does not bundle NVIDIA DLLs.',
-      'zh-CN': '仅限单机游戏；切勿对带反作弊的联机游戏启用注入，工具本身不捆绑 NVIDIA 官方闭源 DLL。',
-      'zh-TW': '僅限單機遊戲；切勿對帶反作弊的連線遊戲啟用注入，工具本身不捆綁 NVIDIA 官方閉源 DLL。',
+      en: 'MIT-licensed Rust desktop utility that scans installed single-player game libraries and automates OptiScaler/neural-rendering preset setup with one-click restore.',
+      'zh-CN': 'MIT 协议 Rust 桌面工具，自动扫描本地单机游戏库并管理 OptiScaler / 神经渲染配置，支持一键回滚备份。',
+      'zh-TW': 'MIT 授權 Rust 桌面工具，自動掃描本機單機遊戲庫並管理 OptiScaler / 神經渲染設定，支援一鍵還原備份。',
     },
   },
   {
@@ -465,18 +761,13 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repoUrl: 'https://github.com/XiaoQAQ10086/FrameGen-Manager-Next',
     releaseUrl: 'https://github.com/XiaoQAQ10086/FrameGen-Manager-Next/releases',
     platforms: ['Windows 10/11', 'Rust / Electron'],
-    licenseNote: { en: 'MIT open source (216+ stars verified 2027-01-01)', 'zh-CN': 'MIT 开源（2027-01-01 核验 216+ Stars）', 'zh-TW': 'MIT 開源（2027-01-01 核驗 216+ Stars）' },
+    licenseNote: { en: 'MIT (216+ stars verified 2027-01-01)', 'zh-CN': 'MIT 开源（216+ Stars）', 'zh-TW': 'MIT 開源（216+ Stars）' },
     packageStatus: 'upstream-releases',
     featured: true,
     summary: {
       en: 'MIT-licensed Rust + Electron Windows manager coordinating multi-GPU frame generation, adaptive neural rendering presets and reversible per-game backups.',
       'zh-CN': 'MIT 协议的 Rust + Electron Windows 桌面管理器，统筹多显卡帧生成、自适应神经渲染预设与可逆游戏备份。',
       'zh-TW': 'MIT 授權的 Rust + Electron Windows 桌面管理器，統籌多顯示卡幀生成、自適應神經渲染預設與可逆遊戲備份。',
-    },
-    caveat: {
-      en: 'Use only with offline single-player games and verify SHA-256 checksums on upstream Releases.',
-      'zh-CN': '仅用于离线单机游戏，下载上游 Releases 时建议核对 SHA-256 校验值。',
-      'zh-TW': '僅用於離線單機遊戲，下載上游 Releases 時建議核對 SHA-256 校驗值。',
     },
   },
   {
@@ -572,23 +863,18 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
   },
   {
     id: 'our-enhancer-cli',
-    name: 'dlss5-enhancer-cli',
+    name: 'DLSS5 Enhance Desktop (dlss5-enhancer-cli)',
     category: 'ours',
     scenarios: ['desktop-no-mod', 'video-capture'],
     repoUrl: 'https://github.com/wangsheng1991/dlss5-enhancer-cli',
     releaseUrl: 'https://github.com/wangsheng1991/dlss5-enhancer-cli/releases/tag/v0.1.1',
-    platforms: ['Windows x64 .exe (v0.1.1)', 'macOS .dmg (v0.1.0)', 'Node 18+'],
-    licenseNote: { en: 'Open source CLI + Electron desktop (unsigned previews)', 'zh-CN': '开源 CLI + Electron 桌面版（未签名预览）', 'zh-TW': '開源 CLI + Electron 桌面版（未簽章預覽）' },
+    platforms: ['Windows x64 .exe (v0.1.1)', 'macOS .dmg (v0.1.0)'],
+    licenseNote: { en: 'MIT open source (unsigned preview)', 'zh-CN': 'MIT 开源（未签名预览）', 'zh-TW': 'MIT 開源（未簽章預覽）' },
     packageStatus: 'win-mac-release',
     summary: {
-      en: 'Batch folder CLI and Electron desktop client with verified Windows x64 NSIS installer (v0.1.1, SHA-256 checksum & automated smoke check) and macOS Intel DMG (v0.1.0).',
-      'zh-CN': '支持文件夹批量增强与前后对比 HTML 导出的命令行与 Electron 桌面版：已发布 Windows x64 安装包（v0.1.1，附 SHA-256 与 CI 冒烟校验）与 macOS Intel DMG（v0.1.0）。',
-      'zh-TW': '支援資料夾批次增強與前後對比 HTML 匯出的命令列與 Electron 桌面版：已發布 Windows x64 安裝包（v0.1.1，附 SHA-256 與 CI 冒煙校驗）與 macOS Intel DMG（v0.1.0）。',
-    },
-    caveat: {
-      en: 'Unsigned previews may trigger OS SmartScreen warnings; cloud processing uses the website API and credits (not offline RTX inference).',
-      'zh-CN': '未签名预览版可能触发系统安全提示；云端处理复用网站 API 与额度（非离线 RTX 推理）。',
-      'zh-TW': '未簽章預覽版可能觸發系統安全提示；雲端處理複用網站 API 與額度（非離線 RTX 推論）。',
+      en: 'Batch folder CLI and Electron desktop client with verified Windows x64 NSIS installer (v0.1.1, SHA-256 checksum & automated smoke check).',
+      'zh-CN': '支持文件夹批量增强与前后对比 HTML 导出的命令行与桌面端：已发布 Windows x64 安装包（v0.1.1，附 SHA-256 与 CI 冒烟校验）。',
+      'zh-TW': '支援資料夾批次增強與前後對比 HTML 匯出的命令列與桌面端：已發布 Windows x64 安裝包（v0.1.1，附 SHA-256 與 CI 冒煙校驗）。',
     },
   },
   {
@@ -598,7 +884,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     scenarios: ['desktop-no-mod'],
     repoUrl: 'https://github.com/wangsheng1991/dlss5-visual-enhancer',
     platforms: ['Node 18+', 'Cross-platform'],
-    licenseNote: { en: 'Open source (no dependencies)', 'zh-CN': '零依赖开源脚本', 'zh-TW': '零依賴開源腳本' },
+    licenseNote: { en: 'MIT zero-dependency CLI', 'zh-CN': 'MIT 零依赖开源脚本', 'zh-TW': 'MIT 零依賴開源腳本' },
     packageStatus: 'source-build',
     summary: {
       en: 'Account-free CLI helper that pulls cached before/after examples with SHA-256 hashes and builds a local compare.html.',
@@ -623,27 +909,29 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
   },
 ];
 
+export const DEVELOPER_RESEARCH_PROJECTS = OPEN_SOURCE_PROJECTS.filter(p => !FLAGSHIP_APP_IDS.has(p.id));
+
 export function getOpenSourceFaq(lang: 'en' | 'zh-CN' | 'zh-TW'): Array<[string, string]> {
   if (lang === 'zh-CN') {
     return [
-      ['这些项目都是开源且可以直接免费打包给 Windows 用户下载吗？', '不是所有项目都允许随意再分发。开源实现代码 ≠ NVIDIA 模型权重开源；部分项目使用 GPL-3.0（分发二进制须同步提供源码），还有部分仅部分源码公开或缺少明确开源协议（本站不收录无协议仓库作为下载推荐）。我们只链接上游官方 GitHub Releases，或为授权清晰且不含闭源 DLL 的项目构建透明包。'],
-      ['这个资源集合站会托管或分发 nvngx_dlssnr.dll 吗？', '不会。本站绝不托管、打包或分发任何 NVIDIA 闭源二进制文件或未授权权重。'],
-      ['使用游戏内注入/代理工具会被封号吗？', '可能会。OptiScaler、DLSS5-Autopilot、FrameGen-Manager-Next 与 ReShade 桥接等代理工具仅限单机游戏；请勿在带内核级或在线反作弊的多人联机游戏中使用。'],
-      ['不想折腾本地环境和显卡，可以直接在线体验吗？', '可以。前往本站的 DLSS 5 Visual Online 或视频增强页即可免安装直接在浏览器体验前后对比和每日免费在线增强。'],
+      ['普通 Windows 玩家应该先装哪一款？', '如果你不想改动任何游戏文件、担心联机封号，首选 Magpie（9.6 MB 绿色版，窗口无损放大）；如果只玩离线单机想自动配置 DLSS 5 / OptiScaler，首选 DLSS5-Autopilot（20.7 MB Rust 单文件，带一键还原）；看本地视频或接主机采集卡选 Veyra-NRVideo。'],
+      ['这些软件可以直接免费打包分发或自带 NVIDIA 闭源 DLL 吗？', '不能。代码开源不等于 NVIDIA 模型权重开源；本站绝不托管、打包或分发 nvngx_dlssnr.dll，也剔除了缺少明确开源协议（NOASSERTION）的仓库。所有下载按钮均直连上游官方 GitHub Releases。'],
+      ['使用单机注入/代理工具会被封号吗？', '可能会。DLSS5-Autopilot、FrameGen-Manager-Next、OptiScaler 等游戏内代理工具仅限单机离线游戏；切勿在带 EAC、BattlEye、Vanguard 等反作弊的联机游戏中使用。'],
+      ['不想下载任何本地软件，可以直接在线体验吗？', '可以。前往本站 DLSS 5 Visual Online 页面即可免安装体验 7 组前后对比滑块，并享每日 3 次免登录免费图片增强。'],
     ];
   }
   if (lang === 'zh-TW') {
     return [
-      ['這些專案都是開源且可以直接免費打包給 Windows 使用者下載嗎？', '並非所有專案都允許隨意再散布。開源程式碼 ≠ NVIDIA 模型權重開源；部分專案採用 GPL-3.0（散布二進位須同步提供原始碼），另有部分僅部分原始碼公開或缺少明確開源協議（本站不收錄無協議倉庫作為下載推薦）。我們只連結上游官方 GitHub Releases，或為授權清晰且不含閉源 DLL 的專案提供透明打包。'],
-      ['這個資源集合站會代管或散布 nvngx_dlssnr.dll 嗎？', '不會。本站絕不代管、打包或散布任何 NVIDIA 閉源二進位檔或未授權權重。'],
-      ['使用遊戲內注入/代理工具會被封鎖帳號嗎？', '可能會。OptiScaler、DLSS5-Autopilot、FrameGen-Manager-Next 與 ReShade 橋接等代理工具僅限單機遊戲；請勿在帶反作弊的多人連線遊戲中使用。'],
-      ['不想折騰本機環境和顯示卡，可以直接線上體驗嗎？', '可以。前往本站的 DLSS 5 Visual Online 或影片增強頁即可免安裝直接在瀏覽器體驗前後對比與每日免費線上增強。'],
+      ['一般 Windows 玩家應該先裝哪一款？', '不想改動任何遊戲檔案、擔心連線封鎖，首選 Magpie（9.6 MB 免安裝版，視窗無損放大）；若只玩離線單機想自動配置 DLSS 5 / OptiScaler，首選 DLSS5-Autopilot（20.7 MB Rust 單檔，內建一鍵還原）；看本機影片或接主機擷取卡選 Veyra-NRVideo。'],
+      ['這些軟體可以直接免費打包散布或自帶 NVIDIA 閉源 DLL 嗎？', '不行。程式碼開源不等於 NVIDIA 模型權重開源；本站絕不代管或散布 nvngx_dlssnr.dll，也排除缺少明確開源協議（NOASSERTION）的倉庫。所有下載按鈕均直連上游官方 GitHub Releases。'],
+      ['使用單機注入/代理工具會被封鎖帳號嗎？', '可能會。DLSS5-Autopilot、FrameGen-Manager-Next、OptiScaler 等遊戲內代理工具僅限單機離線遊戲；切勿在帶 EAC、BattlEye、Vanguard 等反作弊的連線遊戲中使用。'],
+      ['不想下載任何本機軟體，可以直接線上體驗嗎？', '可以。前往本站 DLSS 5 Visual Online 頁面即可免安裝體驗 7 組前後對比滑桿，並享每日 3 次免登入免費圖片增強。'],
     ];
   }
   return [
-    ['Can every project here be freely bundled as a Windows installer?', 'No. Open-source implementation code does not mean NVIDIA model weights are open source. GPL-3.0 binaries require corresponding source code, and repositories without an explicit license (NOASSERTION) are excluded from download recommendations. We link verified upstream GitHub Releases and only bundle permissively licensed tools without proprietary DLLs.'],
-    ['Does dlss5.app host or redistribute nvngx_dlssnr.dll?', 'No. We never host, bundle or redistribute proprietary NVIDIA DLLs or unlicensed model weights.'],
-    ['Can game-hook tools trigger anti-cheat bans?', 'Yes. Proxy DLL and manager tools such as OptiScaler, DLSS5-Autopilot, FrameGen-Manager-Next and ReShade bridges are for single-player games only and must not be used in multiplayer titles with anti-cheat.'],
-    ['Can I try visual or video keyframe enhancement online without installing anything?', 'Yes. Open our DLSS 5 Visual Online or DLSS 5 Video Enhancer pages to test built-in sliders and browser processing immediately.'],
+    ['Which Windows app should an everyday gamer install first?', 'If you want zero anti-cheat risk and zero game-file edits, start with Magpie (9.6 MB portable zip). For automated single-player setup with 1-click restore, start with DLSS5-Autopilot (20.7 MB native Rust binary). For PS5/Switch capture cards or local videos, pick Veyra-NRVideo.'],
+    ['Does dlss5.app host nvngx_dlssnr.dll or bundle unlicensed repositories?', 'Never. Open-source implementation code does not make NVIDIA weights open source. We exclude NOASSERTION repositories without an explicit license, never host proprietary DLLs, and link directly to verified upstream GitHub Releases.'],
+    ['Can game-hook tools trigger anti-cheat bans?', 'Yes. DLSS5-Autopilot, FrameGen-Manager-Next and OptiScaler are strictly for offline single-player games and must never be used in multiplayer titles with EAC, BattlEye or Vanguard anti-cheat.'],
+    ['Can I test visual enhancement without installing anything on Windows?', 'Yes. Open DLSS 5 Visual Online to test 7 interactive before/after sliders and 3 free no-login browser runs per day.'],
   ];
 }

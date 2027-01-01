@@ -97,7 +97,7 @@ for (const token of ['video_enhancer_tool_click', 'video_enhancer_upgrade_click'
 }
 
 const openSourcePage = readFileSync(join(root, 'src/pages/OpenSource.tsx'), 'utf8');
-for (const token of ['WINDOWS_SCENARIOS', 'open_source_scenario_select', 'windows-safe-install']) {
+for (const token of ['FLAGSHIP_WINDOWS_APPS', 'DEVELOPER_RESEARCH_PROJECTS', 'open_source_scenario_select', 'windows-safe-install', 'windows-quick-matrix']) {
   if (!openSourcePage.includes(token)) failures.push(`src/pages/OpenSource.tsx: missing required marker "${token}"`);
 }
 

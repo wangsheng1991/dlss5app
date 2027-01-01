@@ -113,14 +113,14 @@ export default function GpuDetail() {
             className="rounded-xl border border-white/15 bg-black/40 p-4 hover:border-primary transition-colors block space-y-1.5"
           >
             <p className="font-bold text-white text-sm">
-              {lang === 'zh-TW' ? 'Windows 開源工具中心 (25 項) →' : lang.startsWith('zh') ? 'Windows 开源工具中心 (25 项) →' : 'Windows Open-Source Hub (25 tools) →'}
+              {lang === 'zh-TW' ? 'Windows 精品工具中心 →' : lang.startsWith('zh') ? 'Windows 精品工具中心 →' : 'Windows Tools Hub (6 Flagship) →'}
             </p>
             <p className="text-xs text-white/70 leading-relaxed">
               {lang === 'zh-TW'
-                ? '依單機遊戲、視窗縮放、影片與跨卡研究篩選 OptiScaler、Autopilot 與 Magpie。'
+                ? '6 款即裝 Windows 工具（Magpie、Autopilot、Veyra、FrameGen）附 30 秒上手與回滾步驟。'
                 : lang.startsWith('zh')
-                  ? '按单机游戏、窗口放大、视频与跨卡研究筛选 OptiScaler、Autopilot 与 Magpie。'
-                  : 'Filter OptiScaler, DLSS5-Autopilot, FrameGen-Manager-Next & Magpie by Windows goal.'}
+                  ? '6 款即装 Windows 工具（Magpie、Autopilot、Veyra、FrameGen）附 30 秒上手与回滚步骤。'
+                  : '6 ready-to-run Windows apps (Magpie, Autopilot, Veyra, FrameGen) with 30s setup & rollback.'}
             </p>
           </Link>
         </div>

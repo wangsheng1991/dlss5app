@@ -11,7 +11,7 @@ import { GAME_EVIDENCE, GAME_SOURCES, GAMES_CHECKED_DATE, RELEASE_TIMELINE, getG
 import { getCompareFaq } from '../src/compareData';
 import { ENHANCER_SAMPLES, getVisualEnhancerFaq } from '../src/visualEnhancerData';
 import { VIDEO_ENHANCER_REVIEWED_DATE, VIDEO_FRAME_SAMPLES, VIDEO_TOOLS_MATRIX, getVideoEnhancerFaq } from '../src/videoEnhancerData';
-import { CATEGORY_LABELS, OPEN_SOURCE_PROJECTS, OPEN_SOURCE_REVIEWED_DATE, PACKAGE_STATUS_LABELS, WINDOWS_SCENARIOS, getOpenSourceFaq } from '../src/openSourceData';
+import { CATEGORY_LABELS, DEVELOPER_RESEARCH_PROJECTS, FLAGSHIP_WINDOWS_APPS, OPEN_SOURCE_REVIEWED_DATE, PACKAGE_STATUS_LABELS, getOpenSourceFaq } from '../src/openSourceData';
 
 const root = resolve(new URL('..', import.meta.url).pathname);
 const dist = join(root, 'dist');
@@ -612,20 +612,20 @@ function videoEnhancerBody(lang: Lang): string {
 function openSourceBody(lang: Lang): string {
   const isEn = lang === 'en';
   const isTw = lang === 'zh-TW';
-  const heading = isEn ? 'DLSS 5 Open-Source Hub & Windows Downloads' : isTw ? 'DLSS 5 開源生態與 Windows 資源下載中心' : 'DLSS 5 开源生态与 Windows 资源下载中心';
+  const heading = isEn ? 'DLSS 5 Windows Tools & Open-Source Downloads' : isTw ? 'DLSS 5 Windows 精品工具與開源下載中心' : 'DLSS 5 Windows 精品工具与开源下载中心';
   const lede = isEn
-    ? `Curated index of ${OPEN_SOURCE_PROJECTS.length} verified DLSS 5 open-source projects by Windows scenario: single-player game hooks (OptiScaler, DLSS5-Autopilot, FrameGen-Manager-Next), window scaling (Magpie), local video enhancers, Tauri desktop apps and AMD/Intel/PyTorch inference.`
+    ? `Curated showcase of ${FLAGSHIP_WINDOWS_APPS.length} ready-to-run Windows apps (Magpie, DLSS5-Autopilot, Veyra-NRVideo, FrameGen-Manager-Next, OptiScaler, DLSS5 Enhance) with exact Release assets, 30-second setup and rollback guides, plus ${DEVELOPER_RESEARCH_PROJECTS.length} developer & cross-GPU research repos.`
     : isTw
-      ? `按 Windows 使用場景精選收錄 ${OPEN_SOURCE_PROJECTS.length} 個已核驗授權的 DLSS 5 開源專案：涵蓋單機遊戲代理（OptiScaler、DLSS5-Autopilot、FrameGen-Manager-Next）、視窗無損縮放、本機影片增強、Tauri 桌面端與 AMD/Intel/PyTorch 獨立推論。`
-      : `按 Windows 使用场景精选收录 ${OPEN_SOURCE_PROJECTS.length} 个已核验授权的 DLSS 5 开源项目：涵盖单机游戏代理（OptiScaler、DLSS5-Autopilot、FrameGen-Manager-Next）、窗口无损放大、本地视频增强、Tauri 桌面端与 AMD/Intel/PyTorch 独立推理。`;
-  const scenariosHtml = WINDOWS_SCENARIOS.map(s => `<li><strong>${escapeHtml(s.title[lang])}</strong> — ${escapeHtml(s.desc[lang])}</li>`).join('');
-  const rows = OPEN_SOURCE_PROJECTS.map(p => {
+      ? `嚴選 ${FLAGSHIP_WINDOWS_APPS.length} 款開箱即用的 Windows 精品工具（Magpie、DLSS5-Autopilot、Veyra-NRVideo、FrameGen-Manager-Next、OptiScaler、DLSS5 Enhance），附明確 Release 下載檔名、30 秒安裝與回滾步驟，並另設 ${DEVELOPER_RESEARCH_PROJECTS.length} 個開發者跨卡研究倉庫。`
+      : `严选 ${FLAGSHIP_WINDOWS_APPS.length} 款开箱即用的 Windows 精品工具（Magpie、DLSS5-Autopilot、Veyra-NRVideo、FrameGen-Manager-Next、OptiScaler、DLSS5 Enhance），附明确 Release 下载文件名、30 秒安装与回滚步骤，并另设 ${DEVELOPER_RESEARCH_PROJECTS.length} 个开发者跨卡研究仓库。`;
+  const flagshipRows = FLAGSHIP_WINDOWS_APPS.map(app => `<tr><th scope="row">${escapeHtml(app.name)} (${escapeHtml(app.latestVersion)})</th><td>${escapeHtml(app.goalLabel[lang])}</td><td>${escapeHtml(app.recommendedAsset)} (${escapeHtml(app.assetSize)})</td><td>${escapeHtml(app.gpuSupport[lang])} · ${escapeHtml(app.safetyLabel[lang])} — <a href="${escapeHtml(app.releaseUrl)}">Releases</a></td></tr>`).join('');
+  const devRows = DEVELOPER_RESEARCH_PROJECTS.map(p => {
     const link = p.releaseUrl ? `<a href="${escapeHtml(p.releaseUrl)}">Releases</a>` : p.repoUrl ? `<a href="${escapeHtml(p.repoUrl)}">GitHub</a>` : escapeHtml(PACKAGE_STATUS_LABELS[p.packageStatus][lang]);
     const guide = p.guideSlug ? ` · <a href="/${lang}/blog/${p.guideSlug}">${isEn ? 'Guide' : isTw ? '深度指南' : '深度指南'}</a>` : '';
     return `<tr><th scope="row">${escapeHtml(p.name)}</th><td>${escapeHtml(CATEGORY_LABELS[p.category][lang])}</td><td>${escapeHtml(p.platforms.join(', '))}</td><td>${escapeHtml(p.summary[lang])} (${escapeHtml(p.licenseNote[lang])}) — ${link}${guide}</td></tr>`;
   }).join('');
   const faqHtml = getOpenSourceFaq(lang).map(([q, a]) => `<article><h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p></article>`).join('');
-  return `<main class="seo-shell"><header><p class="eyebrow">NEURAL ARCHITECT</p><h1>${escapeHtml(heading)}</h1><p class="lede">${escapeHtml(lede)}</p></header><section><h2>${isEn ? 'Windows scenarios' : isTw ? 'Windows 五大使用場景' : 'Windows 五大使用场景'}</h2><ul>${scenariosHtml}</ul></section><section><h2>${isEn ? 'Project directory' : isTw ? '專案目錄' : '项目目录'}</h2><table><thead><tr><th>${isEn ? 'Project' : isTw ? '專案' : '项目'}</th><th>${isEn ? 'Category' : isTw ? '分類' : '分类'}</th><th>${isEn ? 'Platform' : isTw ? '平台' : '平台'}</th><th>${isEn ? 'Summary & link' : isTw ? '簡介與連結' : '简介与链接'}</th></tr></thead><tbody>${rows}</tbody></table></section><section><h2>${isEn ? 'Frequently asked questions' : isTw ? '常見問題' : '常见问题'}</h2>${faqHtml}</section><p><a href="/${lang}/visual-enhancer">DLSS 5 Visual Online</a> · <a href="/${lang}/video-enhancer">${isEn ? 'DLSS 5 Video Enhancer' : isTw ? 'DLSS 5 影片增強' : 'DLSS 5 视频增强'}</a> · <a href="/${lang}/supported-cards">${isEn ? 'Supported GPUs matrix' : isTw ? '支援顯示卡矩陣' : '支持显卡矩阵'}</a> · <a href="/${lang}/games">${isEn ? 'DLSS 5 games tracker' : isTw ? 'DLSS 5 遊戲追蹤表' : 'DLSS 5 游戏追踪表'}</a></p></main>`;
+  return `<main class="seo-shell"><header><p class="eyebrow">NEURAL ARCHITECT · WINDOWS</p><h1>${escapeHtml(heading)}</h1><p class="lede">${escapeHtml(lede)}</p></header><section><h2>${isEn ? `Ready-to-Run Windows Flagships (${FLAGSHIP_WINDOWS_APPS.length})` : isTw ? `即下即用 Windows 精品工具（${FLAGSHIP_WINDOWS_APPS.length} 款）` : `即下即用 Windows 精品工具（${FLAGSHIP_WINDOWS_APPS.length} 款）`}</h2><table><thead><tr><th>${isEn ? 'App' : isTw ? '軟體' : '软件'}</th><th>${isEn ? 'Best For' : isTw ? '核心用途' : '核心用途'}</th><th>${isEn ? 'Verified Release Asset' : isTw ? '核驗安裝包' : '核验安装包'}</th><th>${isEn ? 'GPUs, Safety & Link' : isTw ? '顯卡、安全與下載' : '显卡、安全与下载'}</th></tr></thead><tbody>${flagshipRows}</tbody></table></section><section><h2>${isEn ? `Developer & Cross-GPU Research (${DEVELOPER_RESEARCH_PROJECTS.length})` : isTw ? `開發者源碼與跨卡研究（${DEVELOPER_RESEARCH_PROJECTS.length}）` : `开发者源码与跨卡研究（${DEVELOPER_RESEARCH_PROJECTS.length}）`}</h2><table><thead><tr><th>${isEn ? 'Project' : isTw ? '專案' : '项目'}</th><th>${isEn ? 'Category' : isTw ? '分類' : '分类'}</th><th>${isEn ? 'Platform' : isTw ? '平台' : '平台'}</th><th>${isEn ? 'Summary & link' : isTw ? '簡介與連結' : '简介与链接'}</th></tr></thead><tbody>${devRows}</tbody></table></section><section><h2>${isEn ? 'Frequently asked questions' : isTw ? '常見問題' : '常见问题'}</h2>${faqHtml}</section><p><a href="/${lang}/visual-enhancer">DLSS 5 Visual Online</a> · <a href="/${lang}/video-enhancer">${isEn ? 'DLSS 5 Video Enhancer' : isTw ? 'DLSS 5 影片增強' : 'DLSS 5 视频增强'}</a> · <a href="/${lang}/supported-cards">${isEn ? 'Supported GPUs matrix' : isTw ? '支援顯示卡矩陣' : '支持显卡矩阵'}</a> · <a href="/${lang}/games">${isEn ? 'DLSS 5 games tracker' : isTw ? 'DLSS 5 遊戲追蹤表' : 'DLSS 5 游戏追踪表'}</a></p></main>`;
 }
 
 function blogBody(lang: Lang): string {
@@ -984,13 +984,13 @@ for (const lang of Object.keys(copy) as Lang[]) {
     ],
   }));
   const osRoute = `${homeRoute}/open-source`;
-  const osHeading = lang === 'en' ? 'DLSS 5 Open-Source Hub & Windows Downloads' : lang === 'zh-TW' ? 'DLSS 5 開源生態與 Windows 資源下載中心' : 'DLSS 5 开源生态与 Windows 资源下载中心';
+  const osHeading = lang === 'en' ? 'DLSS 5 Windows Tools & Open-Source Downloads' : lang === 'zh-TW' ? 'DLSS 5 Windows 精品工具與開源下載中心' : 'DLSS 5 Windows 精品工具与开源下载中心';
   const osTitle = `${osHeading} | Neural Architect`;
   const osDescription = lang === 'en'
-    ? `Curated index of ${OPEN_SOURCE_PROJECTS.length} verified DLSS 5 open-source projects by Windows scenario: single-player game hooks (OptiScaler, DLSS5-Autopilot, FrameGen-Manager-Next), window scaling (Magpie), local video enhancers, Tauri desktop apps and AMD/Intel/PyTorch inference.`
+    ? `Curated showcase of ${FLAGSHIP_WINDOWS_APPS.length} ready-to-run Windows apps (Magpie, DLSS5-Autopilot, Veyra-NRVideo, FrameGen-Manager-Next, OptiScaler, DLSS5 Enhance) with exact Release assets, 30-second setup and rollback guides, plus ${DEVELOPER_RESEARCH_PROJECTS.length} developer & cross-GPU research repos.`
     : lang === 'zh-TW'
-      ? `按 Windows 使用場景精選收錄 ${OPEN_SOURCE_PROJECTS.length} 個已核驗授權的 DLSS 5 開源專案：涵蓋單機遊戲代理（OptiScaler、DLSS5-Autopilot、FrameGen-Manager-Next）、視窗無損縮放、本機影片增強、Tauri 桌面端與 AMD/Intel/PyTorch 獨立推論。`
-      : `按 Windows 使用场景精选收录 ${OPEN_SOURCE_PROJECTS.length} 个已核验授权的 DLSS 5 开源项目：涵盖单机游戏代理（OptiScaler、DLSS5-Autopilot、FrameGen-Manager-Next）、窗口无损放大、本地视频增强、Tauri 桌面端与 AMD/Intel/PyTorch 独立推理。`;
+      ? `嚴選 ${FLAGSHIP_WINDOWS_APPS.length} 款開箱即用的 Windows 精品工具（Magpie、DLSS5-Autopilot、Veyra-NRVideo、FrameGen-Manager-Next、OptiScaler、DLSS5 Enhance），附明確 Release 下載檔名、30 秒安裝與回滾步驟，並另設 ${DEVELOPER_RESEARCH_PROJECTS.length} 個開發者跨卡研究倉庫。`
+      : `严选 ${FLAGSHIP_WINDOWS_APPS.length} 款开箱即用的 Windows 精品工具（Magpie、DLSS5-Autopilot、Veyra-NRVideo、FrameGen-Manager-Next、OptiScaler、DLSS5 Enhance），附明确 Release 下载文件名、30 秒安装与回滚步骤，并另设 ${DEVELOPER_RESEARCH_PROJECTS.length} 个开发者跨卡研究仓库。`;
   writeRoute(osRoute, documentFor(osRoute, lang, osTitle, osDescription, openSourceBody(lang), 'website', {
     '@context': 'https://schema.org',
     '@graph': [

@@ -82,7 +82,7 @@ export default function VideoEnhancer() {
   const faqs = getVideoEnhancerFaq(locale);
 
   return (
-    <main className="pt-16 px-6 pb-24">
+    <main className="pt-10 px-6 pb-24">
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
@@ -144,7 +144,7 @@ export default function VideoEnhancer() {
         </script>
       </Helmet>
 
-      <div className="mx-auto max-w-6xl space-y-14">
+      <div className="mx-auto max-w-6xl space-y-10">
         <nav aria-label={isEn ? 'Breadcrumb' : isTw ? '麵包屑' : '面包屑'} className="text-sm text-on-surface-variant">
           <Link className="text-primary underline" to={`/${lang}`}>
             {isEn ? 'Home' : isTw ? '首頁' : '首页'}
@@ -153,21 +153,23 @@ export default function VideoEnhancer() {
           <span>{isEn ? 'DLSS 5 Video Enhancer' : isTw ? 'DLSS 5 影片增強' : 'DLSS 5 视频增强'}</span>
         </nav>
 
-        <header className="max-w-4xl space-y-5">
-          <p className="text-primary text-xs font-bold tracking-[0.2em] uppercase">
-            {isEn
-              ? 'VIDEO KEYFRAME TEST · WINDOWS LOCAL VIDEO ENHANCERS'
-              : isTw
-                ? '影片關鍵幀線上測試 · WINDOWS 本機影片增強矩陣'
-                : '视频关键帧在线测试 · WINDOWS 本地视频增强矩阵'}
-          </p>
-          <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">{heading}</h1>
-          <p className="text-on-surface-variant text-lg leading-relaxed">{description}</p>
-          <div className="flex flex-wrap gap-3 pt-1">
+        <header className="space-y-4">
+          <div className="max-w-4xl space-y-3">
+            <p className="text-primary text-xs font-bold tracking-[0.2em] uppercase">
+              {isEn
+                ? 'VIDEO KEYFRAME TEST · WINDOWS LOCAL VIDEO ENHANCERS'
+                : isTw
+                  ? '影片關鍵幀線上測試 · WINDOWS 本機影片增強矩陣'
+                  : '视频关键帧在线测试 · WINDOWS 本地视频增强矩阵'}
+            </p>
+            <h1 className="text-3xl md:text-5xl font-headline font-bold tracking-tight">{heading}</h1>
+            <p className="text-on-surface-variant text-base md:text-lg leading-relaxed max-w-3xl">{description}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
             <Link
               to={`/${lang}/visual-enhancer#own-image`}
               onClick={() => trackEvent('video_enhancer_tool_click', { locale, toolId: 'browser_keyframe_upload' })}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm hover:opacity-90"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm hover:opacity-90"
             >
               <Sparkles className="w-4 h-4" />
               {isEn
@@ -179,7 +181,7 @@ export default function VideoEnhancer() {
             </Link>
             <a
               href="#windows-video-tools"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-outline-variant/40 text-white font-headline font-bold text-sm hover:border-primary/60"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-outline-variant/40 text-white font-headline font-bold text-sm hover:border-primary/60"
             >
               <MonitorPlay className="w-4 h-4 text-primary" />
               {isEn
@@ -189,30 +191,19 @@ export default function VideoEnhancer() {
                   : '对比 Windows 本地视频工具'}
             </a>
           </div>
+          <p className="text-xs text-on-surface-variant/85 flex items-center gap-2">
+            <AlertTriangle className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+            <span>
+              {isEn
+                ? 'Independent tool hub (not affiliated with NVIDIA): browser tests single keyframes; full MP4/MKV or capture cards run locally on Windows below. Never hosts NVIDIA DLLs.'
+                : isTw
+                  ? '獨立工具入口（與 NVIDIA 無關）：瀏覽器端測單張關鍵幀，完整 MP4/MKV 或擷取卡請使用下方 Windows 本機工具；本站不代管閉源 DLL。'
+                  : '独立工具入口（与 NVIDIA 无关）：浏览器端测单张关键帧，完整 MP4/MKV 或采集卡请使用下方 Windows 本地工具；本站不托管闭源 DLL。'}
+            </span>
+          </p>
         </header>
 
-        {/* Honest boundary banner */}
-        <section className="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-5 flex items-start gap-3">
-          <AlertTriangle className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
-          <div className="space-y-1 text-sm text-amber-100 leading-relaxed">
-            <p className="font-headline font-bold">
-              {isEn
-                ? 'Browser Keyframe Preview vs Full-Length Local Video'
-                : isTw
-                  ? '瀏覽器關鍵幀預覽 vs 本機完整影片增強的邊界說明'
-                  : '浏览器关键帧预览 vs 本地完整视频增强的边界说明'}
-            </p>
-            <p>
-              {isEn
-                ? 'This is an independent reference (not affiliated with NVIDIA). Use the browser tool for fast single-frame tests before committing GPU time; use a local Windows tool below (Veyra-NRVideo, DLSS5 Video Player, Magpie, or Studio) for full MP4/MKV videos or console capture cards. We never host proprietary NVIDIA DLLs.'
-                : isTw
-                  ? '本站為獨立資料與工具入口，與 NVIDIA 無隸屬關係。瀏覽器端用於快速驗證單張影片關鍵幀效果；處理完整 MP4/MKV 影片或遊戲主機擷取卡請使用下方 Windows 本機工具（Veyra-NRVideo、DLSS5 Video Player、Magpie 或 Studio）。本站不代管任何 NVIDIA 閉源 DLL。'
-                  : '本站为独立资料与工具入口，与 NVIDIA 无隶属关系。浏览器端适合快速验证单张视频关键帧效果；处理完整 MP4/MKV 视频或主机采集卡请使用下方 Windows 本地工具（Veyra-NRVideo、DLSS5 Video Player、Magpie 或 Studio）。本站不托管任何 NVIDIA 闭源 DLL。'}
-            </p>
-          </div>
-        </section>
-
-        {/* Section 1: Interactive 720p Real-Video Frame Comparison */}
+        {/* Section 1: Interactive 720p Real-Video Frame Comparison (visible above the fold!) */}
         <section aria-labelledby="real-video-compare" className="rounded-3xl border border-primary/25 bg-surface-container-low p-6 md:p-8 space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-1">
