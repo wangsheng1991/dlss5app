@@ -4,6 +4,9 @@ const cases = [
     id: "game-cyber-1",
     before: "/examples/game-style/game-cyber-1-before.jpg",
     after: "/examples/game-style/game-cyber-1-after.jpg",
+    width: 768,
+    height: 512,
+    aspectClass: "aspect-[3/2]",
     names: ["Cyberpunk · neon reflections & shading", "赛博朋克 · 霓虹反射与光影", "賽博龐克 · 霓虹反射與光影"],
     notes: [
       "Preserves pose and framing while re-rendering wet-asphalt reflections and character shading.",
@@ -15,6 +18,9 @@ const cases = [
     id: "game-fantasy-1",
     before: "/examples/game-style/game-fantasy-1-before.jpg",
     after: "/examples/game-style/game-fantasy-1-after.jpg",
+    width: 687,
+    height: 572,
+    aspectClass: "aspect-[687/572]",
     names: ["Fantasy RPG · volumetric light & foliage", "奇幻 RPG · 体积光与植被材质", "奇幻 RPG · 體積光與植被材質"],
     notes: [
       "Adds sunlight scattering, stone depth, and armor material realism without altering scene layout.",
@@ -26,6 +32,9 @@ const cases = [
     id: "game-sci-fi-1",
     before: "/examples/game-style/game-sci-fi-1-before.jpg",
     after: "/examples/game-style/game-sci-fi-1-after.jpg",
+    width: 768,
+    height: 512,
+    aspectClass: "aspect-[3/2]",
     names: ["Sci-Fi · armor metal & rim lighting", "科幻 · 金属材质与边缘光", "科幻 · 金屬材質與邊緣光"],
     notes: [
       "Upgrades flat surfaces to brushed alloy and physically accurate specular highlights.",
@@ -79,10 +88,26 @@ export default function HomeComparisons({ lang }: { lang: string }) {
                 <span>{copy.before}</span>
                 <span className="text-primary font-semibold">{copy.after}</span>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-1 bg-black">
-                <img src={item.before} alt={`${item.names[i]} — ${copy.before}`} loading="lazy" decoding="async" className="w-full h-auto block object-cover" />
-                <img src={item.after} alt={`${item.names[i]} — ${copy.after}`} loading="lazy" decoding="async" className="w-full h-auto block object-cover" />
-              </div>
+              <a href={`${prefix}/visual-enhancer`} className="grid grid-cols-1 md:grid-cols-2 gap-1 bg-black group">
+                <img
+                  src={item.before}
+                  alt={`${item.names[i]} — ${copy.before}`}
+                  width={item.width}
+                  height={item.height}
+                  loading="lazy"
+                  decoding="async"
+                  className={`w-full ${item.aspectClass} block object-cover`}
+                />
+                <img
+                  src={item.after}
+                  alt={`${item.names[i]} — ${copy.after}`}
+                  width={item.width}
+                  height={item.height}
+                  loading="lazy"
+                  decoding="async"
+                  className={`w-full ${item.aspectClass} block object-cover`}
+                />
+              </a>
               <figcaption className="p-4">
                 <strong>{item.names[i]}</strong>
                 <p className="mt-2 text-sm text-on-surface-variant">{item.notes[i]}</p>

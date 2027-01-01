@@ -43,11 +43,15 @@ async function main() {
   const f1Pass = health.status === 200 && healthJson.ok === true && healthJson.configured === true && healthJson.dailyFreeLimit === 3;
   record('F1', 'dlss5.app /api/visual-enhance health', f1Pass, `HTTP ${health.status} body=${health.text.slice(0, 180)}`);
 
-  // F2: dlss5.app key static routes, 3 new guides, sitemap, RSS
+  // F2: dlss5.app key static routes, video-enhancer, 3 new guides, GPU conversion, sitemap, RSS
   const appRoutes = [
     'https://www.dlss5.app/en/visual-enhancer',
     'https://www.dlss5.app/zh-CN/visual-enhancer',
+    'https://www.dlss5.app/en/video-enhancer',
+    'https://www.dlss5.app/zh-CN/video-enhancer',
+    'https://www.dlss5.app/zh-TW/video-enhancer',
     'https://www.dlss5.app/en/open-source',
+    'https://www.dlss5.app/en/gpu/rtx4060ti',
     'https://www.dlss5.app/en/compare',
     'https://www.dlss5.app/en/blog/dlss5-autopilot-dlss-5-guide',
     'https://www.dlss5.app/en/blog/dlss-nr-on-intel-dlss-5-guide',
@@ -55,6 +59,9 @@ async function main() {
   ];
   const appRouteResults = await Promise.all(appRoutes.map((u) => fetchText(u)));
   const badAppRoutes = appRouteResults.filter((r) => r.status !== 200).map((r) => `${r.url}(${r.status})`);
+  const videoHtmlOk = appRouteResults[2].text.includes('DLSS 5 Video Enhancer') && appRouteResults[2].text.includes('Veyra-NRVideo');
+  const openSourceHtmlOk = appRouteResults[5].text.includes('DLSS5-Autopilot') && appRouteResults[5].text.includes('FrameGen-Manager-Next');
+  const gpuHtmlOk = appRouteResults[6].text.includes('windows-runnable-today') && appRouteResults[6].text.includes('/video-enhancer');
   const [sitemap, rssEn, rssZh] = await Promise.all([
     fetchText('https://www.dlss5.app/sitemap.xml'),
     fetchText('https://www.dlss5.app/rss.xml'),
@@ -63,12 +70,20 @@ async function main() {
   const sitemapUrls = (sitemap.text.match(/<loc>/g) || []).length;
   const rssEnItems = (rssEn.text.match(/<item>/g) || []).length;
   const rssZhItems = (rssZh.text.match(/<item>/g) || []).length;
-  const f2Pass = badAppRoutes.length === 0 && sitemap.status === 200 && sitemapUrls >= 181 && rssEnItems >= 15 && rssZhItems >= 15;
+  const f2Pass =
+    badAppRoutes.length === 0 &&
+    videoHtmlOk &&
+    openSourceHtmlOk &&
+    gpuHtmlOk &&
+    sitemap.status === 200 &&
+    sitemapUrls >= 184 &&
+    rssEnItems >= 15 &&
+    rssZhItems >= 15;
   record(
     'F2',
-    'dlss5.app routes, sitemap & RSS',
+    'dlss5.app routes, Wave 1 prerender HTML, sitemap & RSS',
     f2Pass,
-    `routes_ok=${appRoutes.length - badAppRoutes.length}/${appRoutes.length} sitemap=${sitemapUrls} rss_en=${rssEnItems} rss_zh=${rssZhItems}${badAppRoutes.length ? ` bad=${badAppRoutes.join(',')}` : ''}`,
+    `routes_ok=${appRoutes.length - badAppRoutes.length}/${appRoutes.length} videoHtml=${videoHtmlOk} osHtml=${openSourceHtmlOk} gpuHtml=${gpuHtmlOk} sitemap=${sitemapUrls} rss_en=${rssEnItems} rss_zh=${rssZhItems}${badAppRoutes.length ? ` bad=${badAppRoutes.join(',')}` : ''}`,
   );
 
   // F3: dlss5.app production JS signatures
@@ -76,7 +91,19 @@ async function main() {
   const appBundlePath = veHtml.match(/\/assets\/index-[A-Za-z0-9_-]+\.js/)?.[0];
   let appBundleText = '';
   if (appBundlePath) appBundleText = (await fetchText(`https://www.dlss5.app${appBundlePath}`)).text;
-  const appTokens = ['100p5ijchb7', 'visual_enhancer_upgrade_click', 'visual_enhancer_quota_reached', 'quota_gate', 'result_upsell'];
+  const appTokens = [
+    '100p5ijchb7',
+    'visual_enhancer_upgrade_click',
+    'visual_enhancer_quota_reached',
+    'quota_gate',
+    'result_upsell',
+    'video_enhancer_tool_click',
+    'video_enhancer_upgrade_click',
+    'open_source_scenario_select',
+    'windows-runnable-today',
+    'DLSS5-Autopilot',
+    'FrameGen-Manager-Next',
+  ];
   const missingAppTokens = appTokens.filter((t) => !appBundleText.includes(t));
   record(
     'F3',

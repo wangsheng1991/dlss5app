@@ -67,10 +67,48 @@ if (!mainTsx.includes('initClarity()')) failures.push('src/main.tsx: missing ini
 if (!clarityTs.includes('100p5ijchb7')) failures.push('src/lib/clarity.ts: missing DLSS5 APP Clarity project ID 100p5ijchb7');
 if (!indexHtml.includes('G-2H65VD73K0')) failures.push('index.html: missing GA4 G-2H65VD73K0 config');
 
-// Monetization + resilience invariants on VisualEnhancer.tsx
+// Monetization + resilience + CLS invariants on VisualEnhancer.tsx
 const ve = readFileSync(join(root, 'src/pages/VisualEnhancer.tsx'), 'utf8');
-for (const token of ['visual_enhancer_upgrade_click', 'visual_enhancer_quota_reached', 'quota_gate', 'result_upsell']) {
-  if (!ve.includes(token)) failures.push(`src/pages/VisualEnhancer.tsx: missing required monetization/event marker "${token}"`);
+for (const token of ['visual_enhancer_upgrade_click', 'visual_enhancer_quota_reached', 'quota_gate', 'result_upsell', 'lockAspectRatio']) {
+  if (!ve.includes(token)) failures.push(`src/pages/VisualEnhancer.tsx: missing required marker "${token}"`);
+}
+
+// CLS & dead-click guards welded from 2027-01-01 Clarity audit
+const slider = readFileSync(join(root, 'src/components/ImageSlider.tsx'), 'utf8');
+if (!slider.includes('lockAspectRatio')) failures.push('src/components/ImageSlider.tsx: missing lockAspectRatio CLS guard');
+
+const homeComp = readFileSync(join(root, 'src/components/HomeComparisons.tsx'), 'utf8');
+if (!homeComp.includes('width={item.width}') || !homeComp.includes('height={item.height}')) {
+  failures.push('src/components/HomeComparisons.tsx: comparison images must declare explicit width and height to prevent CLS');
+}
+
+const appTsx = readFileSync(join(root, 'src/App.tsx'), 'utf8');
+if (/cursor-pointer[^>]*\/>\s*$/m.test(appTsx)) {
+  failures.push('src/App.tsx: bare cursor-pointer icon without click handler or link detected');
+}
+if (!appTsx.includes('path="video-enhancer"')) {
+  failures.push('src/App.tsx: missing video-enhancer route');
+}
+
+// Wave 1 hub & conversion guards
+const videoPage = readFileSync(join(root, 'src/pages/VideoEnhancer.tsx'), 'utf8');
+for (const token of ['video_enhancer_tool_click', 'video_enhancer_upgrade_click', 'lockAspectRatio']) {
+  if (!videoPage.includes(token)) failures.push(`src/pages/VideoEnhancer.tsx: missing required marker "${token}"`);
+}
+
+const openSourcePage = readFileSync(join(root, 'src/pages/OpenSource.tsx'), 'utf8');
+for (const token of ['WINDOWS_SCENARIOS', 'open_source_scenario_select', 'windows-safe-install']) {
+  if (!openSourcePage.includes(token)) failures.push(`src/pages/OpenSource.tsx: missing required marker "${token}"`);
+}
+
+const openSourceData = readFileSync(join(root, 'src/openSourceData.ts'), 'utf8');
+if (openSourceData.includes('nodix-tech/DLSS-5-MANAGER')) {
+  failures.push('src/openSourceData.ts: NOASSERTION unlicensed repo nodix-tech/DLSS-5-MANAGER must not be listed');
+}
+
+const gpuDetail = readFileSync(join(root, 'src/pages/GpuDetail.tsx'), 'utf8');
+for (const token of ['windows-runnable-today', '/video-enhancer', '/visual-enhancer', '/open-source']) {
+  if (!gpuDetail.includes(token)) failures.push(`src/pages/GpuDetail.tsx: missing required Windows conversion link "${token}"`);
 }
 
 if (failures.length) {
@@ -78,4 +116,4 @@ if (failures.length) {
   console.log(`\nUX-GUARDS: FAIL (${failures.length} issue(s))`);
   process.exit(1);
 }
-console.log('UX-GUARDS: PASS (dead-links=0, empty-clicks=0, secret-leaks=0, telemetry=ok, upsell-hooks=ok)');
+console.log('UX-GUARDS: PASS (dead-links=0, empty-clicks=0, secret-leaks=0, cls-guards=ok, telemetry=ok, wave1-hubs=ok)');

@@ -1,4 +1,4 @@
-export const OPEN_SOURCE_REVIEWED_DATE = '2026-12-22';
+export const OPEN_SOURCE_REVIEWED_DATE = '2027-01-01';
 
 export type ProjectCategory =
   | 'realtime'
@@ -6,6 +6,13 @@ export type ProjectCategory =
   | 'tauri'
   | 'adapters'
   | 'ours';
+
+export type WindowsScenarioId =
+  | 'singleplayer-game'
+  | 'window-scaling'
+  | 'video-capture'
+  | 'desktop-no-mod'
+  | 'research-crossgpu';
 
 export type PackageStatus =
   | 'upstream-releases'
@@ -19,6 +26,8 @@ export interface OpenSourceProject {
   id: string;
   name: string;
   category: ProjectCategory;
+  scenarios: WindowsScenarioId[];
+  guideSlug?: string;
   repoUrl?: string;
   releaseUrl?: string;
   platforms: string[];
@@ -28,6 +37,80 @@ export interface OpenSourceProject {
   summary: { en: string; 'zh-CN': string; 'zh-TW': string };
   caveat?: { en: string; 'zh-CN': string; 'zh-TW': string };
 }
+
+export interface WindowsScenarioCard {
+  id: WindowsScenarioId;
+  title: { en: string; 'zh-CN': string; 'zh-TW': string };
+  desc: { en: string; 'zh-CN': string; 'zh-TW': string };
+}
+
+export const WINDOWS_SCENARIOS: WindowsScenarioCard[] = [
+  {
+    id: 'singleplayer-game',
+    title: {
+      en: 'Single-Player Game Hooks',
+      'zh-CN': '单机游戏注入与补帧',
+      'zh-TW': '單機遊戲注入與補幀',
+    },
+    desc: {
+      en: 'OptiScaler, Autopilot & FrameGen managers for offline games.',
+      'zh-CN': 'OptiScaler、Autopilot、FrameGen 管理器（仅限单机）。',
+      'zh-TW': 'OptiScaler、Autopilot、FrameGen 管理器（僅限單機）。',
+    },
+  },
+  {
+    id: 'window-scaling',
+    title: {
+      en: 'Window Scaling (No Mod)',
+      'zh-CN': '窗口无损放大（免改文件）',
+      'zh-TW': '視窗無損放大（免改檔案）',
+    },
+    desc: {
+      en: 'Scale windowed games & players without injecting DLLs.',
+      'zh-CN': 'Magpie 等工具直接缩放任意窗口，不改动游戏目录。',
+      'zh-TW': 'Magpie 等工具直接縮放任意視窗，不改動遊戲目錄。',
+    },
+  },
+  {
+    id: 'video-capture',
+    title: {
+      en: 'Local Video & Capture Cards',
+      'zh-CN': '本地视频与采集卡增强',
+      'zh-TW': '本機影片與擷取卡增強',
+    },
+    desc: {
+      en: 'Veyra-NRVideo, DLSS5 Video Player & player scaling.',
+      'zh-CN': '面向 PS5/Switch 采集卡、本地 MP4/MKV 与串流。',
+      'zh-TW': '面向 PS5/Switch 擷取卡、本機 MP4/MKV 與串流。',
+    },
+  },
+  {
+    id: 'desktop-no-mod',
+    title: {
+      en: 'Standalone Desktop Apps',
+      'zh-CN': '独立桌面工具（脱离游戏）',
+      'zh-TW': '獨立桌面工具（脫離遊戲）',
+    },
+    desc: {
+      en: 'Tauri & Electron apps for image/folder workflows on Windows.',
+      'zh-CN': '脱离游戏运行的 Tauri / Electron 图片与配置桌面端。',
+      'zh-TW': '脫離遊戲執行的 Tauri / Electron 圖片與設定桌面端。',
+    },
+  },
+  {
+    id: 'research-crossgpu',
+    title: {
+      en: 'AMD / Intel / PyTorch Research',
+      'zh-CN': 'AMD / Intel / 开源推理研究',
+      'zh-TW': 'AMD / Intel / 開源推論研究',
+    },
+    desc: {
+      en: 'Vulkan, PyTorch, ONNX & MLX neural-rendering codebases.',
+      'zh-CN': 'Vulkan、PyTorch、ONNX 与 MLX 跨硬件独立推理复现。',
+      'zh-TW': 'Vulkan、PyTorch、ONNX 與 MLX 跨硬體獨立推論復現。',
+    },
+  },
+];
 
 export const CATEGORY_LABELS: Record<
   ProjectCategory,
@@ -102,6 +185,8 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'optiscaler',
     name: 'OptiScaler',
     category: 'realtime',
+    scenarios: ['singleplayer-game'],
+    guideSlug: 'optiscaler-dlss-5-guide',
     repoUrl: 'https://github.com/optiscaler/OptiScaler',
     releaseUrl: 'https://github.com/optiscaler/OptiScaler/releases',
     platforms: ['Windows', 'DX12 / DX11 / Vulkan'],
@@ -123,6 +208,8 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'veyra-nrvideo',
     name: 'Veyra-NRVideo',
     category: 'realtime',
+    scenarios: ['video-capture'],
+    guideSlug: 'veyra-nrvideo-real-time-enhancement-guide',
     repoUrl: 'https://github.com/Likely7/Veyra-NRVideo',
     releaseUrl: 'https://github.com/Likely7/Veyra-NRVideo/releases',
     platforms: ['Windows', 'DX12'],
@@ -144,6 +231,8 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'magpie',
     name: 'Magpie (Window Scaling)',
     category: 'realtime',
+    scenarios: ['window-scaling', 'video-capture'],
+    guideSlug: 'magpie-dlss-5-window-scaling-guide',
     repoUrl: 'https://github.com/Blinue/Magpie',
     releaseUrl: 'https://github.com/Blinue/Magpie/releases',
     platforms: ['Windows 10/11'],
@@ -160,6 +249,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'dlss5-video-player',
     name: 'DLSS5 Video Player',
     category: 'realtime',
+    scenarios: ['video-capture'],
     repoUrl: 'https://github.com/2600th/dlss5-video-player',
     releaseUrl: 'https://github.com/2600th/dlss5-video-player/releases',
     platforms: ['Windows'],
@@ -177,6 +267,8 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'dlssnr-pytorch',
     name: 'DLSS5-Pytorch (dlssnr-pytorch)',
     category: 'inference',
+    scenarios: ['research-crossgpu'],
+    guideSlug: 'dlss5-pytorch-neural-rendering-guide',
     repoUrl: 'https://github.com/mauri870/dlssnr-pytorch',
     platforms: ['Python', 'PyTorch', 'CUDA / CPU'],
     licenseNote: { en: 'Code open; weights NOT open source', 'zh-CN': '代码开源；官方权重不开源', 'zh-TW': '程式碼開源；官方權重不開源' },
@@ -197,6 +289,8 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'dlssnr-amd',
     name: 'DLSSNR-AMD (DLSS-NR-on-AMD)',
     category: 'inference',
+    scenarios: ['research-crossgpu'],
+    guideSlug: 'dlssnr-amd-vulkan-inference-guide',
     repoUrl: 'https://github.com/danielblnc/DLSS-NR-on-AMD',
     platforms: ['Windows', 'AMD RDNA2/3/4', 'Vulkan / DX12'],
     licenseNote: { en: 'Code open; user-supplied weights required', 'zh-CN': '代码开源；需自行准备合规权重', 'zh-TW': '程式碼開源；需自行準備合規權重' },
@@ -209,9 +303,46 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     },
   },
   {
+    id: 'dlss-nr-on-intel',
+    name: 'dlss-nr-on-intel',
+    category: 'inference',
+    scenarios: ['research-crossgpu'],
+    guideSlug: 'dlss-nr-on-intel-dlss-5-guide',
+    repoUrl: 'https://github.com/Uzbekunknown/dlss-nr-on-intel',
+    platforms: ['Windows / Linux', 'Intel Arc XMX', 'Vulkan'],
+    licenseNote: { en: 'Apache-2.0 code; user-supplied weights required', 'zh-CN': 'Apache-2.0 代码开源；需自备合规权重', 'zh-TW': 'Apache-2.0 程式碼開源；需自備合規權重' },
+    packageStatus: 'source-build',
+    summary: {
+      en: 'Vulkan cooperative-matrix implementation bringing DLSS-NR inference experiments to Intel Arc XMX GPUs (129+ GitHub stars, reviewed 2027-01-01).',
+      'zh-CN': '基于 Vulkan 协作矩阵的 Intel Arc XMX 推理复现方案，让非 NVIDIA 显卡研究者也能复现 DLSS-NR 网络路径（Apache-2.0 协议）。',
+      'zh-TW': '基於 Vulkan 協作矩陣的 Intel Arc XMX 推論復現方案，讓非 NVIDIA 顯示卡研究者也能驗證 DLSS-NR 網路路徑（Apache-2.0 授權）。',
+    },
+    caveat: {
+      en: 'Experimental research project; does not include or redistribute NVIDIA weights.',
+      'zh-CN': '实验性研究仓库，不包含也不分发任何 NVIDIA 闭源模型权重。',
+      'zh-TW': '實驗性研究倉庫，不包含也不散布任何 NVIDIA 閉源模型權重。',
+    },
+  },
+  {
+    id: 'open-dlss',
+    name: 'open-dlss',
+    category: 'inference',
+    scenarios: ['research-crossgpu'],
+    repoUrl: 'https://github.com/aloshdenny/open-dlss',
+    platforms: ['Vulkan', 'Cross-GPU', 'C++ / Compute'],
+    licenseNote: { en: 'MIT code; weights NOT included', 'zh-CN': 'MIT 代码开源；不含闭源权重', 'zh-TW': 'MIT 程式碼開源；不含閉源權重' },
+    packageStatus: 'source-build',
+    summary: {
+      en: 'MIT-licensed Vulkan compute reimplementation studying bit-exact DLSS 5 neural-rendering execution independently of CUDA.',
+      'zh-CN': '采用 MIT 协议的 Vulkan 计算着色器复现项目，专注脱离 CUDA 生态研究 DLSS 5 神经渲染推理对齐。',
+      'zh-TW': '採用 MIT 授權的 Vulkan 計算著色器復現專案，專注脫離 CUDA 生態研究 DLSS 5 神經渲染推論對齊。',
+    },
+  },
+  {
     id: 'opendlss-nr',
     name: 'OpenDLSS-NR',
     category: 'inference',
+    scenarios: ['research-crossgpu'],
     repoUrl: 'https://github.com/maanHimself/OpenDLSS-NR',
     platforms: ['Vulkan', 'WebGPU', 'Cross-platform'],
     licenseNote: { en: 'Clean-room code; user-supplied weights', 'zh-CN': '净室实现代码；需自备权重', 'zh-TW': '淨室實作程式碼；需自備權重' },
@@ -226,6 +357,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'dlss5-onnx',
     name: 'dlss5-onnx',
     category: 'inference',
+    scenarios: ['research-crossgpu'],
     repoUrl: 'https://github.com/taowen/dlss5-onnx',
     platforms: ['ONNX Runtime', 'DirectML / CPU'],
     licenseNote: { en: 'Graph code open; verify weight license', 'zh-CN': '转换代码开源；请核对权重协议', 'zh-TW': '轉換程式碼開源；請核對權重協議' },
@@ -240,6 +372,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'mlx-dlss',
     name: 'MLX-DLSS',
     category: 'inference',
+    scenarios: ['research-crossgpu'],
     repoUrl: 'https://github.com/iamwavecut/MLX-DLSS',
     platforms: ['macOS', 'Apple Silicon', 'Metal / MLX'],
     licenseNote: { en: 'Code open; user-supplied weights', 'zh-CN': '代码开源；需自备权重', 'zh-TW': '程式碼開源；需自備權重' },
@@ -256,6 +389,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'dlss-image-studio',
     name: 'DLSS Image Studio',
     category: 'tauri',
+    scenarios: ['desktop-no-mod'],
     repoUrl: 'https://github.com/arkiental/dlss-image-studio',
     platforms: ['Windows', 'Tauri 2', 'Rust / D3D12'],
     licenseNote: { en: 'Open source (check repo LICENSE)', 'zh-CN': '开源（以仓库 LICENSE 为准）', 'zh-TW': '開源（以倉庫 LICENSE 為準）' },
@@ -270,6 +404,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'dlss5-aio-injector',
     name: 'DLSS5-AIO-Injector',
     category: 'tauri',
+    scenarios: ['singleplayer-game', 'desktop-no-mod'],
     repoUrl: 'https://github.com/MewMeow36/DLSS5-AIO-Injector',
     releaseUrl: 'https://github.com/MewMeow36/DLSS5-AIO-Injector/releases',
     platforms: ['Windows', 'Tauri', 'React'],
@@ -285,6 +420,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'vodka',
     name: 'VODKA Launcher',
     category: 'tauri',
+    scenarios: ['window-scaling', 'desktop-no-mod'],
     repoUrl: 'https://github.com/skuza-oss/vodka',
     platforms: ['Windows', 'Tauri', 'D3D12'],
     licenseNote: { en: 'Open source (check repo LICENSE)', 'zh-CN': '开源（以仓库 LICENSE 为准）', 'zh-TW': '開源（以倉庫 LICENSE 為準）' },
@@ -298,9 +434,57 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
 
   // 4. Game adapters & product references
   {
+    id: 'dlss5-autopilot',
+    name: 'DLSS5-Autopilot',
+    category: 'adapters',
+    scenarios: ['singleplayer-game', 'desktop-no-mod'],
+    guideSlug: 'dlss5-autopilot-dlss-5-guide',
+    repoUrl: 'https://github.com/Kizzuwatnaa/DLSS5-Autopilot',
+    releaseUrl: 'https://github.com/Kizzuwatnaa/DLSS5-Autopilot/releases',
+    platforms: ['Windows 10/11', 'Steam / Epic / GOG scan'],
+    licenseNote: { en: 'MIT open source (1,070+ stars verified 2027-01-01)', 'zh-CN': 'MIT 开源（2027-01-01 核验 1,070+ Stars）', 'zh-TW': 'MIT 開源（2027-01-01 核驗 1,070+ Stars）' },
+    packageStatus: 'upstream-releases',
+    featured: true,
+    summary: {
+      en: 'MIT-licensed Windows desktop utility that scans installed single-player game libraries and automates OptiScaler/neural-rendering preset setup with one-click restore.',
+      'zh-CN': 'MIT 协议 Windows 桌面工具，自动扫描本地单机游戏库并管理 OptiScaler / 神经渲染配置，支持一键回滚备份。',
+      'zh-TW': 'MIT 授權 Windows 桌面工具，自動掃描本機單機遊戲庫並管理 OptiScaler / 神經渲染設定，支援一鍵還原備份。',
+    },
+    caveat: {
+      en: 'Single-player only. Never enable injection hooks on anti-cheat multiplayer titles; does not bundle NVIDIA DLLs.',
+      'zh-CN': '仅限单机游戏；切勿对带反作弊的联机游戏启用注入，工具本身不捆绑 NVIDIA 官方闭源 DLL。',
+      'zh-TW': '僅限單機遊戲；切勿對帶反作弊的連線遊戲啟用注入，工具本身不捆綁 NVIDIA 官方閉源 DLL。',
+    },
+  },
+  {
+    id: 'framegen-manager-next',
+    name: 'FrameGen-Manager-Next',
+    category: 'adapters',
+    scenarios: ['singleplayer-game', 'desktop-no-mod'],
+    guideSlug: 'framegen-manager-next-dlss-5-guide',
+    repoUrl: 'https://github.com/XiaoQAQ10086/FrameGen-Manager-Next',
+    releaseUrl: 'https://github.com/XiaoQAQ10086/FrameGen-Manager-Next/releases',
+    platforms: ['Windows 10/11', 'Rust / Electron'],
+    licenseNote: { en: 'MIT open source (216+ stars verified 2027-01-01)', 'zh-CN': 'MIT 开源（2027-01-01 核验 216+ Stars）', 'zh-TW': 'MIT 開源（2027-01-01 核驗 216+ Stars）' },
+    packageStatus: 'upstream-releases',
+    featured: true,
+    summary: {
+      en: 'MIT-licensed Rust + Electron Windows manager coordinating multi-GPU frame generation, adaptive neural rendering presets and reversible per-game backups.',
+      'zh-CN': 'MIT 协议的 Rust + Electron Windows 桌面管理器，统筹多显卡帧生成、自适应神经渲染预设与可逆游戏备份。',
+      'zh-TW': 'MIT 授權的 Rust + Electron Windows 桌面管理器，統籌多顯示卡幀生成、自適應神經渲染預設與可逆遊戲備份。',
+    },
+    caveat: {
+      en: 'Use only with offline single-player games and verify SHA-256 checksums on upstream Releases.',
+      'zh-CN': '仅用于离线单机游戏，下载上游 Releases 时建议核对 SHA-256 校验值。',
+      'zh-TW': '僅用於離線單機遊戲，下載上游 Releases 時建議核對 SHA-256 校驗值。',
+    },
+  },
+  {
     id: 'optiscaler-dlssnr',
     name: 'OptiScaler_DLSSNR',
     category: 'adapters',
+    scenarios: ['singleplayer-game'],
+    guideSlug: 'optiscaler-dlss-5-guide',
     repoUrl: 'https://github.com/Dagherbou/OptiScaler_DLSSNR',
     platforms: ['Windows', 'DX12'],
     licenseNote: { en: 'Open-source fork (check LICENSE)', 'zh-CN': '开源分支（以仓库 LICENSE 为准）', 'zh-TW': '開源分支（以倉庫 LICENSE 為準）' },
@@ -315,6 +499,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'dlss5-bridge',
     name: 'dlss5-bridge',
     category: 'adapters',
+    scenarios: ['singleplayer-game'],
     repoUrl: 'https://github.com/NIGos/dlss5-bridge',
     platforms: ['Windows', 'DX11 / Vulkan → DX12'],
     licenseNote: { en: 'Open source (check repo LICENSE)', 'zh-CN': '开源（以仓库 LICENSE 为准）', 'zh-TW': '開源（以倉庫 LICENSE 為準）' },
@@ -329,6 +514,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'amdlss5',
     name: 'AMDLSS5',
     category: 'adapters',
+    scenarios: ['research-crossgpu', 'singleplayer-game'],
     repoUrl: 'https://github.com/Wehaveall/AMDLSS5',
     platforms: ['Windows', 'AMD Radeon'],
     licenseNote: { en: 'Experimental community code', 'zh-CN': '实验性社区代码', 'zh-TW': '實驗性社群程式碼' },
@@ -343,6 +529,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'merserk-visual-enhancer',
     name: 'Merserk Visual Enhancer',
     category: 'adapters',
+    scenarios: ['video-capture', 'desktop-no-mod'],
     platforms: ['Windows'],
     licenseNote: { en: 'Partially open source (reference only)', 'zh-CN': '仅部分源码公开（仅参考）', 'zh-TW': '僅部分原始碼公開（僅參考）' },
     packageStatus: 'partial-source',
@@ -356,6 +543,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'dlss5-swapper',
     name: 'DLSS5-Swapper',
     category: 'adapters',
+    scenarios: ['singleplayer-game'],
     platforms: ['Windows'],
     licenseNote: { en: 'Original repo unavailable during review', 'zh-CN': '复核时原仓库未能打开', 'zh-TW': '複核時原倉庫未能開啟' },
     packageStatus: 'pending-verify',
@@ -371,6 +559,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'our-compat-data',
     name: 'dlss5-compatibility-data',
     category: 'ours',
+    scenarios: ['research-crossgpu'],
     repoUrl: 'https://github.com/wangsheng1991/dlss5-compatibility-data',
     platforms: ['Node 18+', 'JSON / CSV'],
     licenseNote: { en: 'CC BY 4.0 data / MIT code', 'zh-CN': 'CC BY 4.0 数据 / MIT 代码', 'zh-TW': 'CC BY 4.0 資料 / MIT 程式碼' },
@@ -385,6 +574,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'our-enhancer-cli',
     name: 'dlss5-enhancer-cli',
     category: 'ours',
+    scenarios: ['desktop-no-mod', 'video-capture'],
     repoUrl: 'https://github.com/wangsheng1991/dlss5-enhancer-cli',
     releaseUrl: 'https://github.com/wangsheng1991/dlss5-enhancer-cli/releases/tag/v0.1.1',
     platforms: ['Windows x64 .exe (v0.1.1)', 'macOS .dmg (v0.1.0)', 'Node 18+'],
@@ -405,6 +595,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'our-visual-enhancer',
     name: 'dlss5-visual-enhancer',
     category: 'ours',
+    scenarios: ['desktop-no-mod'],
     repoUrl: 'https://github.com/wangsheng1991/dlss5-visual-enhancer',
     platforms: ['Node 18+', 'Cross-platform'],
     licenseNote: { en: 'Open source (no dependencies)', 'zh-CN': '零依赖开源脚本', 'zh-TW': '零依賴開源腳本' },
@@ -419,6 +610,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     id: 'our-frame-redraw',
     name: 'frame-redraw',
     category: 'ours',
+    scenarios: ['video-capture', 'research-crossgpu'],
     repoUrl: 'https://github.com/wangsheng1991/frame-redraw',
     platforms: ['Python', 'ONNX Runtime (planned)'],
     licenseNote: { en: 'Apache-2.0 (v0.0 scaffold)', 'zh-CN': 'Apache-2.0（v0.0 骨架）', 'zh-TW': 'Apache-2.0（v0.0 骨架）' },
@@ -434,24 +626,24 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
 export function getOpenSourceFaq(lang: 'en' | 'zh-CN' | 'zh-TW'): Array<[string, string]> {
   if (lang === 'zh-CN') {
     return [
-      ['这些项目都是开源且可以直接免费打包给 Windows 用户下载吗？', '不是所有项目都允许随意再分发。开源实现代码 ≠ NVIDIA 模型权重开源；部分项目使用 GPL-3.0（分发二进制须同步提供源码），还有部分仅部分源码公开。我们只链接上游官方 GitHub Releases，或通过干净的 Windows CI 为授权清晰且不含闭源 DLL 的项目打包。'],
+      ['这些项目都是开源且可以直接免费打包给 Windows 用户下载吗？', '不是所有项目都允许随意再分发。开源实现代码 ≠ NVIDIA 模型权重开源；部分项目使用 GPL-3.0（分发二进制须同步提供源码），还有部分仅部分源码公开或缺少明确开源协议（本站不收录无协议仓库作为下载推荐）。我们只链接上游官方 GitHub Releases，或为授权清晰且不含闭源 DLL 的项目构建透明包。'],
       ['这个资源集合站会托管或分发 nvngx_dlssnr.dll 吗？', '不会。本站绝不托管、打包或分发任何 NVIDIA 闭源二进制文件或未授权权重。'],
-      ['使用游戏内注入/代理工具会被封号吗？', '可能会。OptiScaler、ReShade 桥接等代理 DLL 仅限单机游戏；请勿在带内核级或在线反作弊的多人联机游戏中使用。'],
-      ['不想折腾本地环境和显卡，可以直接在线体验吗？', '可以。前往本站的 DLSS 5 Visual Online 页面即可免安装直接在浏览器体验 7 组示例及图片增强流程。'],
+      ['使用游戏内注入/代理工具会被封号吗？', '可能会。OptiScaler、DLSS5-Autopilot、FrameGen-Manager-Next 与 ReShade 桥接等代理工具仅限单机游戏；请勿在带内核级或在线反作弊的多人联机游戏中使用。'],
+      ['不想折腾本地环境和显卡，可以直接在线体验吗？', '可以。前往本站的 DLSS 5 Visual Online 或视频增强页即可免安装直接在浏览器体验前后对比和每日免费在线增强。'],
     ];
   }
   if (lang === 'zh-TW') {
     return [
-      ['這些專案都是開源且可以直接免費打包給 Windows 使用者下載嗎？', '並非所有專案都允許隨意再散布。開源程式碼 ≠ NVIDIA 模型權重開源；部分專案採用 GPL-3.0（散布二進位須同步提供原始碼），另有部分僅部分原始碼公開。我們只連結上游官方 GitHub Releases，或透過乾淨的 Windows CI 為授權清晰且不含閉源 DLL 的專案打包。'],
+      ['這些專案都是開源且可以直接免費打包給 Windows 使用者下載嗎？', '並非所有專案都允許隨意再散布。開源程式碼 ≠ NVIDIA 模型權重開源；部分專案採用 GPL-3.0（散布二進位須同步提供原始碼），另有部分僅部分原始碼公開或缺少明確開源協議（本站不收錄無協議倉庫作為下載推薦）。我們只連結上游官方 GitHub Releases，或為授權清晰且不含閉源 DLL 的專案提供透明打包。'],
       ['這個資源集合站會代管或散布 nvngx_dlssnr.dll 嗎？', '不會。本站絕不代管、打包或散布任何 NVIDIA 閉源二進位檔或未授權權重。'],
-      ['使用遊戲內注入/代理工具會被封鎖帳號嗎？', '可能會。OptiScaler、ReShade 橋接等代理 DLL 僅限單機遊戲；請勿在帶反作弊的多人連線遊戲中使用。'],
-      ['不想折騰本機環境和顯示卡，可以直接線上體驗嗎？', '可以。前往本站的 DLSS 5 Visual Online 頁面即可免安裝直接在瀏覽器體驗 7 組範例與圖片增強流程。'],
+      ['使用遊戲內注入/代理工具會被封鎖帳號嗎？', '可能會。OptiScaler、DLSS5-Autopilot、FrameGen-Manager-Next 與 ReShade 橋接等代理工具僅限單機遊戲；請勿在帶反作弊的多人連線遊戲中使用。'],
+      ['不想折騰本機環境和顯示卡，可以直接線上體驗嗎？', '可以。前往本站的 DLSS 5 Visual Online 或影片增強頁即可免安裝直接在瀏覽器體驗前後對比與每日免費線上增強。'],
     ];
   }
   return [
-    ['Can every project here be freely bundled as a Windows installer?', 'No. Open-source implementation code does not mean NVIDIA model weights are open source. GPL-3.0 binaries require corresponding source code, and some tools are only partially open. We link upstream GitHub Releases and only plan Windows CI builds for permissively licensed tools that contain no proprietary DLLs.'],
+    ['Can every project here be freely bundled as a Windows installer?', 'No. Open-source implementation code does not mean NVIDIA model weights are open source. GPL-3.0 binaries require corresponding source code, and repositories without an explicit license (NOASSERTION) are excluded from download recommendations. We link verified upstream GitHub Releases and only bundle permissively licensed tools without proprietary DLLs.'],
     ['Does dlss5.app host or redistribute nvngx_dlssnr.dll?', 'No. We never host, bundle or redistribute proprietary NVIDIA DLLs or unlicensed model weights.'],
-    ['Can game-hook tools trigger anti-cheat bans?', 'Yes. Proxy DLL tools such as OptiScaler or ReShade bridges are for single-player games only and should not be used in multiplayer titles with anti-cheat.'],
-    ['Can I try visual enhancement online without installing anything?', 'Yes. Open our DLSS 5 Visual Online page to test 7 built-in before/after examples and the browser upload workflow immediately.'],
+    ['Can game-hook tools trigger anti-cheat bans?', 'Yes. Proxy DLL and manager tools such as OptiScaler, DLSS5-Autopilot, FrameGen-Manager-Next and ReShade bridges are for single-player games only and must not be used in multiplayer titles with anti-cheat.'],
+    ['Can I try visual or video keyframe enhancement online without installing anything?', 'Yes. Open our DLSS 5 Visual Online or DLSS 5 Video Enhancer pages to test built-in sliders and browser processing immediately.'],
   ];
 }

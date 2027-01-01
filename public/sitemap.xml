@@ -3,7 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.dlss5.app/en</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en" />
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en" />
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en" />
@@ -153,7 +153,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/visual-enhancer</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/visual-enhancer" />
@@ -163,7 +163,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/visual-enhancer</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/visual-enhancer" />
@@ -173,7 +173,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/visual-enhancer</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/visual-enhancer" />
@@ -182,8 +182,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/visual-enhancer" />
   </url>
   <url>
+    <loc>https://www.dlss5.app/en/video-enhancer</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/video-enhancer" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/video-enhancer" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/video-enhancer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/video-enhancer" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-CN/video-enhancer</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/video-enhancer" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/video-enhancer" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/video-enhancer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/video-enhancer" />
+  </url>
+  <url>
+    <loc>https://www.dlss5.app/zh-TW/video-enhancer</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/video-enhancer" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dlss5.app/zh-CN/video-enhancer" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.dlss5.app/zh-TW/video-enhancer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dlss5.app/en/video-enhancer" />
+  </url>
+  <url>
     <loc>https://www.dlss5.app/en/open-source</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/open-source" />
@@ -193,7 +223,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/open-source</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/open-source" />
@@ -203,7 +233,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/open-source</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/open-source" />
@@ -243,7 +273,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/updates</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/updates" />
@@ -253,7 +283,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/updates</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/updates" />
@@ -263,7 +293,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/updates</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/updates" />
@@ -723,7 +753,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx5090</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5090" />
@@ -733,7 +763,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx5090</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5090" />
@@ -743,7 +773,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx5090</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5090" />
@@ -753,7 +783,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx5080</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5080" />
@@ -763,7 +793,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx5080</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5080" />
@@ -773,7 +803,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx5080</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5080" />
@@ -783,7 +813,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx5070ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5070ti" />
@@ -793,7 +823,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx5070ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5070ti" />
@@ -803,7 +833,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx5070ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5070ti" />
@@ -813,7 +843,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx5070</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5070" />
@@ -823,7 +853,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx5070</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5070" />
@@ -833,7 +863,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx5070</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5070" />
@@ -843,7 +873,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx5060ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5060ti" />
@@ -853,7 +883,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx5060ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5060ti" />
@@ -863,7 +893,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx5060ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5060ti" />
@@ -873,7 +903,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx5060</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5060" />
@@ -883,7 +913,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx5060</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5060" />
@@ -893,7 +923,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx5060</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx5060" />
@@ -903,7 +933,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx4090</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4090" />
@@ -913,7 +943,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx4090</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4090" />
@@ -923,7 +953,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx4090</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4090" />
@@ -933,7 +963,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx4080super</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4080super" />
@@ -943,7 +973,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx4080super</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4080super" />
@@ -953,7 +983,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx4080super</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4080super" />
@@ -963,7 +993,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx4080</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4080" />
@@ -973,7 +1003,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx4080</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4080" />
@@ -983,7 +1013,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx4080</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4080" />
@@ -993,7 +1023,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx4070tisuper</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4070tisuper" />
@@ -1003,7 +1033,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx4070tisuper</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4070tisuper" />
@@ -1013,7 +1043,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx4070tisuper</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4070tisuper" />
@@ -1023,7 +1053,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx4070ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4070ti" />
@@ -1033,7 +1063,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx4070ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4070ti" />
@@ -1043,7 +1073,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx4070ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4070ti" />
@@ -1053,7 +1083,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx4070super</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4070super" />
@@ -1063,7 +1093,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx4070super</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4070super" />
@@ -1073,7 +1103,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx4070super</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4070super" />
@@ -1083,7 +1113,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx4070</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4070" />
@@ -1093,7 +1123,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx4070</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4070" />
@@ -1103,7 +1133,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx4070</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4070" />
@@ -1113,7 +1143,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx4060ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4060ti" />
@@ -1123,7 +1153,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx4060ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4060ti" />
@@ -1133,7 +1163,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx4060ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4060ti" />
@@ -1143,7 +1173,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx4060</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4060" />
@@ -1153,7 +1183,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx4060</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4060" />
@@ -1163,7 +1193,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx4060</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx4060" />
@@ -1173,7 +1203,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx3090ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3090ti" />
@@ -1183,7 +1213,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx3090ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3090ti" />
@@ -1193,7 +1223,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx3090ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3090ti" />
@@ -1203,7 +1233,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx3090</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3090" />
@@ -1213,7 +1243,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx3090</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3090" />
@@ -1223,7 +1253,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx3090</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3090" />
@@ -1233,7 +1263,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx3080ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3080ti" />
@@ -1243,7 +1273,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx3080ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3080ti" />
@@ -1253,7 +1283,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx3080ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3080ti" />
@@ -1263,7 +1293,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx3080</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3080" />
@@ -1273,7 +1303,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx3080</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3080" />
@@ -1283,7 +1313,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx3080</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3080" />
@@ -1293,7 +1323,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx3070ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3070ti" />
@@ -1303,7 +1333,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx3070ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3070ti" />
@@ -1313,7 +1343,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx3070ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3070ti" />
@@ -1323,7 +1353,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx3070</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3070" />
@@ -1333,7 +1363,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx3070</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3070" />
@@ -1343,7 +1373,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx3070</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3070" />
@@ -1353,7 +1383,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx3060ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3060ti" />
@@ -1363,7 +1393,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx3060ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3060ti" />
@@ -1373,7 +1403,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx3060ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3060ti" />
@@ -1383,7 +1413,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx3060</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3060" />
@@ -1393,7 +1423,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx3060</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3060" />
@@ -1403,7 +1433,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx3060</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3060" />
@@ -1413,7 +1443,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx3050</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3050" />
@@ -1423,7 +1453,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx3050</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3050" />
@@ -1433,7 +1463,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx3050</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx3050" />
@@ -1443,7 +1473,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx2080ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2080ti" />
@@ -1453,7 +1483,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx2080ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2080ti" />
@@ -1463,7 +1493,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx2080ti</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2080ti" />
@@ -1473,7 +1503,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx2080super</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2080super" />
@@ -1483,7 +1513,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx2080super</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2080super" />
@@ -1493,7 +1523,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx2080super</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2080super" />
@@ -1503,7 +1533,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx2080</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2080" />
@@ -1513,7 +1543,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx2080</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2080" />
@@ -1523,7 +1553,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx2080</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2080" />
@@ -1533,7 +1563,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx2070super</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2070super" />
@@ -1543,7 +1573,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx2070super</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2070super" />
@@ -1553,7 +1583,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx2070super</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2070super" />
@@ -1563,7 +1593,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx2070</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2070" />
@@ -1573,7 +1603,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx2070</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2070" />
@@ -1583,7 +1613,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx2070</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2070" />
@@ -1593,7 +1623,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx2060super</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2060super" />
@@ -1603,7 +1633,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx2060super</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2060super" />
@@ -1613,7 +1643,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx2060super</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2060super" />
@@ -1623,7 +1653,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/en/gpu/rtx2060</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2060" />
@@ -1633,7 +1663,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-CN/gpu/rtx2060</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2060" />
@@ -1643,7 +1673,7 @@
   </url>
   <url>
     <loc>https://www.dlss5.app/zh-TW/gpu/rtx2060</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dlss5.app/en/gpu/rtx2060" />

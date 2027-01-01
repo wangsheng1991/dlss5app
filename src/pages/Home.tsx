@@ -258,6 +258,12 @@ function HeroSection() {
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link
+            to={`/${lang || 'en'}/video-enhancer`}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-primary/35 text-white hover:border-primary transition-colors"
+          >
+            {lang === 'zh-TW' ? '影片增強與播放器' : (lang || '').startsWith('zh') ? '视频增强与播放器' : 'Video Enhancer'}
+          </Link>
+          <Link
             to={`/${lang || 'en'}/open-source`}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-outline-variant/30 text-white hover:border-primary/50 transition-colors"
           >

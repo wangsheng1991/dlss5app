@@ -52,6 +52,80 @@ export default function GpuDetail() {
         <p className="text-white/50 text-sm">{copy.disclaimer}</p>
       </section>
 
+      <section aria-labelledby="windows-runnable-today" className="mt-8 rounded-2xl border border-primary/35 bg-primary/5 p-8 space-y-5">
+        <h2 id="windows-runnable-today" className="text-2xl font-bold text-white">
+          {lang === 'zh-TW'
+            ? `今天用 ${gpu.name} 在 Windows 上能直接做什麼？`
+            : lang.startsWith('zh')
+              ? `今天用 ${gpu.name} 在 Windows 上能直接运行什么？`
+              : `What you can actually run on Windows with ${gpu.name} today`}
+        </h2>
+        <p className="text-white/75 leading-7 text-sm">
+          {gpu.series === 'rtx50'
+            ? (lang === 'zh-TW'
+                ? `${gpu.name} 屬於官方已確認的 RTX 50 Blackwell 硬體範圍；在單款遊戲正式上線 DLSS 5 前，你也可以直接體驗瀏覽器線上增強、Windows 本機影片工具與單機開源生態。`
+                : lang.startsWith('zh')
+                  ? `${gpu.name} 属于官方已确认的 RTX 50 Blackwell 硬件范围；在具体游戏陆续上线 DLSS 5 的同时，你也可以直接使用浏览器在线增强、Windows 本地视频工具与单机开源生态。`
+                  : `${gpu.name} sits inside NVIDIA’s confirmed RTX 50 Blackwell scope. Alongside upcoming native game releases, you can also use our browser enhancer, Windows local video players and single-player open-source tools today.`)
+            : gpu.series === 'rtx40'
+              ? (lang === 'zh-TW'
+                  ? `雖然 NVIDIA 尚未確認 ${gpu.name} 是否獲得官方遊戲內 DLSS 5 支援，但這不影響你在 Windows 上立即使用免安裝線上增強、本機影片工具（Veyra-NRVideo / Magpie / Studio）與單機社群工具。注意：社群開源工具 ≠ NVIDIA 官方遊戲內支援。`
+                  : lang.startsWith('zh')
+                    ? `虽然 NVIDIA 尚未确认 ${gpu.name} 是否获得官方游戏内 DLSS 5 支持，但这不影响你在 Windows 上立即使用免安装在线增强、本地视频工具（Veyra-NRVideo / Magpie / Studio）与单机社区工具。注意：社区开源工具 ≠ NVIDIA 官方游戏内支持。`
+                    : `While official in-game DLSS 5 support for ${gpu.name} remains unconfirmed, you can still run browser image/keyframe enhancement, local Windows video tools (Veyra-NRVideo, Magpie, Studio) and single-player open-source managers today. Note: community tools are not official NVIDIA support.`)
+              : (lang === 'zh-TW'
+                  ? `${gpu.name} 目前不在 NVIDIA 官方遊戲內 DLSS 5 清單內，但無需立刻換卡也能體驗：免安裝瀏覽器增強不吃本機顯存，Windows 視窗縮放（Magpie）與本機 Studio 離線路徑（支援 RTX 20+）也都能使用。注意：社群工具 ≠ NVIDIA 官方支援。`
+                  : lang.startsWith('zh')
+                    ? `${gpu.name} 当前不在 NVIDIA 官方游戏内 DLSS 5 列表内，但无需立刻换卡也能体验：免安装浏览器增强不挑本地显卡，Windows 窗口放大（Magpie）与本地 Studio 离线路径（支持 RTX 20+）也都可使用。注意：社区工具 ≠ NVIDIA 官方支持。`
+                    : `${gpu.name} sits outside the current official in-game DLSS 5 list, yet you do not have to upgrade immediately to test visual or video workflows: browser enhancement runs with zero local VRAM requirements, Magpie scales Windows apps/games without DLL mods, and the local Studio track targets RTX 20+. Community tools are separate from official NVIDIA support.`)}
+        </p>
+        <div className="grid gap-4 md:grid-cols-3">
+          <Link
+            to={`/${lang}/visual-enhancer`}
+            className="rounded-xl border border-primary/40 bg-black/40 p-4 hover:border-primary transition-colors block space-y-1.5"
+          >
+            <p className="font-bold text-primary text-sm">DLSS 5 Visual Online →</p>
+            <p className="text-xs text-white/70 leading-relaxed">
+              {lang === 'zh-TW'
+                ? '免安裝直接體驗 7 組前後對比，並享每日 3 次免登入免費圖片增強。'
+                : lang.startsWith('zh')
+                  ? '免安装直接体验 7 组前后对比，并享每日 3 次免登录免费图片增强。'
+                  : 'Test 7 built-in sliders or upload your own frame (3 free no-login runs/day).'}
+            </p>
+          </Link>
+          <Link
+            to={`/${lang}/video-enhancer`}
+            className="rounded-xl border border-white/15 bg-black/40 p-4 hover:border-primary transition-colors block space-y-1.5"
+          >
+            <p className="font-bold text-white text-sm">
+              {lang === 'zh-TW' ? 'DLSS 5 影片增強與播放器 →' : lang.startsWith('zh') ? 'DLSS 5 视频增强与播放器 →' : 'DLSS 5 Video Enhancer →'}
+            </p>
+            <p className="text-xs text-white/70 leading-relaxed">
+              {lang === 'zh-TW'
+                ? '對比 720p 實拍影片幀，挑選 Veyra-NRVideo、Magpie 或 Studio 離線方案。'
+                : lang.startsWith('zh')
+                  ? '对比 720p 实拍视频帧，挑选 Veyra-NRVideo、Magpie 或 Studio 离线方案。'
+                  : 'Compare 720p real video frames and pick Veyra-NRVideo, Magpie or Studio.'}
+            </p>
+          </Link>
+          <Link
+            to={`/${lang}/open-source`}
+            className="rounded-xl border border-white/15 bg-black/40 p-4 hover:border-primary transition-colors block space-y-1.5"
+          >
+            <p className="font-bold text-white text-sm">
+              {lang === 'zh-TW' ? 'Windows 開源工具中心 (25 項) →' : lang.startsWith('zh') ? 'Windows 开源工具中心 (25 项) →' : 'Windows Open-Source Hub (25 tools) →'}
+            </p>
+            <p className="text-xs text-white/70 leading-relaxed">
+              {lang === 'zh-TW'
+                ? '依單機遊戲、視窗縮放、影片與跨卡研究篩選 OptiScaler、Autopilot 與 Magpie。'
+                : lang.startsWith('zh')
+                  ? '按单机游戏、窗口放大、视频与跨卡研究筛选 OptiScaler、Autopilot 与 Magpie。'
+                  : 'Filter OptiScaler, DLSS5-Autopilot, FrameGen-Manager-Next & Magpie by Windows goal.'}
+            </p>
+          </Link>
+        </div>
+      </section>
+
       <section className="mt-8 rounded-2xl border border-white/10 bg-white/5 p-8 space-y-5">
         <h2 className="text-2xl font-bold">{copy.factsHeading}</h2>
         <table className="w-full text-left text-white/75">
@@ -146,6 +220,7 @@ export default function GpuDetail() {
       <div className="mt-8 flex flex-wrap gap-4">
         <Link className="text-primary underline" to={`/${lang}`}>← {copy.back}</Link>
         <Link className="text-primary underline font-semibold" to={`/${lang}/visual-enhancer`}>DLSS 5 Visual Online</Link>
+        <Link className="text-primary underline font-semibold" to={`/${lang}/video-enhancer`}>{lang === 'zh-TW' ? 'DLSS 5 影片增強' : lang.startsWith('zh') ? 'DLSS 5 视频增强' : 'DLSS 5 Video Enhancer'}</Link>
         <Link className="text-primary underline" to={`/${lang}/open-source`}>{lang === 'zh-TW' ? '開源資源中心' : lang.startsWith('zh') ? '开源资源中心' : 'DLSS 5 Open-Source Windows Hub'}</Link>
         <Link className="text-primary underline" to={`/${lang}/games`}>{lang === 'zh-TW' ? '遊戲追蹤表' : lang.startsWith('zh') ? '游戏追踪表' : 'DLSS 5 games tracker'}</Link>
         <Link className="text-primary underline" to={`/${lang}/compare`}>{lang === 'zh-TW' ? '顯示卡比較' : lang.startsWith('zh') ? '显卡对比' : 'Compare RTX GPUs'}</Link>

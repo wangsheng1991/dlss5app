@@ -92,7 +92,7 @@ export const ENHANCER_SAMPLES: EnhancerSampleItem[] = [
     category: { en: 'Style conversion', 'zh-CN': '风格转换', 'zh-TW': '風格轉換' },
     before: '/examples/game-style/game-cyber-1-before.jpg',
     after: '/examples/game-style/game-cyber-1-after.jpg',
-    aspectRatio: 1.33,
+    aspectRatio: 1.5,
     note: {
       en: 'Independent visual-conversion reference preserving silhouette while enhancing wet pavement reflections and neon lighting.',
       'zh-CN': '独立风格转换参考：保留角色轮廓与服装结构，强化雨夜反光与霓虹光照。',
@@ -106,7 +106,7 @@ export const ENHANCER_SAMPLES: EnhancerSampleItem[] = [
     category: { en: 'Style conversion', 'zh-CN': '风格转换', 'zh-TW': '風格轉換' },
     before: '/examples/game-style/game-fantasy-1-before.jpg',
     after: '/examples/game-style/game-fantasy-1-after.jpg',
-    aspectRatio: 1.33,
+    aspectRatio: 1.201,
     note: {
       en: 'Material and lighting redraw on a fantasy character frame showing sharper armor specularity and ambient light.',
       'zh-CN': '奇幻角色画面的材质与光照重绘，提升盔甲高光与环境光层次。',
@@ -120,7 +120,7 @@ export const ENHANCER_SAMPLES: EnhancerSampleItem[] = [
     category: { en: 'Style conversion', 'zh-CN': '风格转换', 'zh-TW': '風格轉換' },
     before: '/examples/game-style/game-sci-fi-1-before.jpg',
     after: '/examples/game-style/game-sci-fi-1-after.jpg',
-    aspectRatio: 1.33,
+    aspectRatio: 1.5,
     note: {
       en: 'Sci-fi frame visual reference showing reconstructed surface shading and atmospheric depth.',
       'zh-CN': '科幻场景视觉参考，重构表面明暗与空气透视层次。',
@@ -134,7 +134,7 @@ export const ENHANCER_SAMPLES: EnhancerSampleItem[] = [
     category: { en: 'Visual enhance', 'zh-CN': '画质增强', 'zh-TW': '畫質增強' },
     before: '/examples/enhancer/sample1-photo-low.webp',
     after: '/examples/enhancer/sample1-photo.webp',
-    aspectRatio: 1.5,
+    aspectRatio: 1.0,
     note: {
       en: 'Cached low-res photo enhancement example demonstrating plausible edge and texture redraw.',
       'zh-CN': '缓存的低清照片增强示例，展示合理的边缘与纹理重绘效果。',
@@ -176,7 +176,7 @@ export const ENHANCER_SAMPLES: EnhancerSampleItem[] = [
     category: { en: 'Visual enhance', 'zh-CN': '画质增强', 'zh-TW': '畫質增強' },
     before: '/examples/enhancer/case-portrait-low.jpg',
     after: '/examples/enhancer/case-portrait.jpg',
-    aspectRatio: 1.5,
+    aspectRatio: 0.8,
     note: {
       en: 'Portrait visual reference. Generative redraw can alter fine facial details, so keep the original.',
       'zh-CN': '人像增强参考：生成式重绘可能改变细微五官特征，请务必保留原图。',

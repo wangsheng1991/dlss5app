@@ -575,7 +575,8 @@ export default function VisualEnhancer() {
             inputLabel={isEn ? 'Input' : isTw ? '原圖' : '原图'}
             outputLabel={isEn ? 'Enhanced' : isTw ? '增強後' : '增强后'}
             compareLabel={activeSample.label[locale]}
-            initialAspectRatio={activeSample.aspectRatio}
+            initialAspectRatio={1.5}
+            lockAspectRatio
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-on-surface-variant">
@@ -601,12 +602,18 @@ export default function VisualEnhancer() {
                     : `支持 JPEG、PNG、WebP · 最大 ${MAX_UPLOAD_MIB} MiB · 最高 16 MP · 输出最长边上限 ${ENHANCE_MAX_EDGE} px。`}
               </p>
             </div>
-            {apiStatus === 'ready' && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/15 border border-primary/40 text-primary text-xs font-bold self-start">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                {isEn ? 'Live API online' : isTw ? '線上處理已就緒' : '在线处理已就绪'}
-              </span>
-            )}
+            <div className="min-h-[28px] flex items-center self-start">
+              {apiStatus === 'ready' ? (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/15 border border-primary/40 text-primary text-xs font-bold">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  {isEn ? 'Live API online' : isTw ? '線上處理已就緒' : '在线处理已就绪'}
+                </span>
+              ) : apiStatus === 'checking' ? (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-outline-variant/25 text-on-surface-variant text-xs font-bold">
+                  {isEn ? 'Checking API…' : isTw ? '檢查服務狀態…' : '检查服务状态…'}
+                </span>
+              ) : null}
+            </div>
           </div>
 
           {(apiStatus === 'unconfigured' || apiStatus === 'offline') && (
@@ -704,7 +711,9 @@ export default function VisualEnhancer() {
 
           {/* Upload dropzone */}
           {!resultUrl && (
-            <div
+            <button
+              type="button"
+              disabled={busy}
               onDragOver={e => {
                 e.preventDefault();
                 setDragActive(true);
@@ -716,7 +725,7 @@ export default function VisualEnhancer() {
                 handleFilePicked(e.dataTransfer.files?.[0]);
               }}
               onClick={() => !busy && fileInputRef.current?.click()}
-              className={`rounded-2xl border-2 border-dashed p-8 text-center cursor-pointer transition-colors ${
+              className={`w-full rounded-2xl border-2 border-dashed p-8 text-center cursor-pointer transition-colors disabled:cursor-not-allowed ${
                 dragActive
                   ? 'border-primary bg-primary/10'
                   : 'border-outline-variant/40 bg-surface-container/60 hover:border-primary/50'
@@ -753,7 +762,7 @@ export default function VisualEnhancer() {
                   </p>
                 </div>
               )}
-            </div>
+            </button>
           )}
 
           {errorMsg && (
@@ -850,14 +859,22 @@ export default function VisualEnhancer() {
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                disabled={!file || !dims || busy || apiStatus !== 'ready' || isQuotaBlocked}
-                onClick={() => void handleSubmit()}
+                disabled={busy || apiStatus !== 'ready' || isQuotaBlocked || (Boolean(file) && !dims)}
+                onClick={() => {
+                  if (!file) {
+                    fileInputRef.current?.click();
+                    return;
+                  }
+                  void handleSubmit();
+                }}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm hover:opacity-90 transition-opacity disabled:opacity-45 disabled:cursor-not-allowed"
               >
-                {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : file ? <Sparkles className="w-4 h-4" /> : <Upload className="w-4 h-4" />}
                 {isQuotaBlocked
                   ? (isEn ? 'Daily free quota reached' : isTw ? '今日免費額度已用完' : '今日免费额度已用完')
-                  : (isEn ? 'Run Visual Enhancer' : isTw ? '開始視覺增強' : '开始视觉增强')}
+                  : !file
+                    ? (isEn ? 'Choose an image to enhance' : isTw ? '選擇一張圖片開始增強' : '选择一张图片开始增强')
+                    : (isEn ? 'Run Visual Enhancer' : isTw ? '開始視覺增強' : '开始视觉增强')}
               </button>
               {file && !busy && (
                 <button
@@ -877,6 +894,8 @@ export default function VisualEnhancer() {
                 alt={isEn ? 'Your visual enhancement comparison' : isTw ? '你的圖片增強前後對比' : '你的图片增强前后对比'}
                 inputLabel={isEn ? 'Original' : isTw ? '原圖' : '原图'}
                 outputLabel={isEn ? 'Enhanced' : isTw ? '增強後' : '增强后'}
+                initialAspectRatio={dims ? Math.max(0.6, Math.min(2.2, dims.width / dims.height)) : 1.5}
+                lockAspectRatio
               />
               <div className="flex flex-wrap items-center gap-3">
                 <button
@@ -980,6 +999,7 @@ export default function VisualEnhancer() {
         </section>
 
         <nav className="flex flex-wrap gap-4 text-sm" aria-label={isEn ? 'Related pages' : isTw ? '相關頁面' : '相关页面'}>
+          <Link className="text-primary underline font-semibold" to={`/${lang}/video-enhancer`}>{isEn ? 'DLSS 5 Video Enhancer' : isTw ? 'DLSS 5 影片增強' : 'DLSS 5 视频增强'}</Link>
           <Link className="text-primary underline" to={`/${lang}/open-source`}>{isEn ? 'Open-source Windows hub' : isTw ? '開源資源中心' : '开源资源中心'}</Link>
           <Link className="text-primary underline" to={`/${lang}/supported-cards`}>{isEn ? 'Supported GPUs matrix' : isTw ? '支援顯示卡矩陣' : '支持显卡矩阵'}</Link>
           <Link className="text-primary underline" to={`/${lang}/compare`}>{isEn ? 'Compare RTX GPUs' : isTw ? '比較 RTX 顯示卡' : '对比 RTX 显卡'}</Link>

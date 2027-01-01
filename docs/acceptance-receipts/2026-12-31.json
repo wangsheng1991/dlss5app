@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-12-31T16:34:51.219Z",
+  "verdict": "PASS",
+  "passed": 6,
+  "total": 6,
+  "checks": [
+    {
+      "id": "F1",
+      "name": "dlss5.app /api/visual-enhance health",
+      "pass": true,
+      "detail": "HTTP 200 body={\"ok\":true,\"configured\":true,\"provider\":\"alphanet\",\"maxEdge\":1536,\"maxUploadBytes\":10485760,\"maxPixels\":16777216,\"dailyFreeLimit\":3}"
+    },
+    {
+      "id": "F2",
+      "name": "dlss5.app routes, sitemap & RSS",
+      "pass": true,
+      "detail": "routes_ok=7/7 sitemap=181 rss_en=15 rss_zh=15"
+    },
+    {
+      "id": "F3",
+      "name": "dlss5.app live JS bundle markers",
+      "pass": true,
+      "detail": "bundle=/assets/index-IqMzlT26.js missing=[]"
+    },
+    {
+      "id": "F4",
+      "name": "dlss5nvidia.com key routes HTTP 200",
+      "pass": true,
+      "detail": "routes_ok=6/6"
+    },
+    {
+      "id": "F5",
+      "name": "dlss5nvidia.com live JS chunks markers",
+      "pass": true,
+      "detail": "download=true(assets/Download-3CsTOVzw.js) register=true(assets/Register-Bnq2tP2V.js) login=true(assets/Login-DEGWF1AP.js) upload=true(assets/useGeneration-DbGT7Zh0.js)"
+    },
+    {
+      "id": "F6",
+      "name": "Public bundles safety check (no leaked secrets / no hosted NVIDIA DLL links)",
+      "pass": true,
+      "detail": "leakedSecret=false hostedDll=false"
+    }
+  ]
+}

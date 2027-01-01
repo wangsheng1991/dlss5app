@@ -17,6 +17,7 @@ import Studio from './pages/Studio';
 import Games from './pages/Games';
 import CompareGpus from './pages/CompareGpus';
 import VisualEnhancer from './pages/VisualEnhancer';
+import VideoEnhancer from './pages/VideoEnhancer';
 import OpenSource from './pages/OpenSource';
 import BlogList from './pages/BlogList';
 import BlogPost from './pages/BlogPost';
@@ -45,6 +46,7 @@ export default function App() {
             <Route path="games" element={<Games />} />
             <Route path="compare" element={<CompareGpus />} />
             <Route path="visual-enhancer" element={<VisualEnhancer />} />
+            <Route path="video-enhancer" element={<VideoEnhancer />} />
             <Route path="open-source" element={<OpenSource />} />
           </Route>
           <Route path="*" element={<LanguageRedirect />} />
@@ -203,7 +205,8 @@ function Header({ lang }: { lang: string }) {
             <Link to={`/${lang}`} className="hover:text-primary transition-colors duration-300">{t('nav.home')}</Link>
           )}
           {!isHome && <Link to={`/${lang}/supported-cards`} className="hover:text-primary transition-colors duration-300">{t('nav.checker')}</Link>}
-          <Link to={`/${lang}/visual-enhancer`} className="text-primary font-semibold hover:opacity-80 transition-opacity duration-300">{lang === 'zh-TW' || lang === 'zh-HK' ? 'Visual Online' : lang.startsWith('zh') ? 'Visual Online' : 'Visual Online'}</Link>
+          <Link to={`/${lang}/visual-enhancer`} className="text-primary font-semibold hover:opacity-80 transition-opacity duration-300">Visual Online</Link>
+          <Link to={`/${lang}/video-enhancer`} className="hover:text-primary transition-colors duration-300">{lang === 'zh-TW' || lang === 'zh-HK' ? '影片增強' : lang.startsWith('zh') ? '视频增强' : 'Video Enhancer'}</Link>
           <Link to={`/${lang}/open-source`} className="hover:text-primary transition-colors duration-300">{lang === 'zh-TW' || lang === 'zh-HK' ? '開源資源' : lang.startsWith('zh') ? '开源资源' : 'Open Source'}</Link>
           <Link to={`/${lang}/compare`} className="hover:text-primary transition-colors duration-300">{lang === 'zh-TW' || lang === 'zh-HK' ? '比較顯示卡' : lang.startsWith('zh') ? '对比显卡' : 'Compare'}</Link>
           <Link to={`/${lang}/blog`} className="hover:text-primary transition-colors duration-300">{t('nav.blog')}</Link>
@@ -241,7 +244,13 @@ function Header({ lang }: { lang: string }) {
               </div>
             )}
           </div>
-          <Search className="text-primary cursor-pointer active:scale-95 transition-transform hidden md:block" />
+          <Link
+            to={`/${lang}/supported-cards`}
+            aria-label={lang.startsWith('zh') ? '搜索支持显卡' : 'Search supported GPUs'}
+            className="text-primary hover:opacity-80 active:scale-95 transition-all hidden md:inline-flex items-center justify-center p-1"
+          >
+            <Search className="w-5 h-5" />
+          </Link>
         </div>
       </nav>
 
@@ -251,6 +260,7 @@ function Header({ lang }: { lang: string }) {
           <Link to={`/${lang}`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{t('nav.home')}</Link>
           <Link to={`/${lang}/supported-cards`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{t('nav.checker')}</Link>
           <Link to={`/${lang}/visual-enhancer`} onClick={() => setIsMobileMenuOpen(false)} className="text-primary font-semibold py-2">DLSS 5 Visual Online</Link>
+          <Link to={`/${lang}/video-enhancer`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{lang === 'zh-TW' || lang === 'zh-HK' ? 'DLSS 5 影片增強' : lang.startsWith('zh') ? 'DLSS 5 视频增强' : 'DLSS 5 Video Enhancer'}</Link>
           <Link to={`/${lang}/open-source`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{lang === 'zh-TW' || lang === 'zh-HK' ? '開源資源中心' : lang.startsWith('zh') ? '开源资源中心' : 'Open-Source Hub'}</Link>
           <Link to={`/${lang}/compare`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{lang === 'zh-TW' || lang === 'zh-HK' ? '比較顯示卡' : lang.startsWith('zh') ? '对比显卡' : 'Compare'}</Link>
           <Link to={`/${lang}/blog`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{t('nav.blog')}</Link>
@@ -268,6 +278,7 @@ function Footer({ lang }: { lang: string }) {
     [isEnglish ? 'GPU checker' : isTraditional ? 'GPU 檢查器' : 'GPU 检测器', `/${lang}`],
     [isEnglish ? 'Supported cards' : isTraditional ? '支援顯示卡' : '支持显卡', `/${lang}/supported-cards`],
     [isEnglish ? 'DLSS 5 Visual Online' : isTraditional ? 'DLSS 5 Visual Online' : 'DLSS 5 Visual Online', `/${lang}/visual-enhancer`],
+    [isEnglish ? 'DLSS 5 Video Enhancer' : isTraditional ? 'DLSS 5 影片增強' : 'DLSS 5 视频增强', `/${lang}/video-enhancer`],
     [isEnglish ? 'Open-Source Hub' : isTraditional ? '開源資源中心' : '开源资源中心', `/${lang}/open-source`],
     [isEnglish ? 'Compare GPUs' : isTraditional ? '比較顯示卡' : '对比显卡', `/${lang}/compare`],
     [isEnglish ? 'Games tracker' : isTraditional ? '遊戲追蹤表' : '游戏追踪表', `/${lang}/games`],
@@ -296,9 +307,15 @@ function Footer({ lang }: { lang: string }) {
           <a href="/llms.txt" className="hover:text-white transition-colors">{isEnglish ? 'llms.txt' : 'llms.txt'}</a>
         </nav>
         <div className="flex gap-4">
-          <Globe className="w-5 h-5 text-white/20 hover:text-primary cursor-pointer transition-colors" />
-          <Terminal className="w-5 h-5 text-white/20 hover:text-primary cursor-pointer transition-colors" />
-          <Cpu className="w-5 h-5 text-white/20 hover:text-primary cursor-pointer transition-colors" />
+          <Link to={`/${lang}/visual-enhancer`} aria-label="DLSS 5 Visual Online" className="text-white/30 hover:text-primary transition-colors">
+            <Globe className="w-5 h-5" />
+          </Link>
+          <Link to={`/${lang}/open-source`} aria-label={isEnglish ? 'Open-Source Hub' : isTraditional ? '開源資源中心' : '开源资源中心'} className="text-white/30 hover:text-primary transition-colors">
+            <Terminal className="w-5 h-5" />
+          </Link>
+          <Link to={`/${lang}/supported-cards`} aria-label={isEnglish ? 'Supported GPUs' : isTraditional ? '支援顯示卡' : '支持显卡'} className="text-white/30 hover:text-primary transition-colors">
+            <Cpu className="w-5 h-5" />
+          </Link>
         </div>
       </div>
     </footer>

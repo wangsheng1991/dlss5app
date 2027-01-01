@@ -3,19 +3,25 @@ import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
 import {
   AlertTriangle,
+  BookOpen,
   Download,
   ExternalLink,
+  Film,
   Search,
+  ShieldCheck,
   Sparkles,
   Star,
 } from 'lucide-react';
+import { trackEvent } from '../lib/analytics';
 import {
   CATEGORY_LABELS,
   OPEN_SOURCE_PROJECTS,
   OPEN_SOURCE_REVIEWED_DATE,
   PACKAGE_STATUS_LABELS,
+  WINDOWS_SCENARIOS,
   getOpenSourceFaq,
   type ProjectCategory,
+  type WindowsScenarioId,
 } from '../openSourceData';
 
 const canonicalHost = 'https://www.dlss5.app';
@@ -29,22 +35,25 @@ export default function OpenSource() {
   const isEn = locale === 'en';
   const isTw = locale === 'zh-TW';
 
+  const [scenario, setScenario] = useState<'all' | WindowsScenarioId>('all');
   const [category, setCategory] = useState<FilterCategory>('all');
   const [query, setQuery] = useState('');
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return OPEN_SOURCE_PROJECTS.filter(item => {
+      if (scenario !== 'all' && !item.scenarios.includes(scenario)) return false;
       if (category === 'featured' && !item.featured) return false;
       if (category !== 'all' && category !== 'featured' && item.category !== category) return false;
       if (!q) return true;
       return (
         item.name.toLowerCase().includes(q) ||
         item.summary[locale].toLowerCase().includes(q) ||
-        item.platforms.join(' ').toLowerCase().includes(q)
+        item.platforms.join(' ').toLowerCase().includes(q) ||
+        item.licenseNote[locale].toLowerCase().includes(q)
       );
     });
-  }, [category, query, locale]);
+  }, [scenario, category, query, locale]);
 
   const heading = isEn
     ? 'DLSS 5 Open-Source Hub & Windows Downloads'
@@ -53,14 +62,14 @@ export default function OpenSource() {
       : 'DLSS 5 开源生态与 Windows 资源下载中心';
   const title = `${heading} | Neural Architect`;
   const description = isEn
-    ? `Curated index of ${OPEN_SOURCE_PROJECTS.length} DLSS 5-related open-source projects across real-time game/video frameworks, standalone PyTorch/Vulkan/ONNX/MLX inference, Tauri desktop apps and verified upstream Windows releases.`
+    ? `Curated index of ${OPEN_SOURCE_PROJECTS.length} verified DLSS 5 open-source projects by Windows scenario: single-player game hooks (OptiScaler, DLSS5-Autopilot, FrameGen-Manager-Next), window scaling (Magpie), local video enhancers, Tauri desktop apps and AMD/Intel/PyTorch inference.`
     : isTw
-      ? `精選收錄 ${OPEN_SOURCE_PROJECTS.length} 個 DLSS 5 相關開源專案：涵蓋即時遊戲與影片框架、獨立模型推論（PyTorch/Vulkan/ONNX/MLX）、Tauri 桌面應用與上游 Windows 下載連結，並標註授權與合規邊界。`
-      : `精选收录 ${OPEN_SOURCE_PROJECTS.length} 个 DLSS 5 相关开源项目：涵盖实时游戏与视频框架、独立模型推理（PyTorch/Vulkan/ONNX/MLX）、Tauri 桌面应用与上游 Windows 下载入口，并明确授权与合规边界。`;
+      ? `按 Windows 使用場景精選收錄 ${OPEN_SOURCE_PROJECTS.length} 個已核驗授權的 DLSS 5 開源專案：涵蓋單機遊戲代理（OptiScaler、DLSS5-Autopilot、FrameGen-Manager-Next）、視窗無損縮放、本機影片增強、Tauri 桌面端與 AMD/Intel/PyTorch 獨立推論。`
+      : `按 Windows 使用场景精选收录 ${OPEN_SOURCE_PROJECTS.length} 个已核验授权的 DLSS 5 开源项目：涵盖单机游戏代理（OptiScaler、DLSS5-Autopilot、FrameGen-Manager-Next）、窗口无损放大、本地视频增强、Tauri 桌面端与 AMD/Intel/PyTorch 独立推理。`;
 
   const tabs: Array<[FilterCategory, string, number]> = [
     ['all', isEn ? 'All projects' : isTw ? '全部專案' : '全部项目', OPEN_SOURCE_PROJECTS.length],
-    ['featured', isEn ? 'Top 5 Focus' : isTw ? '重點 5 項' : '重点 5 项', OPEN_SOURCE_PROJECTS.filter(p => p.featured).length],
+    ['featured', isEn ? 'Top Focus' : isTw ? '重點推薦' : '重点推荐', OPEN_SOURCE_PROJECTS.filter(p => p.featured).length],
     ['realtime', CATEGORY_LABELS.realtime[locale], OPEN_SOURCE_PROJECTS.filter(p => p.category === 'realtime').length],
     ['inference', CATEGORY_LABELS.inference[locale], OPEN_SOURCE_PROJECTS.filter(p => p.category === 'inference').length],
     ['tauri', CATEGORY_LABELS.tauri[locale], OPEN_SOURCE_PROJECTS.filter(p => p.category === 'tauri').length],
@@ -69,6 +78,14 @@ export default function OpenSource() {
   ];
 
   const faqs = getOpenSourceFaq(locale);
+
+  const selectScenario = (next: 'all' | WindowsScenarioId) => {
+    setScenario(next);
+    if (next !== 'all') {
+      setCategory('all');
+      trackEvent('open_source_scenario_select', { locale, scenario: next });
+    }
+  };
 
   return (
     <main className="pt-16 px-6 pb-24">
@@ -128,7 +145,7 @@ export default function OpenSource() {
 
         <header className="max-w-4xl space-y-5">
           <p className="text-primary text-xs font-bold tracking-[0.2em] uppercase">
-            {isEn ? 'CURATED RESOURCE HUB · WINDOWS & CROSS-PLATFORM' : isTw ? '精選資源集合 · WINDOWS 與跨平台' : '精选资源集合 · WINDOWS 与跨平台'}
+            {isEn ? 'WINDOWS SCENARIO HUB · LICENSE-VERIFIED DIRECTORY' : isTw ? 'WINDOWS 場景資源中心 · 授權核驗目錄' : 'WINDOWS 场景资源中心 · 授权核验目录'}
           </p>
           <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">{heading}</h1>
           <p className="text-on-surface-variant text-lg leading-relaxed">{description}</p>
@@ -141,6 +158,13 @@ export default function OpenSource() {
               {isEn ? 'Try DLSS 5 Visual Online (no install)' : isTw ? '免安裝體驗 DLSS 5 Visual Online' : '免安装体验 DLSS 5 Visual Online'}
             </Link>
             <Link
+              to={`/${lang}/video-enhancer`}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-primary/45 text-white font-headline font-bold text-sm hover:border-primary"
+            >
+              <Film className="w-4 h-4 text-primary" />
+              {isEn ? 'DLSS 5 Video Enhancer & Players' : isTw ? 'DLSS 5 影片增強與播放器' : 'DLSS 5 视频增强与播放器'}
+            </Link>
+            <Link
               to={`/${lang}/supported-cards`}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-outline-variant/40 text-white font-headline font-bold text-sm hover:border-primary/50"
             >
@@ -148,6 +172,59 @@ export default function OpenSource() {
             </Link>
           </div>
         </header>
+
+        {/* 5-Scenario Windows Quick Selector */}
+        <section aria-labelledby="windows-scenarios" className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="windows-scenarios" className="text-2xl font-headline font-bold text-white">
+              {isEn
+                ? 'Pick by Windows goal (5 scenarios)'
+                : isTw
+                  ? '按你的 Windows 目標一鍵篩選（5 大場景）'
+                  : '按你的 Windows 目标一键筛选（5 大场景）'}
+            </h2>
+            {scenario !== 'all' && (
+              <button
+                type="button"
+                onClick={() => selectScenario('all')}
+                className="text-xs font-headline font-bold text-primary underline"
+              >
+                {isEn ? 'Reset scenario filter' : isTw ? '顯示全部場景' : '显示全部场景'}
+              </button>
+            )}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {WINDOWS_SCENARIOS.map(card => {
+              const active = scenario === card.id;
+              const count = OPEN_SOURCE_PROJECTS.filter(p => p.scenarios.includes(card.id)).length;
+              return (
+                <button
+                  key={card.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => selectScenario(active ? 'all' : card.id)}
+                  className={`rounded-2xl border p-4 text-left transition-colors ${
+                    active
+                      ? 'border-primary bg-primary/15'
+                      : 'border-outline-variant/25 bg-surface-container-low hover:border-primary/50'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <p className={`font-headline font-bold text-sm ${active ? 'text-primary' : 'text-white'}`}>
+                      {card.title[locale]}
+                    </p>
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/5 text-on-surface-variant">
+                      {count}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs text-on-surface-variant leading-relaxed">
+                    {card.desc[locale]}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+        </section>
 
         {/* Compliance & Packaging Notice */}
         <section className="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-6 flex items-start gap-3">
@@ -162,10 +239,10 @@ export default function OpenSource() {
             </p>
             <p>
               {isEn
-                ? `Open-source community code is NOT the same as open-source NVIDIA model weights. This hub does not host, repackage or redistribute proprietary DLLs (such as nvngx_dlssnr.dll). Links point directly to verified upstream GitHub repositories or Releases; unverified or partial-source items are labeled explicitly. Reviewed ${OPEN_SOURCE_REVIEWED_DATE}.`
+                ? `Open-source community code is NOT the same as open-source NVIDIA model weights. This hub excludes repos without a verified open-source license (NOASSERTION) and never hosts, repackages or redistributes proprietary DLLs (such as nvngx_dlssnr.dll). Links point directly to verified upstream GitHub repositories or Releases. Reviewed ${OPEN_SOURCE_REVIEWED_DATE}.`
                 : isTw
-                  ? `社群實作開源不等於 NVIDIA 模型權重開源，商業分發需單獨核對授權。本站絕不代管、打包或散布任何閉源 DLL（如 nvngx_dlssnr.dll）。下載入口均直連已核實的上游 GitHub 倉庫或 Releases；部分開源與待複核項目均明確標註。複核日期：${OPEN_SOURCE_REVIEWED_DATE}。`
-                  : `社区实现开源不等于 NVIDIA 模型权重开源，商业分发需单独核对授权。本站绝不托管、打包或分发任何闭源 DLL（如 nvngx_dlssnr.dll）。下载入口均直连已核实的上游 GitHub 仓库或 Releases；仅部分开源与待复核项目均明确标注。复核日期：${OPEN_SOURCE_REVIEWED_DATE}。`}
+                  ? `社群實作開源不等於 NVIDIA 模型權重開源，商業分發需單獨核對授權。本中心不收錄未標明開源協議（NOASSERTION）的倉庫作為下載推薦，絕不代管或散布閉源 DLL（如 nvngx_dlssnr.dll）。下載入口均直連已核實的上游 GitHub 倉庫或 Releases。複核日期：${OPEN_SOURCE_REVIEWED_DATE}。`
+                  : `社区实现开源不等于 NVIDIA 模型权重开源，商业分发需单独核对授权。本中心不收录缺少明确开源协议（NOASSERTION）的仓库作为下载推荐，绝不托管或分发闭源 DLL（如 nvngx_dlssnr.dll）。下载入口均直连已核实的上游 GitHub 仓库或 Releases。复核日期：${OPEN_SOURCE_REVIEWED_DATE}。`}
             </p>
           </div>
         </section>
@@ -174,7 +251,7 @@ export default function OpenSource() {
         <section aria-labelledby="projects-directory" className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <h2 id="projects-directory" className="text-3xl font-headline font-bold">
-              {isEn ? 'Project Directory' : isTw ? '專案目錄' : '项目目录'}
+              {isEn ? `Project Directory (${filtered.length})` : isTw ? `專案目錄（${filtered.length}）` : `项目目录（${filtered.length}）`}
             </h2>
             <div className="relative w-full md:w-80">
               <Search className="w-4 h-4 text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -182,7 +259,7 @@ export default function OpenSource() {
                 type="search"
                 value={query}
                 onChange={e => setQuery(e.target.value)}
-                placeholder={isEn ? 'Search project, platform, stack...' : isTw ? '搜尋專案、平台或框架...' : '搜索项目、平台或框架...'}
+                placeholder={isEn ? 'Search project, platform, license...' : isTw ? '搜尋專案、平台或授權...' : '搜索项目、平台或授权...'}
                 aria-label={isEn ? 'Search open-source projects' : isTw ? '搜尋開源專案' : '搜索开源项目'}
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant/30 text-sm text-white placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary"
               />
@@ -263,12 +340,13 @@ export default function OpenSource() {
                   )}
                 </div>
 
-                <div className="flex flex-wrap gap-3 pt-2 border-t border-outline-variant/15 text-xs font-headline font-bold">
+                <div className="flex flex-wrap gap-2.5 pt-2 border-t border-outline-variant/15 text-xs font-headline font-bold">
                   {project.releaseUrl && (
                     <a
                       href={project.releaseUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackEvent('open_source_release_click', { locale, projectId: project.id })}
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary text-on-primary hover:opacity-90"
                     >
                       <Download className="w-3.5 h-3.5" />
@@ -290,7 +368,71 @@ export default function OpenSource() {
                       {isEn ? 'No verified public download URL' : isTw ? '暫無已核實的公開下載連結' : '暂无已核实的公开下载链接'}
                     </span>
                   )}
+                  {project.guideSlug && (
+                    <Link
+                      to={`/${lang}/blog/${project.guideSlug}`}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-primary/40 text-primary hover:bg-primary/10"
+                    >
+                      <BookOpen className="w-3.5 h-3.5" />
+                      {isEn ? 'Guide' : isTw ? '深度指南' : '深度指南'}
+                    </Link>
+                  )}
                 </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Windows Safe Install & Rollback Checklist */}
+        <section aria-labelledby="windows-safe-install" className="rounded-3xl border border-outline-variant/25 bg-surface-container-low p-6 md:p-8 space-y-5">
+          <div className="flex items-center gap-2.5">
+            <ShieldCheck className="w-6 h-6 text-primary shrink-0" />
+            <h2 id="windows-safe-install" className="text-2xl md:text-3xl font-headline font-bold text-white">
+              {isEn
+                ? 'Windows Safe Install, SmartScreen & Rollback Checklist'
+                : isTw
+                  ? 'Windows 安全安裝、SmartScreen 與一鍵回滾清單'
+                  : 'Windows 安全安装、SmartScreen 与一键回滚清单'}
+            </h2>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              [
+                isEn ? '1. Upstream Releases + SHA-256' : isTw ? '1. 僅從上游 Releases 下載並驗哈希' : '1. 仅从上游 Releases 下载并核对哈希',
+                isEn
+                  ? 'Download directly from the GitHub Releases link listed above. Unsigned indie Windows builds may trigger SmartScreen — verify the publisher repo and SHA-256 hash before clicking Run anyway.'
+                  : isTw
+                    ? '一律從上方直連的 GitHub Releases 下載。未簽章開源工具常觸發 SmartScreen 提示，請先核對倉庫來源與 SHA-256 校驗值再執行。'
+                    : '一律从上方直连的 GitHub Releases 下载。未签名开源工具常触发 SmartScreen 提示，请先核对仓库来源与 SHA-256 校验值再运行。',
+              ],
+              [
+                isEn ? '2. Single-Player Games Only' : isTw ? '2. 嚴格限定單機離線遊戲' : '2. 严格限定单机离线游戏',
+                isEn
+                  ? 'Never drop proxy DLLs (OptiScaler, Autopilot, ReShade bridges) into games with EAC, BattlEye, Vanguard or Ricochet anti-cheat. Use Magpie window scaling if you want zero game-folder changes.'
+                  : isTw
+                    ? '切勿將代理 DLL（OptiScaler、Autopilot、ReShade 橋接）放入帶 EAC、BattlEye、Vanguard 等反作弊的聯機遊戲；不想改遊戲目錄請改用 Magpie 視窗縮放。'
+                    : '切勿将代理 DLL（OptiScaler、Autopilot、ReShade 桥接）放入带 EAC、BattlEye、Vanguard 等反作弊的联机游戏；不想改游戏目录请改用 Magpie 窗口缩放。',
+              ],
+              [
+                isEn ? '3. Back Up for 1-Click Rollback' : isTw ? '3. 注入前備份，隨時可回滾' : '3. 注入前备份，随时可回滚',
+                isEn
+                  ? 'Before replacing or adding any proxy DLL in a single-player folder, keep a backup list of added files or use a manager with rollback (DLSS5-Autopilot / FrameGen-Manager-Next), or verify game files in Steam.'
+                  : isTw
+                    ? '在單機遊戲目錄加入代理檔案前，記錄新增檔案或使用帶回滾功能的管理器（DLSS5-Autopilot / FrameGen-Manager-Next），出問題可直接刪除或透過 Steam 驗證完整性還原。'
+                    : '在单机游戏目录加入代理文件前，记录新增文件或使用带回滚功能的管理器（DLSS5-Autopilot / FrameGen-Manager-Next），出问题可直接删除或通过 Steam 验证完整性还原。',
+              ],
+              [
+                isEn ? '4. Avoid Unofficial DLL Mirrors' : isTw ? '4. 拒絕來路不明的閉源 DLL 鏡像' : '4. 拒绝来路不明的闭源 DLL 镜像',
+                isEn
+                  ? 'Open-source code does not grant redistribution rights to nvngx_dlssnr.dll. Avoid random third-party DLL download sites that bundle adware or tampered binaries.'
+                  : isTw
+                    ? '開源程式碼不等於官方閉源 DLL 可任意轉發，請遠離來路不明的第三方 DLL 下載站，避免捆綁木馬或遭篡改的檔案。'
+                    : '开源代码不等于官方闭源 DLL 可任意转发，请远离来路不明的第三方 DLL 下载站，避免捆绑木马或遭篡改的文件。',
+              ],
+            ].map(([h, p]) => (
+              <article key={h} className="rounded-2xl border border-outline-variant/20 bg-surface-container p-5">
+                <h3 className="font-headline font-bold text-white text-sm">{h}</h3>
+                <p className="mt-2 text-xs text-on-surface-variant leading-relaxed">{p}</p>
               </article>
             ))}
           </div>
@@ -312,7 +454,8 @@ export default function OpenSource() {
         </section>
 
         <nav className="flex flex-wrap gap-4 text-sm" aria-label={isEn ? 'Related pages' : isTw ? '相關頁面' : '相关页面'}>
-          <Link className="text-primary underline" to={`/${lang}/visual-enhancer`}>DLSS 5 Visual Online</Link>
+          <Link className="text-primary underline font-semibold" to={`/${lang}/visual-enhancer`}>DLSS 5 Visual Online</Link>
+          <Link className="text-primary underline font-semibold" to={`/${lang}/video-enhancer`}>{isEn ? 'DLSS 5 Video Enhancer' : isTw ? 'DLSS 5 影片增強' : 'DLSS 5 视频增强'}</Link>
           <Link className="text-primary underline" to={`/${lang}/supported-cards`}>{isEn ? 'Supported GPUs matrix' : isTw ? '支援顯示卡矩陣' : '支持显卡矩阵'}</Link>
           <Link className="text-primary underline" to={`/${lang}/compare`}>{isEn ? 'Compare RTX GPUs' : isTw ? '比較 RTX 顯示卡' : '对比 RTX 显卡'}</Link>
           <Link className="text-primary underline" to={`/${lang}/games`}>{isEn ? 'DLSS 5 games tracker' : isTw ? 'DLSS 5 遊戲追蹤表' : 'DLSS 5 游戏追踪表'}</Link>
