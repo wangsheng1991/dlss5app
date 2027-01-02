@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import ImageSlider from '../components/ImageSlider';
 import { trackEvent } from '../lib/analytics';
+import { buildCompanionUrl, trackCompanionClick } from '../lib/companion';
 import {
   ENHANCE_FACTORS,
   ENHANCE_MAX_EDGE,
@@ -30,7 +31,6 @@ import {
 const canonicalHost = 'https://www.dlss5.app';
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const DEFAULT_DAILY_FREE_LIMIT = 3;
-const PRICING_BASE_URL = 'https://www.dlss5nvidia.com/pricing';
 
 const todayQuotaKey = () => `dlss5app:ve:daily:${new Date().toISOString().slice(0, 10)}`;
 
@@ -53,7 +53,9 @@ function writeLocalDailyUsed(count: number) {
 }
 
 const pricingUrl = (placement: 'quota_gate' | 'result_upsell' | 'quota_pill') =>
-  `${PRICING_BASE_URL}?utm_source=dlss5app&utm_medium=${placement}&utm_campaign=visual_enhancer`;
+  buildCompanionUrl('/pricing', { page: 'visual_enhancer', placement });
+const registerUrl = (placement: 'quota_gate' | 'result_upsell' | 'quota_pill') =>
+  buildCompanionUrl('/register', { page: 'visual_enhancer', placement });
 
 type JobPhase = 'idle' | 'uploading' | 'queued' | 'running' | 'succeeded' | 'failed';
 
@@ -635,9 +637,10 @@ export default function VisualEnhancer() {
                 </p>
               </div>
               <a
-                href="https://www.dlss5nvidia.com/visual-enhancer"
+                href={buildCompanionUrl('/visual-enhancer', { page: 'visual_enhancer', placement: 'inline_link' })}
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
+                onClick={() => trackCompanionClick({ page: 'visual_enhancer', placement: 'inline_link', target: 'visual-enhancer', locale })}
                 className="inline-flex items-center gap-1.5 shrink-0 px-4 py-2 rounded-xl bg-amber-300 text-black font-headline font-bold text-xs hover:opacity-90"
               >
                 {isEn ? 'Open hosted enhancer' : isTw ? '前往託管增強頁' : '打开托管增强页'}
@@ -812,7 +815,10 @@ export default function VisualEnhancer() {
               href={pricingUrl('quota_pill')}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackEvent('visual_enhancer_upgrade_click', { placement: 'quota_pill', locale, mode })}
+              onClick={() => {
+                trackEvent('visual_enhancer_upgrade_click', { placement: 'quota_pill', locale, mode });
+                trackCompanionClick({ page: 'visual_enhancer', placement: 'quota_pill', target: 'pricing', locale, detail: mode });
+              }}
               className="inline-flex items-center gap-1 font-headline font-bold text-primary hover:underline"
             >
               {isEn ? 'Need batch / higher limits? DLSS5NVIDIA Pro' : isTw ? '需要批量 / 更多額度？查看 Pro 方案' : '需要批量 / 更多额度？查看 Pro 方案'}
@@ -842,16 +848,33 @@ export default function VisualEnhancer() {
                       : '前往主站会员中心解锁月度额度、Windows / macOS 批量桌面工具、人物精修、抠图与更多 AI 影像工具。'}
                 </p>
               </div>
-              <a
-                href={pricingUrl('quota_gate')}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('visual_enhancer_upgrade_click', { placement: 'quota_gate', locale, mode })}
-                className="inline-flex items-center justify-center gap-2 shrink-0 px-5 py-3 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm hover:opacity-90"
-              >
-                {isEn ? 'View Pro Plans' : isTw ? '查看 Pro 方案' : '查看 Pro 方案'}
-                <ExternalLink className="w-4 h-4" />
-              </a>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a
+                  href={registerUrl('quota_gate')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => {
+                    trackEvent('visual_enhancer_upgrade_click', { placement: 'quota_gate_register', locale, mode });
+                    trackCompanionClick({ page: 'visual_enhancer', placement: 'quota_gate', target: 'register', locale, detail: mode });
+                  }}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm hover:opacity-90"
+                >
+                  {isEn ? 'Free Account (10 Credits)' : isTw ? '免費註冊領 10 點' : '免费注册领 10 点'}
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+                <a
+                  href={pricingUrl('quota_gate')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => {
+                    trackEvent('visual_enhancer_upgrade_click', { placement: 'quota_gate', locale, mode });
+                    trackCompanionClick({ page: 'visual_enhancer', placement: 'quota_gate', target: 'pricing', locale, detail: mode });
+                  }}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-primary/50 text-primary font-headline font-bold text-sm hover:bg-primary/10"
+                >
+                  {isEn ? 'View Pro Plans' : isTw ? '查看 Pro 方案' : '查看 Pro 方案'}
+                </a>
+              </div>
             </div>
           )}
 
@@ -933,16 +956,33 @@ export default function VisualEnhancer() {
                         : `今日剩余免费额度：${remainingFree} / ${dailyLimit}。升级 DLSS5NVIDIA Pro 可获月度额度、批量桌面端、人物换装精修与抠图工具。`}
                   </p>
                 </div>
-                <a
-                  href={pricingUrl('result_upsell')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackEvent('visual_enhancer_upgrade_click', { placement: 'result_upsell', locale, mode })}
-                  className="inline-flex items-center justify-center gap-1.5 shrink-0 px-4 py-2.5 rounded-xl border border-primary/60 text-primary font-headline font-bold text-xs hover:bg-primary hover:text-on-primary transition-colors"
-                >
-                  {isEn ? 'Upgrade on DLSS5NVIDIA →' : isTw ? '前往 Pro 方案 →' : '前往 Pro 方案 →'}
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <a
+                    href={registerUrl('result_upsell')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      trackEvent('visual_enhancer_upgrade_click', { placement: 'result_upsell_register', locale, mode });
+                      trackCompanionClick({ page: 'visual_enhancer', placement: 'result_upsell', target: 'register', locale, detail: mode });
+                    }}
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary text-on-primary font-headline font-bold text-xs hover:opacity-90 transition-opacity"
+                  >
+                    {isEn ? 'Free Account (10 Credits) →' : isTw ? '免費註冊領 10 點 →' : '免费注册领 10 点 →'}
+                  </a>
+                  <a
+                    href={pricingUrl('result_upsell')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      trackEvent('visual_enhancer_upgrade_click', { placement: 'result_upsell', locale, mode });
+                      trackCompanionClick({ page: 'visual_enhancer', placement: 'result_upsell', target: 'pricing', locale, detail: mode });
+                    }}
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-primary/60 text-primary font-headline font-bold text-xs hover:bg-primary hover:text-on-primary transition-colors"
+                  >
+                    {isEn ? 'View Pro Plans' : isTw ? '查看 Pro 方案' : '查看 Pro 方案'}
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
               </div>
             </div>
           )}

@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { gpuData } from '../data';
 import HomeComparisons from '../components/HomeComparisons';
+import ConversionBridgeCard from '../components/ConversionBridgeCard';
 
 export default function Home() {
   const { t } = useTranslation();
@@ -88,6 +89,9 @@ export default function Home() {
       <AboutSection />
       <CompatibilitySection />
       <EvolutionMatrix />
+      <div className="max-w-7xl mx-auto px-6 pt-12">
+        <ConversionBridgeCard page="home" lang={currentLang} />
+      </div>
       <FAQSection />
     </main>
   );
@@ -365,6 +369,9 @@ function AboutSection() {
           <img 
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB_vIF29PCEy3nMF1PU4yMKEJBrthcOf2fRXhRN2f3PKMEi2CGdw6_YY8UpGulrbSsYDwsDdDyGYM6QxTZbP_QS0stYAYgfHzly9YTHX4goQy_rHzxtwE7dMpoO5gcvNWodeMo28OhPaTycD9NiiWMO99bM6F2Epn8IzirzBAKzDYue3QfGcb1Tg8jjfCOGViYgeDeq8IifohCx3O_HHc--O16WCCtkN5iQ0Wf4KQguv25yTo_JPkRzS3hV-wJ84dh67iuHKp2iiY" 
             alt="Neural Network Visualization" 
+            width={1280}
+            height={720}
+            loading="lazy"
             className="w-full h-full object-cover grayscale brightness-75 hover:grayscale-0 transition-all duration-700"
             referrerPolicy="no-referrer"
           />

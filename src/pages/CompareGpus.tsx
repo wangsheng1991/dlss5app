@@ -5,6 +5,7 @@ import { Check, Minus, HelpCircle, ArrowRight } from 'lucide-react';
 import { gpuData } from '../data';
 import { REVIEWED_DATE } from '../siteMeta';
 import { getCompareFaq } from '../compareData';
+import { buildCompanionUrl, trackCompanionClick } from '../lib/companion';
 
 const canonicalHost = 'https://www.dlss5.app';
 const DEFAULT_IDS = ['rtx3080', 'rtx4090', 'rtx5080'];
@@ -375,18 +376,29 @@ export default function CompareGpus() {
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <a
-              href="https://www.dlss5nvidia.com/comparisons"
+              href={buildCompanionUrl('/register', { page: 'compare', placement: 'next_step_card' })}
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
+              onClick={() => trackCompanionClick({ page: 'compare', placement: 'next_step_card', target: 'register', locale })}
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm hover:opacity-90 transition-opacity"
             >
-              {isEn ? 'Visual comparisons' : isTw ? '視覺流程比較' : '视觉流程对比'} <ArrowRight className="w-4 h-4" />
+              {isEn ? 'Free Account (10 Credits)' : isTw ? '免費註冊領 10 點' : '免费注册领 10 点'} <ArrowRight className="w-4 h-4" />
             </a>
             <a
-              href="https://www.dlss5nvidia.com/download"
+              href={buildCompanionUrl('/comparisons', { page: 'compare', placement: 'inline_link' })}
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
+              onClick={() => trackCompanionClick({ page: 'compare', placement: 'inline_link', target: 'comparisons', locale })}
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-primary/40 text-primary font-headline font-bold text-sm hover:bg-primary/10 transition-colors"
+            >
+              {isEn ? 'Visual comparisons' : isTw ? '視覺流程比較' : '视觉流程对比'}
+            </a>
+            <a
+              href={buildCompanionUrl('/download', { page: 'compare', placement: 'download_cta', localizeZh: true, lang })}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackCompanionClick({ page: 'compare', placement: 'download_cta', target: 'download', locale })}
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-outline-variant/40 text-white/85 font-headline font-bold text-sm hover:border-primary/50 hover:text-white transition-colors"
             >
               {isEn ? 'DLSS 5 Studio' : 'DLSS 5 Studio'}
             </a>

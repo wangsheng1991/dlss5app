@@ -4,6 +4,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Search, ArrowRightLeft } from 'lucide-react';
 import { gpuData } from '../data';
 import { REVIEWED_DATE } from '../siteMeta';
+import ConversionBridgeCard from '../components/ConversionBridgeCard';
+import { buildCompanionUrl, trackCompanionClick } from '../lib/companion';
 
 const canonicalHost = 'https://www.dlss5.app';
 
@@ -320,6 +322,8 @@ export default function SupportedCards() {
           </div>
         </section>
 
+        <ConversionBridgeCard page="supported_cards" lang={lang} />
+
         <nav className="flex flex-wrap gap-4 text-sm" aria-label={isChinese ? (isTraditional ? '相關頁面' : '相关页面') : 'Related pages'}>
           <Link className="text-primary underline" to={`/${lang}`}>{isChinese ? '返回检测器首页' : 'Back to the GPU checker'}</Link>
           <Link className="text-primary underline font-semibold" to={`/${lang}/visual-enhancer`}>DLSS 5 Visual Online</Link>
@@ -332,9 +336,33 @@ export default function SupportedCards() {
           <Link className="text-primary underline" to={`/${lang}/editorial-policy`}>{isChinese ? (isTraditional ? '編輯政策' : '编辑政策') : 'Editorial policy'}</Link>
           <Link className="text-primary underline" to={`/${lang}/contact`}>{isChinese ? (isTraditional ? '聯絡我們' : '联系我们') : 'Contact'}</Link>
           <Link className="text-primary underline" to={`/${lang}/privacy`}>{isChinese ? (isTraditional ? '隱私' : '隐私') : 'Privacy'}</Link>
-          <a className="text-primary underline" href="https://www.dlss5nvidia.com/download">{isChinese ? (isTraditional ? '試用免費視覺轉換器' : '试用免费视觉转换器') : 'Try the free visual converter'}</a>
-          <a className="text-primary underline" href="https://www.dlss5nvidia.com/models">{isChinese ? (isTraditional ? '瀏覽模型工作流程' : '浏览模型工作流') : 'Browse model workflows'}</a>
-          <a className="text-primary underline" href="https://www.dlss5nvidia.com/comparisons">{isChinese ? (isTraditional ? '比較視覺工作流程' : '比较视觉工作流') : 'Compare visual workflows'}</a>
+          <a
+            className="text-primary underline"
+            href={buildCompanionUrl('/download', { page: 'supported_cards', placement: 'footer_link', localizeZh: true, lang })}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackCompanionClick({ page: 'supported_cards', placement: 'footer_link', target: 'download', locale: lang })}
+          >
+            {isChinese ? (isTraditional ? '試用免費視覺轉換器' : '试用免费视觉转换器') : 'Try the free visual converter'}
+          </a>
+          <a
+            className="text-primary underline"
+            href={buildCompanionUrl('/models', { page: 'supported_cards', placement: 'footer_link' })}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackCompanionClick({ page: 'supported_cards', placement: 'footer_link', target: 'models', locale: lang })}
+          >
+            {isChinese ? (isTraditional ? '瀏覽模型工作流程' : '浏览模型工作流') : 'Browse model workflows'}
+          </a>
+          <a
+            className="text-primary underline"
+            href={buildCompanionUrl('/comparisons', { page: 'supported_cards', placement: 'footer_link' })}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackCompanionClick({ page: 'supported_cards', placement: 'footer_link', target: 'comparisons', locale: lang })}
+          >
+            {isChinese ? (isTraditional ? '比較視覺工作流程' : '比较视觉工作流') : 'Compare visual workflows'}
+          </a>
         </nav>
       </div>
     </main>

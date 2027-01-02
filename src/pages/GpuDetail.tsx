@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
 import { gpuData } from '../data';
 import { getGpuDetailContent } from '../gpuDetailContent';
+import { buildCompanionUrl, trackCompanionClick } from '../lib/companion';
 
 const source = 'https://www.nvidia.com/en-us/geforce/news/dlss-5-3d-guided-neural-rendering/';
 
@@ -79,7 +80,7 @@ export default function GpuDetail() {
                     ? `${gpu.name} 当前不在 NVIDIA 官方游戏内 DLSS 5 列表内，但无需立刻换卡也能体验：免安装浏览器增强不挑本地显卡，Windows 窗口放大（Magpie）与本地 Studio 离线路径（支持 RTX 20+）也都可使用。注意：社区工具 ≠ NVIDIA 官方支持。`
                     : `${gpu.name} sits outside the current official in-game DLSS 5 list, yet you do not have to upgrade immediately to test visual or video workflows: browser enhancement runs with zero local VRAM requirements, Magpie scales Windows apps/games without DLL mods, and the local Studio track targets RTX 20+. Community tools are separate from official NVIDIA support.`)}
         </p>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <Link
             to={`/${lang}/visual-enhancer`}
             className="rounded-xl border border-primary/40 bg-black/40 p-4 hover:border-primary transition-colors block space-y-1.5"
@@ -93,6 +94,24 @@ export default function GpuDetail() {
                   : 'Test 7 built-in sliders or upload your own frame (3 free no-login runs/day).'}
             </p>
           </Link>
+          <a
+            href={buildCompanionUrl('/register', { page: 'gpu_detail', placement: 'next_step_card' })}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackCompanionClick({ page: 'gpu_detail', placement: 'next_step_card', target: 'register', locale: lang, detail: gpu.id })}
+            className="rounded-xl border border-primary/50 bg-primary/10 p-4 hover:border-primary transition-colors block space-y-1.5"
+          >
+            <p className="font-bold text-primary text-sm">
+              {lang === 'zh-TW' ? '免費註冊領 10 點額度 →' : lang.startsWith('zh') ? '免费注册领 10 点额度 →' : 'Free Account (10 Credits) →'}
+            </p>
+            <p className="text-xs text-white/80 leading-relaxed">
+              {lang === 'zh-TW'
+                ? '不挑本機顯卡，立即在雲端或 2.2 MB Rust 批量工具中增強你的截圖與影片幀。'
+                : lang.startsWith('zh')
+                  ? '不挑本地显卡，立即在云端或 2.2 MB Rust 批量工具中增强你的截图与视频帧。'
+                  : 'Run cloud enhancement & our 2.2 MB Rust batch CLI on any PC with 10 instant credits.'}
+            </p>
+          </a>
           <Link
             to={`/${lang}/video-enhancer`}
             className="rounded-xl border border-white/15 bg-black/40 p-4 hover:border-primary transition-colors block space-y-1.5"
@@ -226,7 +245,15 @@ export default function GpuDetail() {
         <Link className="text-primary underline" to={`/${lang}/compare`}>{lang === 'zh-TW' ? '顯示卡比較' : lang.startsWith('zh') ? '显卡对比' : 'Compare RTX GPUs'}</Link>
         <Link className="text-primary underline" to={`/${lang}/studio`}>{copy.studioLink}</Link>
         <Link className="text-primary underline" to={`/${lang}/blog`}>{copy.guidesLink}</Link>
-        <a className="text-primary underline" href={`https://www.dlss5nvidia.com${toolHref}`}>{toolLabel}</a>
+        <a
+          className="text-primary underline"
+          href={buildCompanionUrl(toolHref, { page: 'gpu_detail', placement: 'footer_link' })}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackCompanionClick({ page: 'gpu_detail', placement: 'footer_link', target: toolHref, locale: lang, detail: gpu.id })}
+        >
+          {toolLabel}
+        </a>
       </div>
     </main>
   );

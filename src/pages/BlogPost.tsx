@@ -4,8 +4,11 @@ import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
-import { ArrowLeft, Calendar, Clock, Share2, RefreshCw } from 'lucide-react';
+import { ArrowLeft, Calendar, Check, Clock, Share2, RefreshCw } from 'lucide-react';
 import OpenCC from 'opencc-js';
+import ConversionBridgeCard from '../components/ConversionBridgeCard';
+import { trackEvent } from '../lib/analytics';
+import { buildCompanionUrl, trackCompanionClick } from '../lib/companion';
 
 const toTraditionalChinese = OpenCC.Converter({ from: 'cn', to: 'tw' });
 
@@ -21,6 +24,25 @@ export default function BlogPost() {
   const [content, setContent] = useState<string>('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleShare = async () => {
+    const url = typeof window !== 'undefined' ? window.location.href : `https://www.dlss5.app/${currentLang}/blog/${slug}`;
+    trackEvent('blog_share_click', { locale: currentLang, slug: slug || 'unknown' });
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        await navigator.share({ title: document.title, url });
+        return;
+      }
+      if (typeof navigator !== 'undefined' && navigator.clipboard) {
+        await navigator.clipboard.writeText(url);
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2200);
+      }
+    } catch {
+      // User dismissed native share sheet or clipboard unavailable
+    }
+  };
 
   useEffect(() => {
     async function loadPost() {
@@ -113,7 +135,8 @@ export default function BlogPost() {
   const { metadata, content: parsedContent } = parseMarkdown(content);
   const counterpart = metadata.counterpart
     ? {
-        href: metadata.counterpart,
+        href: buildCompanionUrl(metadata.counterpart, { page: 'blog_post', placement: 'inline_link' }),
+        rawHref: metadata.counterpart,
         label: currentLang === 'zh-TW'
           ? '同一主題在 DLSS5NVIDIA 有工作流程角度的版本'
           : isZh
@@ -202,9 +225,13 @@ export default function BlogPost() {
               <Clock className="w-4 h-4" />
               <span>{isZh ? '8 分钟阅读' : '8 min read'}</span>
             </div>
-            <button className="flex items-center gap-2 hover:text-white transition-colors ml-auto">
-              <Share2 className="w-4 h-4" />
-              <span>{isZh ? '分享' : 'Share'}</span>
+            <button
+              type="button"
+              onClick={handleShare}
+              className="flex items-center gap-2 hover:text-white transition-colors ml-auto cursor-pointer"
+            >
+              {copied ? <Check className="w-4 h-4 text-primary" /> : <Share2 className="w-4 h-4" />}
+              <span>{copied ? (isZh ? '已复制链接' : 'Link copied') : (isZh ? '分享' : 'Share')}</span>
             </button>
           </div>
         </div>
@@ -261,24 +288,38 @@ export default function BlogPost() {
         {counterpart && (
           <p className="max-w-3xl mx-auto mt-10 text-sm text-on-surface-variant">
             {counterpart.label}{counterpart.colon}{' '}
-            <a className="text-primary underline" href={counterpart.href}>{counterpart.href}</a>
+            <a
+              className="text-primary underline"
+              href={counterpart.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackCompanionClick({ page: 'blog_post', placement: 'inline_link', target: counterpart.rawHref, locale: currentLang, detail: slug })}
+            >
+              {counterpart.rawHref}
+            </a>
           </p>
         )}
+        <div className="mt-12">
+          <ConversionBridgeCard page="blog_post" lang={currentLang} detail={slug} />
+        </div>
       </div>
 
       {/* Fixed CTA Bar */}
       <div className="fixed bottom-0 left-0 w-full bg-[#131313]/95 backdrop-blur-xl border-t border-primary/20 p-4 z-50 shadow-[0_-20px_40px_rgba(0,0,0,0.5)]">
         <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm font-headline font-bold text-white text-center sm:text-left">
-            {isZh ? '免安装直接在浏览器体验图像增强与风格转换对比' : 'Try interactive visual enhancement & style conversion in your browser'}
+            {isZh ? '免安装直接在浏览器体验图像增强，或免费注册领 10 点额度' : 'Try browser visual enhancement or claim 10 free cloud credits'}
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <Link
-              to={`/${currentLang}/open-source`}
-              className="border border-outline-variant/40 text-white font-headline font-semibold px-4 py-2 rounded-full text-xs whitespace-nowrap hover:border-primary/50 transition-colors"
+            <a
+              href={buildCompanionUrl('/register', { page: 'blog_post', placement: 'sticky_bar' })}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackCompanionClick({ page: 'blog_post', placement: 'sticky_bar', target: 'register', locale: currentLang, detail: slug })}
+              className="border border-primary/50 text-primary font-headline font-semibold px-4 py-2 rounded-full text-xs whitespace-nowrap hover:bg-primary/10 transition-colors"
             >
-              {isZh ? '开源与 Windows 下载' : 'Open-Source Hub'}
-            </Link>
+              {isZh ? '免费注册领 10 点' : 'Free Account (10 Credits)'}
+            </a>
             <Link
               to={`/${currentLang}/visual-enhancer`}
               className="primary-gradient text-on-primary font-headline font-bold px-6 py-2.5 rounded-full text-sm whitespace-nowrap hover:shadow-[0_0_20px_rgba(75,226,119,0.4)] transition-all active:scale-95"

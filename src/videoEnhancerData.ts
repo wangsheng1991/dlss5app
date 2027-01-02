@@ -270,7 +270,7 @@ export const VIDEO_TOOLS_MATRIX: VideoToolItem[] = [
       'zh-CN': '查看 Studio 配置与实测',
       'zh-TW': '檢視 Studio 規格與實測',
     },
-    secondaryHref: 'https://www.dlss5nvidia.com/download',
+    secondaryHref: 'https://www.dlss5nvidia.com/download?utm_source=dlss5_app&utm_medium=referral&utm_campaign=video_enhancer&utm_content=download_cta',
     secondaryLabel: {
       en: 'Download page',
       'zh-CN': '前往下载页',

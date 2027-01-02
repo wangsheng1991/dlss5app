@@ -13,6 +13,7 @@ import {
 import CardVisualPreview, { type CardVisualConfig } from '../components/CardVisualPreview';
 import ImageSlider from '../components/ImageSlider';
 import { trackEvent } from '../lib/analytics';
+import { buildCompanionUrl, trackCompanionClick } from '../lib/companion';
 import {
   VIDEO_ENHANCER_REVIEWED_DATE,
   VIDEO_FRAME_SAMPLES,
@@ -22,8 +23,14 @@ import {
 } from '../videoEnhancerData';
 
 const canonicalHost = 'https://www.dlss5.app';
-const PRICING_VIDEO_URL =
-  'https://www.dlss5nvidia.com/pricing?utm_source=dlss5app&utm_medium=video_enhancer&utm_campaign=video_enhancer';
+const PRICING_VIDEO_URL = buildCompanionUrl('/pricing', {
+  page: 'video_enhancer',
+  placement: 'pricing_cta',
+});
+const REGISTER_VIDEO_URL = buildCompanionUrl('/register', {
+  page: 'video_enhancer',
+  placement: 'next_step_card',
+});
 
 export default function VideoEnhancer() {
   const { lang = 'en' } = useParams<{ lang: string }>();
@@ -449,16 +456,33 @@ export default function VideoEnhancer() {
                     : 'DLSS5NVIDIA Pro 包含月度额度、Windows / macOS 批量桌面工具与完整图像/视频工作流。'}
               </p>
             </div>
-            <a
-              href={PRICING_VIDEO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent('video_enhancer_upgrade_click', { locale, placement: 'workflow_banner' })}
-              className="inline-flex items-center justify-center gap-2 shrink-0 px-5 py-3 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm hover:opacity-90"
-            >
-              {isEn ? 'View Pro Plans' : isTw ? '查看 Pro 方案' : '查看 Pro 方案'}
-              <ExternalLink className="w-4 h-4" />
-            </a>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a
+                href={REGISTER_VIDEO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => {
+                  trackEvent('video_enhancer_upgrade_click', { locale, placement: 'workflow_banner_register' });
+                  trackCompanionClick({ page: 'video_enhancer', placement: 'next_step_card', target: 'register', locale });
+                }}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm hover:opacity-90"
+              >
+                {isEn ? 'Free Account (10 Credits)' : isTw ? '免費註冊領 10 點' : '免费注册领 10 点'}
+                <ExternalLink className="w-4 h-4" />
+              </a>
+              <a
+                href={PRICING_VIDEO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => {
+                  trackEvent('video_enhancer_upgrade_click', { locale, placement: 'workflow_banner' });
+                  trackCompanionClick({ page: 'video_enhancer', placement: 'pricing_cta', target: 'pricing', locale });
+                }}
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-primary/40 text-primary font-headline font-bold text-sm hover:bg-primary/10"
+              >
+                {isEn ? 'View Pro Plans' : isTw ? '查看 Pro 方案' : '查看 Pro 方案'}
+              </a>
+            </div>
           </div>
         </section>
 

@@ -19,6 +19,7 @@ import {
   Star,
 } from 'lucide-react';
 import CardVisualPreview, { type CardVisualConfig } from '../components/CardVisualPreview';
+import ConversionBridgeCard from '../components/ConversionBridgeCard';
 import { trackEvent } from '../lib/analytics';
 import {
   CATEGORY_LABELS,
@@ -545,6 +546,19 @@ export default function OpenSource() {
             </table>
           </div>
         </section>
+
+        {/* Cloud + Free Account Bridge for users without RTX 50 or preferring zero-config batch */}
+        <ConversionBridgeCard
+          page="open_source"
+          lang={lang}
+          heading={
+            isEn
+              ? 'No RTX 50 GPU or Prefer Zero-Config Batch? Claim 10 Free Cloud Credits'
+              : isTw
+                ? '沒有 RTX 50 或不想折騰本機設定？免費註冊領 10 點雲端額度'
+                : '没有 RTX 50 或不想折腾本地配置？免费注册领 10 点云端额度'
+          }
+        />
 
         {/* TIER 2: Clearly Separated Developer & Research Codebases */}
         <section aria-labelledby="projects-directory" className="space-y-6 pt-4 border-t border-outline-variant/20">

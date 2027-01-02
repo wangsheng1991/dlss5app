@@ -12,6 +12,7 @@ import {
   Sparkles,
   Wrench,
 } from 'lucide-react';
+import { buildCompanionUrl, trackCompanionClick } from '../lib/companion';
 
 const SHOWCASE_CASES = [
   {
@@ -72,10 +73,22 @@ export default function Studio() {
     setSplit(next);
   };
 
-  const downloadUrl =
-    lang === 'zh-CN'
-      ? 'https://www.dlss5nvidia.com/zh/download'
-      : 'https://www.dlss5nvidia.com/download';
+  const heroDownloadUrl = buildCompanionUrl('/download', {
+    page: 'studio',
+    placement: 'hero_cta',
+    localizeZh: true,
+    lang,
+  });
+  const freeDownloadUrl = buildCompanionUrl('/download', {
+    page: 'studio',
+    placement: 'download_cta',
+    localizeZh: true,
+    lang,
+  });
+  const proPricingUrl = buildCompanionUrl('/pricing', {
+    page: 'studio',
+    placement: 'pricing_cta',
+  });
 
   const seoTitle = traditional
     ? 'DLSS 5 Studio — 離線畫質增強、遊戲即時語音字幕與開源整合包'
@@ -257,9 +270,10 @@ export default function Studio() {
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
           <a
-            href={downloadUrl}
+            href={heroDownloadUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackCompanionClick({ page: 'studio', placement: 'hero_cta', target: 'download', locale: lang })}
             className={`group inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm md:text-base font-bold text-black hover:opacity-90 active:scale-[0.98] transition-all ${FOCUS_RING}`}
           >
             {traditional ? '免費下載 Free ($0)' : lang === 'zh-CN' ? '免费下载 Free ($0)' : 'Download Free ($0)'}
@@ -463,9 +477,10 @@ export default function Studio() {
               </ul>
             </div>
             <a
-              href={downloadUrl}
+              href={freeDownloadUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackCompanionClick({ page: 'studio', placement: 'download_cta', target: 'download', locale: lang })}
               className={`group mt-7 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold hover:bg-white/15 active:scale-[0.98] transition-all ${FOCUS_RING}`}
             >
               {traditional ? '前往 dlss5nvidia.com 免費下載' : lang === 'zh-CN' ? '前往 dlss5nvidia.com 免费下载' : 'Download Free on dlss5nvidia.com'}
@@ -496,9 +511,10 @@ export default function Studio() {
               </ul>
             </div>
             <a
-              href={downloadUrl}
+              href={proPricingUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackCompanionClick({ page: 'studio', placement: 'pricing_cta', target: 'pricing', locale: lang })}
               className={`group mt-7 inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary text-black px-5 py-3 text-sm font-extrabold hover:opacity-90 active:scale-[0.98] transition-all ${FOCUS_RING}`}
             >
               {traditional ? '前往開通 Pro ($29)' : lang === 'zh-CN' ? '前往开通 Pro ($29)' : 'Get Pro License ($29)'}

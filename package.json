@@ -16,7 +16,8 @@
     "radar": "node scripts/keyword-radar.mjs",
     "gate:preflight": "node scripts/gate-preflight.mjs",
     "gate:ux": "node scripts/check-ux-guards.mjs --self-test",
-    "gate:pre": "npm run gate:preflight && npm run gate:ux && npm run check:quality && npm run lint && npm run build",
+    "gate:pages": "node scripts/check-page-standards.mjs --self-test",
+    "gate:pre": "npm run gate:preflight && npm run gate:ux && npm run gate:pages && npm run check:quality && npm run lint && npm run build && node scripts/check-page-standards.mjs --post-build",
     "gate:live": "node scripts/verify-live-acceptance.mjs"
   },
   "dependencies": {

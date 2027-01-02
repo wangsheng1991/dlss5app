@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
+import ConversionBridgeCard from '../components/ConversionBridgeCard';
 
 type UpdateItem = { date: string; text: string; href: string; label: string };
 
@@ -73,7 +74,10 @@ export default function Updates() {
           </li>
         ))}
       </ol>
-      <p className="mt-12 text-sm text-on-surface-variant"><Link className="text-primary underline" to={`/${lang}`}>{lang === 'en' ? 'Back to the checker home' : lang === 'zh-TW' ? '返回檢查器首頁' : '返回检测器首页'}</Link></p>
+      <div className="mt-12">
+        <ConversionBridgeCard page="updates" lang={lang} />
+      </div>
+      <p className="mt-8 text-sm text-on-surface-variant"><Link className="text-primary underline" to={`/${lang}`}>{lang === 'en' ? 'Back to the checker home' : lang === 'zh-TW' ? '返回檢查器首頁' : '返回检测器首页'}</Link></p>
     </main>
   );
 }

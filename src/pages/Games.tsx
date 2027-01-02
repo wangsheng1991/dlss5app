@@ -10,6 +10,7 @@ import {
   getGamesFaq,
   type GameStatus,
 } from '../gamesData';
+import { buildCompanionUrl, trackCompanionClick } from '../lib/companion';
 
 const canonicalHost = 'https://www.dlss5.app';
 
@@ -303,18 +304,29 @@ export default function Games() {
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <a
-              href="https://www.dlss5nvidia.com/game-character-style"
+              href={buildCompanionUrl('/register', { page: 'games', placement: 'next_step_card' })}
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
+              onClick={() => trackCompanionClick({ page: 'games', placement: 'next_step_card', target: 'register', locale })}
               className="px-5 py-2.5 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm hover:opacity-90 transition-opacity"
+            >
+              {isEn ? 'Create Free Account (10 Credits) →' : isTw ? '免費註冊領 10 點額度 →' : '免费注册领 10 点额度 →'}
+            </a>
+            <a
+              href={buildCompanionUrl('/game-character-style', { page: 'games', placement: 'inline_link' })}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackCompanionClick({ page: 'games', placement: 'inline_link', target: 'game-character-style', locale })}
+              className="px-5 py-2.5 rounded-xl border border-primary/40 text-primary font-headline font-bold text-sm hover:bg-primary/10 transition-colors"
             >
               {isEn ? 'See style-conversion examples →' : isTw ? '查看風格轉換範例 →' : '查看风格转换示例 →'}
             </a>
             <a
-              href="https://www.dlss5nvidia.com/download"
+              href={buildCompanionUrl('/download', { page: 'games', placement: 'download_cta', localizeZh: true, lang })}
               target="_blank"
-              rel="noopener"
-              className="px-5 py-2.5 rounded-xl border border-primary/40 text-primary font-headline font-bold text-sm hover:bg-primary/10 transition-colors"
+              rel="noopener noreferrer"
+              onClick={() => trackCompanionClick({ page: 'games', placement: 'download_cta', target: 'download', locale })}
+              className="px-5 py-2.5 rounded-xl border border-outline-variant/40 text-white/85 font-headline font-bold text-sm hover:border-primary/50 hover:text-white transition-colors"
             >
               {isEn ? 'DLSS 5 Studio download →' : isTw ? '前往 Studio 下載頁 →' : '前往 Studio 下载页 →'}
             </a>
@@ -342,7 +354,15 @@ export default function Games() {
           <Link className="text-primary underline" to={`/${lang}/compare`}>{isEn ? 'Compare RTX GPUs' : isTw ? '比較 RTX 顯示卡' : '对比 RTX 显卡'}</Link>
           <Link className="text-primary underline" to={`/${lang}/studio`}>{isEn ? 'Studio requirements' : isTw ? 'Studio 要求' : 'Studio 要求'}</Link>
           <Link className="text-primary underline" to={`/${lang}/blog`}>{isEn ? 'Technical guides' : isTw ? '技術指南' : '技术指南'}</Link>
-          <a className="text-primary underline" href="https://www.dlss5nvidia.com/before-after" target="_blank" rel="noopener">{isEn ? 'Before/after comparisons' : isTw ? '前後對比範例' : '前后对比示例'}</a>
+          <a
+            className="text-primary underline"
+            href={buildCompanionUrl('/before-after', { page: 'games', placement: 'footer_link' })}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackCompanionClick({ page: 'games', placement: 'footer_link', target: 'before-after', locale })}
+          >
+            {isEn ? 'Before/after comparisons' : isTw ? '前後對比範例' : '前后对比示例'}
+          </a>
         </nav>
       </div>
     </main>

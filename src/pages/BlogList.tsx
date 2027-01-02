@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Calendar } from 'lucide-react';
 import OpenCC from 'opencc-js';
+import ConversionBridgeCard from '../components/ConversionBridgeCard';
+import { buildCompanionUrl, trackCompanionClick } from '../lib/companion';
 
 const toTraditionalChinese = OpenCC.Converter({ from: 'cn', to: 'tw' });
 
@@ -258,7 +260,13 @@ export default function BlogList() {
           {isZh
             ? (isTraditional ? '想知道怎麼把這些結論用在圖片與影片上？' : '想知道怎么把这些结论用在图片和视频上？')
             : 'Looking for the workflow side of these conclusions?'}{' '}
-          <a className="text-primary underline" href="https://www.dlss5nvidia.com/blog">
+          <a
+            className="text-primary underline"
+            href={buildCompanionUrl('/blog', { page: 'blog_list', placement: 'inline_link' })}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackCompanionClick({ page: 'blog_list', placement: 'inline_link', target: 'blog', locale: currentLang })}
+          >
             {isZh
               ? (isTraditional ? '前往 DLSS5NVIDIA 工作流程指南 →' : '前往 DLSS5NVIDIA 工作流指南 →')
               : 'Open the DLSS5NVIDIA workflow guides →'}
@@ -332,6 +340,9 @@ export default function BlogList() {
             </div>
           </Link>
         ))}
+      </div>
+      <div className="mt-16">
+        <ConversionBridgeCard page="blog_list" lang={currentLang} />
       </div>
     </div>
   );

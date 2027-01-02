@@ -109,6 +109,8 @@ async function main() {
     'Make Blurry Games & Video Windows Crisp',
     'dlss5-enhance-desktop.webp',
     'dlss5-enhance-rs-win-x64.exe',
+    'companion_cta_click',
+    'dlss5_app',
   ];
   const missingAppTokens = appTokens.filter((t) => !appBundleText.includes(t));
   record(
@@ -155,11 +157,12 @@ async function main() {
   const regOk = ['密码至少需要 6 位字符', '免登录直接体验在线试用'].every((s) => regJs.text.includes(s));
   const loginOk = loginJs.text.includes('sendPasswordResetEmail') && loginJs.text.includes('重置密码邮件已发出');
   const genOk = genJs.text.includes('Uploading optimized image') && genJs.text.includes('network_or_put');
+  const acqOk = mainIdxText.includes('signup_complete') && mainIdxText.includes('acq_page') && mainIdxText.includes('dlss:analytics:first_touch:v1');
   record(
     'F5',
-    'dlss5nvidia.com live JS chunks markers',
-    dlOk && regOk && loginOk && genOk,
-    `download=${dlOk}(${dlChunk || 'none'}) register=${regOk}(${regChunk || 'none'}) login=${loginOk}(${loginChunk || 'none'}) upload=${genOk}(${genChunk || 'none'})`,
+    'dlss5nvidia.com live JS chunks & attribution markers',
+    dlOk && regOk && loginOk && genOk && acqOk,
+    `download=${dlOk}(${dlChunk || 'none'}) register=${regOk}(${regChunk || 'none'}) login=${loginOk}(${loginChunk || 'none'}) upload=${genOk}(${genChunk || 'none'}) attribution=${acqOk}(${mainIdxPath || 'none'})`,
   );
 
   // F6: Secret & proprietary-binary safety sanity check
