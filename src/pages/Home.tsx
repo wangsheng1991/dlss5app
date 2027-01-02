@@ -382,21 +382,34 @@ function HeroSection() {
             <p className="text-on-surface-variant text-sm border-t border-white/5 pt-4">
               {result.note || (result.dlss5 ? t('hero.supported') : t('hero.unsupported'))}
             </p>
+            <p className="text-xs text-white/80 leading-relaxed">
+              {result.series === 'rtx50'
+                ? (isTw
+                    ? '已確認 RTX 50 硬體範圍。在原生遊戲陸續上線同時，也可先上傳遊戲截圖免費線上預覽 DLSS 5 風格光影重繪（每日 3 次）。'
+                    : isZh
+                      ? '已确认 RTX 50 硬件范围。在原生游戏陆续上线同时，也可先上传游戏截图免费在线预览 DLSS 5 风格光影重绘（每日 3 次）。'
+                      : 'Confirmed RTX 50 hardware scope. While native games roll out, preview DLSS 5-style lighting and character redraws on your own screenshots free (3/day).')
+                : (isTw
+                    ? '還沒換 RTX 50？直接上傳你的遊戲角色或截圖，30 秒在瀏覽器免費預覽 DLSS 5 風格光影與材質重繪（每日 3 次，不挑顯卡）。'
+                    : isZh
+                      ? '还没换 RTX 50？直接上传你的游戏角色或截图，30 秒在浏览器免费预览 DLSS 5 风格光影与材质重绘（每日 3 次，不挑显卡）。'
+                      : 'No RTX 50 yet? Upload your game character or screenshot to preview DLSS 5-style lighting and material redraws free in your browser (3/day, any GPU).')}
+            </p>
             <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-white/5">
               <Link
-                to={`/${currentLang}/gpu/${result.id}`}
+                to={`/${currentLang}/visual-enhancer`}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary font-headline font-bold text-xs hover:opacity-90 transition-opacity"
               >
-                <span>
-                  {isTw ? `查看 ${result.name} 完整證據與規格` : isZh ? `查看 ${result.name} 完整证据与规格` : `Full ${result.name} Evidence & Specs`}
-                </span>
+                <span>{isTw ? '傳遊戲截圖免費預覽（3 次/天）' : isZh ? '传游戏截图免费预览（3 次/天）' : 'Preview on Your Game Frame (3 Free/Day)'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
-                to={`/${currentLang}/visual-enhancer`}
+                to={`/${currentLang}/gpu/${result.id}`}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-primary/40 bg-primary/10 text-primary font-headline font-bold text-xs hover:bg-primary hover:text-on-primary transition-colors"
               >
-                <span>{isTw ? '線上增強（每日 3 次免費）' : isZh ? '在线增强（每日 3 次免费）' : 'Try Visual Online (3 Free/Day)'}</span>
+                <span>
+                  {isTw ? `查看 ${result.name} 完整證據` : isZh ? `查看 ${result.name} 完整证据` : `${result.name} Evidence & Specs`}
+                </span>
               </Link>
               <a
                 href={heroRegisterHref}
@@ -408,12 +421,6 @@ function HeroSection() {
                 <span>{isTw ? '免費領 10 點雲端額度' : isZh ? '免费领 10 点云端额度' : 'Claim 10 Free Credits'}</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
-              <Link
-                to={`/${currentLang}/open-source`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-white/15 text-on-surface-variant font-headline font-semibold text-xs hover:text-white hover:border-white/30 transition-colors"
-              >
-                <span>{isTw ? '1.8 MB Windows 桌面版' : isZh ? '1.8 MB Windows 桌面版' : '1.8 MB Windows App'}</span>
-              </Link>
             </div>
           </div>
         )}

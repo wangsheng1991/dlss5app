@@ -137,17 +137,17 @@ function Banner({ lang }: { lang: string }) {
     <div className="bg-primary text-on-primary px-4 py-2 text-center text-xs sm:text-sm font-headline font-bold flex flex-wrap items-center justify-center gap-x-3 gap-y-1 z-[60] relative">
       <span>
         {isTw
-          ? '新上線：DLSS 5 Visual Online（免登入每日 3 次）+ v0.3.0 1.8 MB Windows 桌面版'
+          ? '還沒換 RTX 50？傳一張你的遊戲角色／截圖，免費線上預覽 DLSS 5 風格神經渲染（每日 3 次免登入）'
           : isZh
-            ? '新上线：DLSS 5 Visual Online（免登录每日 3 次）+ v0.3.0 1.8 MB Windows 桌面版'
-            : 'New: DLSS 5 Visual Online (3 free/day, no login) + v0.3.0 1.8 MB Windows App'}
+            ? '还没换 RTX 50？传一张你的游戏角色/截图，免费在线预览 DLSS 5 风格神经渲染（每日 3 次免登录）'
+            : 'No RTX 50 yet? Upload your game character or screenshot to preview DLSS 5-style neural rendering (3 free/day)'}
       </span>
       <span className="inline-flex items-center gap-3">
         <Link to={`/${lang}/visual-enhancer`} className="inline-flex items-center gap-1 underline decoration-on-primary/60 hover:decoration-on-primary transition-all">
-          {isTw ? '線上體驗' : isZh ? '免费在线体验' : 'Try Online'} <ArrowRight className="w-3 h-3" />
+          {isTw ? '立即上傳對比' : isZh ? '立即上传对比' : 'Try With Your Frame'} <ArrowRight className="w-3 h-3" />
         </Link>
         <Link to={`/${lang}/open-source`} className="inline-flex items-center gap-1 underline decoration-on-primary/60 hover:decoration-on-primary transition-all">
-          {isTw ? '下載 1.8 MB 桌面版' : isZh ? '下载 1.8 MB 桌面版' : 'Get 1.8 MB App'} <ArrowRight className="w-3 h-3" />
+          {isTw ? 'Windows 工具' : isZh ? 'Windows 工具' : 'Windows Tools'} <ArrowRight className="w-3 h-3" />
         </Link>
       </span>
     </div>

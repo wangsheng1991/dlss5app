@@ -39,48 +39,48 @@ export interface EnhancerPreset {
 
 export const ENHANCER_PRESETS: EnhancerPreset[] = [
   {
-    id: 'enhance',
-    label: { en: 'HD Visual Enhance', 'zh-CN': '高清画质增强', 'zh-TW': '高畫質增強' },
-    desc: {
-      en: 'Keep framing, lighting and colors stable while redrawing crisp edges and textures.',
-      'zh-CN': '保持构图、光照和色彩稳定，重绘更清晰的边缘与纹理。',
-      'zh-TW': '保持構圖、光照與色彩穩定，重繪更清晰的邊緣與紋理。',
-    },
-    prompt: (w, h) =>
-      `Enhance this photo to ${w} × ${h} pixels: restore realistic detail, texture and sharpness while keeping the composition, framing, lighting and colors identical.`,
-  },
-  {
     id: 'cinematic',
-    label: { en: 'Cinematic Lighting', 'zh-CN': '电影感重绘', 'zh-TW': '電影感重繪' },
+    label: { en: 'DLSS 5 Game Lighting', 'zh-CN': '游戏电影感重绘', 'zh-TW': '遊戲電影感重繪' },
     desc: {
-      en: 'DLSS 5-inspired game-frame lighting and material depth while preserving composition.',
-      'zh-CN': '以 DLSS 5 风格重绘游戏画面光影与材质层次，保留原始构图。',
-      'zh-TW': '以 DLSS 5 風格重繪遊戲畫面光影與材質層次，保留原始構圖。',
+      en: 'DLSS 5-inspired game-frame lighting, shadows and material depth while preserving composition.',
+      'zh-CN': '以 DLSS 5 风格重绘游戏画面光影、阴影与材质层次，保留原始构图。',
+      'zh-TW': '以 DLSS 5 風格重繪遊戲畫面光影、陰影與材質層次，保留原始構圖。',
     },
     prompt: () =>
       'Redraw as a cinematic DLSS 5-inspired game-frame visual reference. Preserve composition and avoid text.',
   },
   {
     id: 'neon',
-    label: { en: 'Neon Character', 'zh-CN': '霓虹角色风格', 'zh-TW': '霓虹角色風格' },
+    label: { en: 'Cyberpunk Character', 'zh-CN': '赛博游戏角色', 'zh-TW': '賽博遊戲角色' },
     desc: {
-      en: 'Game-character neural-render redraw with reflective neon rim lighting.',
-      'zh-CN': '游戏角色神经渲染重绘，强化霓虹反射与轮廓光。',
-      'zh-TW': '遊戲角色神經渲染重繪，強化霓虹反射與輪廓光。',
+      en: 'Game-character neural-render redraw with wet reflections and neon rim lighting.',
+      'zh-CN': '游戏角色神经渲染重绘，强化雨夜反光、衣料质感与霓虹轮廓光。',
+      'zh-TW': '遊戲角色神經渲染重繪，強化雨夜反光、衣料質感與霓虹輪廓光。',
     },
     prompt: () =>
       'Redraw as a neon-lit game-character visual reference. Preserve composition and avoid text.',
   },
   {
     id: 'concept',
-    label: { en: 'Concept Art Polish', 'zh-CN': '概念图精修', 'zh-TW': '概念圖精修' },
+    label: { en: 'Fantasy & Concept Polish', 'zh-CN': '奇幻概念图精修', 'zh-TW': '奇幻概念圖精修' },
     desc: {
-      en: 'Clean concept-art surface rendering with balanced contrast and depth.',
-      'zh-CN': '更干净的概念艺术材质质感，平衡明暗对比与景深层次。',
-      'zh-TW': '更乾淨的概念藝術材質質感，平衡明暗對比與景深層次。',
+      en: 'Polished armor, skin and environment surface rendering with balanced contrast and depth.',
+      'zh-CN': '强化盔甲、材质与环境层次，输出电影概念图级别光影质感。',
+      'zh-TW': '強化盔甲、材質與環境層次，輸出電影概念圖等級光影質感。',
     },
     prompt: () =>
       'Redraw as a polished game concept-art visual reference. Preserve composition and avoid text.',
+  },
+  {
+    id: 'enhance',
+    label: { en: 'HD Detail Enhance (2×/4×)', 'zh-CN': '高清细节增强（2×/4×）', 'zh-TW': '高畫質細節增強（2×/4×）' },
+    desc: {
+      en: 'Keep framing and colors stable while redrawing crisp edges and textures (up to 1536 px).',
+      'zh-CN': '保持原图构图与色彩稳定，仅强化清晰度、边缘与纹理（上限 1536 px）。',
+      'zh-TW': '保持原圖構圖與色彩穩定，僅強化清晰度、邊緣與紋理（上限 1536 px）。',
+    },
+    prompt: (w, h) =>
+      `Enhance this photo to ${w} × ${h} pixels: restore realistic detail, texture and sharpness while keeping the composition, framing, lighting and colors identical.`,
   },
 ];
 

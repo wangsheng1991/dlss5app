@@ -86,7 +86,7 @@ export default function VisualEnhancer() {
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState('');
   const [dims, setDims] = useState<{ width: number; height: number } | null>(null);
-  const [mode, setMode] = useState<EnhancerMode>('enhance');
+  const [mode, setMode] = useState<EnhancerMode>('cinematic');
   const [factor, setFactor] = useState<EnhanceFactor>(2);
   const [phase, setPhase] = useState<JobPhase>('idle');
   const [taskId, setTaskId] = useState('');
@@ -514,16 +514,22 @@ export default function VisualEnhancer() {
 
         <header className="max-w-4xl space-y-4">
           <p className="text-primary text-xs font-bold tracking-[0.2em] uppercase">
-            {isEn ? 'BROWSER VISUAL ENHANCER & STYLE CONVERSION' : isTw ? '瀏覽器視覺增強與風格轉換' : '浏览器视觉增强与风格转换'}
+            {isEn ? 'DLSS 5 GAME CHARACTER & FRAME STYLE CONVERSION' : isTw ? 'DLSS 5 遊戲角色與畫面風格轉換' : 'DLSS 5 游戏角色与画面风格转换'}
           </p>
           <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">{heading}</h1>
-          <p className="text-on-surface-variant text-lg leading-relaxed">{description}</p>
+          <p className="text-on-surface-variant text-lg leading-relaxed">
+            {isEn
+              ? 'No RTX 50 yet? Preview DLSS 5-inspired lighting, materials and character redraws directly on your own game screenshots in the browser — 7 interactive examples plus 3 free no-login runs/day.'
+              : isTw
+                ? '還沒換 RTX 50 顯示卡？直接上傳你的遊戲角色或截圖，在瀏覽器即時預覽 DLSS 5 風格光影與材質重繪——內建 7 組對比滑桿，免登入每日免費體驗 3 次。'
+                : '还没换 RTX 50 显卡？直接上传你的游戏角色或截图，在浏览器实时预览 DLSS 5 风格光影与材质重绘——内置 7 组对比滑块，免登录每日免费体验 3 次。'}
+          </p>
           <p className="text-sm text-on-surface-variant/80">
             {isEn
-              ? 'Independent browser workflow — not an official NVIDIA product or in-game DLSS runtime.'
+              ? 'Independent browser neural redraw — not an official NVIDIA product or in-game DLSS 5 runtime.'
               : isTw
-                ? '獨立瀏覽器工作流程，非 NVIDIA 官方產品，也不執行遊戲內 DLSS 執行階段。'
-                : '独立浏览器工作流，非 NVIDIA 官方产品，也不运行游戏内 DLSS 运行时。'}
+                ? '獨立瀏覽器神經重繪參考，非 NVIDIA 官方產品，也不執行遊戲內 DLSS 5 執行階段。'
+                : '独立浏览器神经重绘参考，非 NVIDIA 官方产品，也不运行游戏内 DLSS 5 运行时。'}
           </p>
           <div className="pt-2 flex flex-wrap items-center gap-3">
             <button
@@ -534,10 +540,10 @@ export default function VisualEnhancer() {
               <Upload className="w-4 h-4" />
               <span>
                 {isEn
-                  ? `Upload Your Own Image (${remainingFree} Free Today)`
+                  ? `Upload Your Game Screenshot (${remainingFree} Free Today)`
                   : isTw
-                    ? `上傳自己的圖片（今日剩餘 ${remainingFree} 次免費）`
-                    : `上传自己的图片（今日剩余 ${remainingFree} 次免费）`}
+                    ? `上傳你的遊戲截圖（今日剩餘 ${remainingFree} 次免費）`
+                    : `上传你的游戏截图（今日剩余 ${remainingFree} 次免费）`}
               </span>
               <ArrowDown className="w-4 h-4" />
             </button>
@@ -551,14 +557,14 @@ export default function VisualEnhancer() {
               }}
               className="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-primary/50 bg-primary/10 text-primary font-headline font-bold text-sm hover:bg-primary hover:text-on-primary transition-colors"
             >
-              <span>{isEn ? 'Claim 10 Free Cloud Credits' : isTw ? '免費註冊領 10 點額度' : '免费注册领 10 点额度'}</span>
+              <span>{isEn ? 'Claim 10 Free Credits (Full Studio)' : isTw ? '免費領 10 點（更多角色風格）' : '免费领 10 点（更多角色风格）'}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <Link
               to={`/${lang}/open-source`}
               className="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-outline-variant/35 bg-surface-container-low text-white/90 font-headline font-semibold text-sm hover:border-primary/50 hover:text-primary transition-colors"
             >
-              <span>{isEn ? '1.8 MB Windows Batch App →' : isTw ? '1.8 MB Windows 批量桌面版 →' : '1.8 MB Windows 批量桌面版 →'}</span>
+              <span>{isEn ? 'Windows Tools Hub →' : isTw ? 'Windows 精品工具中心 →' : 'Windows 精品工具中心 →'}</span>
             </Link>
           </div>
         </header>

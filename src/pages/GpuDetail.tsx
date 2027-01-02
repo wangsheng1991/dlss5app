@@ -37,14 +37,14 @@ export default function GpuDetail() {
     after: '/examples/game-style/game-cyber-1-after.jpg',
     width: 768,
     height: 512,
-    leftTag: isTw ? '原始畫面' : isZh ? '原始画面' : 'Original Frame',
-    rightTag: isTw ? '神經視覺增強' : isZh ? '神经视觉增强' : 'Visual Enhanced',
+    leftTag: isTw ? '原始遊戲畫面' : isZh ? '原始游戏画面' : 'Original Game Frame',
+    rightTag: isTw ? 'DLSS 5 風格重繪' : isZh ? 'DLSS 5 风格重绘' : 'DLSS 5-Style Redraw',
     caption: isTw
-      ? `滑鼠移入/點擊對比 · 不挑顯卡皆可在 ${gpu.name} 主機執行`
+      ? `滑鼠移入/點擊對比 · 用你自己的遊戲截圖在 ${gpu.name} 上免費線上預覽`
       : isZh
-        ? `鼠标划过/点击对比 · 不挑显卡均可在 ${gpu.name} 主机运行`
-        : `Hover or click · Runs on any PC with ${gpu.name} today`,
-    disclosure: isTw ? '效果示意' : isZh ? '效果示意' : 'Visual preview',
+        ? `鼠标划过/点击对比 · 用你自己的游戏截图在 ${gpu.name} 上免费在线预览`
+        : `Hover or click · Preview on your own game screenshot with ${gpu.name} free`,
+    disclosure: isTw ? '視覺參考 · 非遊戲內運行時' : isZh ? '视觉参考 · 非游戏内运行时' : 'Visual preview · Not in-game',
   };
   const toolHref = gpu.series === 'rtx50' ? '/game-character-style' : gpu.series === 'rtx40' ? '/video-upscaler' : '/image-quality-enhancer';
   const toolLabel = gpu.series === 'rtx50'
@@ -83,7 +83,7 @@ export default function GpuDetail() {
             onClick={() => trackEvent('gpu_detail_action_click', { locale: lang, gpuId: gpu.id, series: gpu.series, action: 'hero_visual_online' })}
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-primary/45 bg-primary/10 text-primary font-headline font-bold text-xs hover:bg-primary hover:text-on-primary transition-colors"
           >
-            {isTw ? '免費線上增強（3 次/天）→' : isZh ? '免费在线增强（3 次/天）→' : 'Try Visual Online (3 Free/Day) →'}
+            {isTw ? '傳遊戲截圖預覽 DLSS 5 風格（3 次/天）→' : isZh ? '传游戏截图预览 DLSS 5 风格（3 次/天）→' : 'Preview DLSS 5 Style on Your Game Frame (3 Free/Day) →'}
           </Link>
           <a
             href={buildCompanionUrl('/register', { page: 'gpu_detail', placement: 'hero_cta' })}
