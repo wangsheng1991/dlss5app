@@ -512,7 +512,7 @@ export default function VisualEnhancer() {
           <span>DLSS 5 Visual Online</span>
         </nav>
 
-        <header className="max-w-3xl space-y-4">
+        <header className="max-w-4xl space-y-4">
           <p className="text-primary text-xs font-bold tracking-[0.2em] uppercase">
             {isEn ? 'BROWSER VISUAL ENHANCER & STYLE CONVERSION' : isTw ? '瀏覽器視覺增強與風格轉換' : '浏览器视觉增强与风格转换'}
           </p>

@@ -361,43 +361,8 @@ function HeroSection() {
           )}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm font-headline">
-          <Link
-            to={`/${currentLang}/visual-enhancer`}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/15 border border-primary/50 text-primary font-bold hover:bg-primary hover:text-on-primary transition-colors"
-          >
-            <Zap className="w-4 h-4" />
-            <span>DLSS 5 Visual Online</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-          <Link
-            to={`/${currentLang}/video-enhancer`}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-primary/35 text-white hover:border-primary transition-colors"
-          >
-            {isTw ? '影片增強與播放器' : isZh ? '视频增强与播放器' : 'Video Enhancer'}
-          </Link>
-          <Link
-            to={`/${currentLang}/open-source`}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-outline-variant/30 text-white hover:border-primary/50 transition-colors"
-          >
-            {isTw ? '開源生態與 Windows 下載' : isZh ? '开源生态与 Windows 下载' : 'Open-Source & Windows Hub'}
-          </Link>
-          <Link
-            to={`/${currentLang}/games`}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-outline-variant/30 text-on-surface-variant hover:text-white hover:border-primary/40 transition-colors"
-          >
-            {isTw ? '遊戲追蹤表' : isZh ? '游戏追踪表' : 'Games Tracker'}
-          </Link>
-          <Link
-            to={`/${currentLang}/compare`}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-outline-variant/30 text-on-surface-variant hover:text-white hover:border-primary/40 transition-colors"
-          >
-            {isTw ? '顯示卡比較' : isZh ? '显卡对比' : 'Compare GPUs'}
-          </Link>
-        </div>
-
         {result && (
-          <div ref={resultRef} className="mt-8 w-full max-w-2xl mx-auto p-6 rounded-xl glass-card border border-primary/30 shadow-2xl text-left animate-in fade-in slide-in-from-bottom-4 space-y-4">
+          <div ref={resultRef} className="mt-6 w-full max-w-2xl mx-auto p-6 rounded-xl glass-card border border-primary/30 shadow-2xl text-left animate-in fade-in slide-in-from-bottom-4 space-y-4">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
               <div>
                 <h3 className="text-2xl font-headline font-bold text-white">NVIDIA GeForce {result.name}</h3>
@@ -454,7 +419,7 @@ function HeroSection() {
         )}
 
         {detectState && !result && (
-          <div ref={resultRef} className="mt-8 w-full max-w-2xl mx-auto p-6 rounded-xl glass-card border border-amber-400/40 shadow-2xl text-left animate-in fade-in slide-in-from-bottom-4 space-y-4">
+          <div ref={resultRef} className="mt-6 w-full max-w-2xl mx-auto p-6 rounded-xl glass-card border border-amber-400/40 shadow-2xl text-left animate-in fade-in slide-in-from-bottom-4 space-y-4">
             <div className="space-y-1.5">
               <p className="text-xs font-headline font-bold uppercase tracking-wider text-amber-300">
                 {detectState.status === 'non_rtx'
@@ -506,7 +471,7 @@ function HeroSection() {
         )}
 
         {notFound && (
-          <div ref={resultRef} className="mt-8 w-full max-w-2xl mx-auto p-6 rounded-xl glass-card border border-error/50 shadow-2xl text-left animate-in fade-in slide-in-from-bottom-4 space-y-4">
+          <div ref={resultRef} className="mt-6 w-full max-w-2xl mx-auto p-6 rounded-xl glass-card border border-error/50 shadow-2xl text-left animate-in fade-in slide-in-from-bottom-4 space-y-4">
             <div>
               <div className="flex items-center gap-3 text-error mb-2">
                 <X className="w-6 h-6" />
@@ -542,6 +507,41 @@ function HeroSection() {
             </div>
           </div>
         )}
+
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm font-headline">
+          <Link
+            to={`/${currentLang}/visual-enhancer`}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/15 border border-primary/50 text-primary font-bold hover:bg-primary hover:text-on-primary transition-colors"
+          >
+            <Zap className="w-4 h-4" />
+            <span>DLSS 5 Visual Online</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+          <Link
+            to={`/${currentLang}/video-enhancer`}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-primary/35 text-white hover:border-primary transition-colors"
+          >
+            {isTw ? '影片增強與播放器' : isZh ? '视频增强与播放器' : 'Video Enhancer'}
+          </Link>
+          <Link
+            to={`/${currentLang}/open-source`}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-outline-variant/30 text-white hover:border-primary/50 transition-colors"
+          >
+            {isTw ? '開源生態與 Windows 下載' : isZh ? '开源生态与 Windows 下载' : 'Open-Source & Windows Hub'}
+          </Link>
+          <Link
+            to={`/${currentLang}/games`}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-outline-variant/30 text-on-surface-variant hover:text-white hover:border-primary/40 transition-colors"
+          >
+            {isTw ? '遊戲追蹤表' : isZh ? '游戏追踪表' : 'Games Tracker'}
+          </Link>
+          <Link
+            to={`/${currentLang}/compare`}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-outline-variant/30 text-on-surface-variant hover:text-white hover:border-primary/40 transition-colors"
+          >
+            {isTw ? '顯示卡比較' : isZh ? '显卡对比' : 'Compare GPUs'}
+          </Link>
+        </div>
       </div>
 
       <div className="mt-20 w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
