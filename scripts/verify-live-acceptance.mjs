@@ -174,9 +174,9 @@ async function main() {
   const loginOk = loginJs.text.includes('sendPasswordResetEmail') && loginJs.text.includes('重置密码邮件已发出');
   const genOk = genJs.text.includes('Uploading optimized image') && genJs.text.includes('network_or_put');
   const pricingOk = pricingJs.text.includes('/register?next=%2Fpricing') && pricingJs.text.includes('透明计费');
-  const guestTryOk = guestTryJs.text.includes('guest_try_register_click') && guestTryJs.text.includes('Create Free Account');
+  const guestTryOk = guestTryJs.text.includes('guest_try_register_click') && guestTryJs.text.includes('Create Free Account') && guestTryJs.text.includes('Check result status');
   const adminOk = adminJs.text.includes('/api/admin/overview') && adminJs.text.includes('acquisitionFunnel');
-  const acqOk = mainIdxText.includes('signup_complete') && mainIdxText.includes('acq_page') && mainIdxText.includes('dlss:analytics:first_touch:v1');
+  const acqOk = mainIdxText.includes('signup_complete') && mainIdxText.includes('acq_page') && mainIdxText.includes('dlss:analytics:first_touch:v1') && mainIdxText.includes('provider_422');
   record(
     'F5',
     'dlss5nvidia.com live JS chunks, money pages & admin scorecard markers',

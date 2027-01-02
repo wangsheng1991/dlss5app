@@ -11,6 +11,7 @@ import crypto from 'node:crypto';
  *   GET  /api/visual-enhance?action=status&taskId=...
  */
 
+const ENHANCE_MIN_EDGE = 256;
 const ENHANCE_MAX_EDGE = 1536;
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const MAX_IMAGE_PIXELS = 16_777_216;
@@ -51,12 +52,20 @@ function consumeDailyQuota(ip: string): { allowed: boolean; remaining: number; l
 }
 
 const roundTo16 = (v: number) => Math.max(16, Math.round(v / 16) * 16);
+const clampProviderEdge = (v: number) =>
+  Math.min(ENHANCE_MAX_EDGE, Math.max(ENHANCE_MIN_EDGE, roundTo16(v)));
 
 function computeOutput(sourceWidth: number, sourceHeight: number, factor: number) {
-  const scale = Math.min(factor, ENHANCE_MAX_EDGE / sourceWidth, ENHANCE_MAX_EDGE / sourceHeight);
+  let scale = Math.min(factor, ENHANCE_MAX_EDGE / sourceWidth, ENHANCE_MAX_EDGE / sourceHeight);
+  if (sourceWidth * scale < ENHANCE_MIN_EDGE || sourceHeight * scale < ENHANCE_MIN_EDGE) {
+    scale = Math.min(
+      ENHANCE_MAX_EDGE / Math.max(sourceWidth, sourceHeight),
+      Math.max(scale, ENHANCE_MIN_EDGE / Math.min(sourceWidth, sourceHeight)),
+    );
+  }
   return {
-    width: roundTo16(sourceWidth * scale),
-    height: roundTo16(sourceHeight * scale),
+    width: clampProviderEdge(sourceWidth * scale),
+    height: clampProviderEdge(sourceHeight * scale),
     effectiveFactor: Math.round(scale * 100) / 100,
     clamped: scale < factor,
   };

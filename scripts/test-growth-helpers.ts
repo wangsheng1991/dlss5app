@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { matchRendererToGpu } from '../src/lib/gpuDetect';
 import { buildCompanionUrl, routeToCompanionPage } from '../src/lib/companion';
+import { ENHANCE_MAX_EDGE, ENHANCE_MIN_EDGE, enhanceOutput } from '../src/visualEnhancerData';
 
 // 1. WebGL GPU renderer matching — longest/suffix-specific models MUST beat base models
 {
@@ -69,4 +70,15 @@ import { buildCompanionUrl, routeToCompanionPage } from '../src/lib/companion';
   assert.equal(url.searchParams.get('utm_content'), 'sticky_bar');
 }
 
-console.log('✓ [unit] growth helpers passed (gpuDetect=7, routeAttribution=15, companionUrl=ok)');
+// 4. Visual Enhancer provider 256..1536 min/max edge contract
+{
+  for (const [w, h] of [[64, 64], [128, 128], [160, 90], [5000, 200], [1024, 768]]) {
+    const out = enhanceOutput(w, h, 2);
+    assert.ok(out.width >= ENHANCE_MIN_EDGE && out.height >= ENHANCE_MIN_EDGE, `${w}x${h} fell below ${ENHANCE_MIN_EDGE}`);
+    assert.ok(out.width <= ENHANCE_MAX_EDGE && out.height <= ENHANCE_MAX_EDGE, `${w}x${h} exceeded ${ENHANCE_MAX_EDGE}`);
+    assert.equal(out.width % 16, 0);
+    assert.equal(out.height % 16, 0);
+  }
+}
+
+console.log('✓ [unit] growth helpers passed (gpuDetect=7, routeAttribution=15, companionUrl=ok, enhanceMinEdge=5)');

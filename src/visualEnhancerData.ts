@@ -1,3 +1,4 @@
+export const ENHANCE_MIN_EDGE = 256;
 export const ENHANCE_MAX_EDGE = 1536;
 export const ENHANCE_FACTORS = [2, 4] as const;
 export type EnhanceFactor = (typeof ENHANCE_FACTORS)[number];
@@ -8,11 +9,20 @@ export const MAX_IMAGE_PIXELS = 16_777_216; // 16 MP (4096 x 4096)
 
 export const roundTo16 = (value: number) => Math.max(16, Math.round(value / 16) * 16);
 
+const clampProviderEdge = (value: number) =>
+  Math.min(ENHANCE_MAX_EDGE, Math.max(ENHANCE_MIN_EDGE, roundTo16(value)));
+
 export function enhanceOutput(sourceWidth: number, sourceHeight: number, factor: EnhanceFactor) {
-  const scale = Math.min(factor, ENHANCE_MAX_EDGE / sourceWidth, ENHANCE_MAX_EDGE / sourceHeight);
+  let scale = Math.min(factor, ENHANCE_MAX_EDGE / sourceWidth, ENHANCE_MAX_EDGE / sourceHeight);
+  if (sourceWidth * scale < ENHANCE_MIN_EDGE || sourceHeight * scale < ENHANCE_MIN_EDGE) {
+    scale = Math.min(
+      ENHANCE_MAX_EDGE / Math.max(sourceWidth, sourceHeight),
+      Math.max(scale, ENHANCE_MIN_EDGE / Math.min(sourceWidth, sourceHeight)),
+    );
+  }
   return {
-    width: roundTo16(sourceWidth * scale),
-    height: roundTo16(sourceHeight * scale),
+    width: clampProviderEdge(sourceWidth * scale),
+    height: clampProviderEdge(sourceHeight * scale),
     effectiveFactor: Math.round(scale * 100) / 100,
     clamped: scale < factor,
   };
