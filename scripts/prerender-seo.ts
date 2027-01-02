@@ -16,7 +16,9 @@ import { CATEGORY_LABELS, DEVELOPER_RESEARCH_PROJECTS, FLAGSHIP_WINDOWS_APPS, OP
 const root = resolve(new URL('..', import.meta.url).pathname);
 const dist = join(root, 'dist');
 const baseUrl = 'https://www.dlss5.app';
-const defaultOgImage = 'https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&q=80&w=1600';
+const defaultOgImage = `${baseUrl}/og/dlss5-visual-preview-og.jpg`;
+const resolveOgImage = (raw?: string): string =>
+  raw && raw.startsWith(`${baseUrl}/`) ? raw : defaultOgImage;
 const toTraditionalChinese = OpenCC.Converter({ from: 'cn', to: 'tw' });
 const officialDlssSource = 'https://www.nvidia.com/en-us/geforce/news/dlss-5-3d-guided-neural-rendering/';
 const gpuEntries = gpuData.gpus;
@@ -812,7 +814,7 @@ function documentFor(route: string, lang: string, title: string, description: st
     '@context': 'https://schema.org',
     '@graph': [brandOrganization, ...graph.filter((node) => Boolean(node) && (node as { '@type'?: string })['@type'] !== 'Organization')],
   };
-  const head = `<title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"/><meta name="robots" content="${robots}"/><link rel="canonical" href="${canonical}"/>${alternates}<meta property="og:title" content="${escapeHtml(title)}"/><meta property="og:description" content="${escapeHtml(description)}"/><meta property="og:type" content="${type}"/><meta property="og:url" content="${canonical}"/><meta property="og:image" content="${escapeHtml(image)}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="${escapeHtml(image)}"/><script type="application/ld+json">${JSON.stringify(normalizedJsonLd)}</script>`;
+  const head = `<title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"/><meta name="robots" content="${robots}"/><link rel="canonical" href="${canonical}"/>${alternates}<meta property="og:title" content="${escapeHtml(title)}"/><meta property="og:description" content="${escapeHtml(description)}"/><meta property="og:type" content="${type}"/><meta property="og:url" content="${canonical}"/><meta property="og:image" content="${escapeHtml(image)}"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="${escapeHtml(title)}"/><meta name="twitter:description" content="${escapeHtml(description)}"/><meta name="twitter:image" content="${escapeHtml(image)}"/><script type="application/ld+json">${JSON.stringify(normalizedJsonLd)}</script>`;
   return template
     .replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
     .replace(/<title>[\s\S]*?<\/title>/, '')
@@ -1027,11 +1029,11 @@ for (const lang of Object.keys(copy) as Lang[]) {
     const articleSchema = {
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'Article', headline: article.meta.title, description: article.meta.description, image: article.meta.og_image ? [article.meta.og_image] : [defaultOgImage], datePublished: article.meta.date, dateModified: article.meta.reviewed || article.meta.date, author: { '@type': 'Organization', name: 'Neural Architect', url: baseUrl }, publisher: { '@id': 'https://www.dlss5.app/#organization' }, mainEntityOfPage: `${baseUrl}${route}` },
+        { '@type': 'Article', headline: article.meta.title, description: article.meta.description, image: [resolveOgImage(article.meta.og_image)], datePublished: article.meta.date, dateModified: article.meta.reviewed || article.meta.date, author: { '@type': 'Organization', name: 'Neural Architect', url: baseUrl }, publisher: { '@id': 'https://www.dlss5.app/#organization' }, mainEntityOfPage: `${baseUrl}${route}` },
         breadcrumbNode(lang, [[crumbLabel(lang, 'home'), ''], [crumbLabel(lang, 'blog'), '/blog'], [article.meta.title, `/blog/${slug}`]]),
       ],
     };
-    writeRoute(route, documentFor(route, lang, `${article.meta.title} | Neural Architect`, article.meta.description, article.body, 'article', articleSchema, 'index,follow', article.meta.og_image || defaultOgImage));
+    writeRoute(route, documentFor(route, lang, `${article.meta.title} | Neural Architect`, article.meta.description, article.body, 'article', articleSchema, 'index,follow', resolveOgImage(article.meta.og_image)));
   }
   for (const slug of TRUST_PAGE_SLUGS) {
     const page = trustPage(slug, lang);

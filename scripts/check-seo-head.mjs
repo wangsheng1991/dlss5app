@@ -25,6 +25,10 @@ for (const file of files) {
   assert.equal(new Set(langs).size, langs.length, `${file}: no duplicate hreflang`);
   assert(/name="msvalidate.01"/.test(head), `${file}: Bing verification preserved`);
   assert(/name="naver-site-verification"/.test(head), `${file}: Naver verification preserved`);
-  if (!file.endsWith('/404.html')) assert(/application\/ld\+json/.test(head), `${file}: structured data preserved`);
+  if (!file.endsWith('/404.html')) {
+    assert(/application\/ld\+json/.test(head), `${file}: structured data preserved`);
+    assert(/property="og:image"[^>]*content="https:\/\/www\.dlss5\.app\/[^"]+"/.test(head), `${file}: first-party og:image required`);
+    assert(/name="twitter:image"[^>]*content="https:\/\/www\.dlss5\.app\/[^"]+"/.test(head), `${file}: first-party twitter:image required`);
+  }
 }
 console.log(`PASS: ${files.length} static documents have unique nonempty titles, descriptions, canonical and hreflang; verification and schema retained.`);

@@ -31,11 +31,15 @@ export default function Home() {
         <meta property="og:description" content={pageDescription} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`https://www.dlss5.app/${currentLang}`} />
+        <meta property="og:image" content="https://www.dlss5.app/og/dlss5-visual-preview-og.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
+        <meta name="twitter:image" content="https://www.dlss5.app/og/dlss5-visual-preview-og.jpg" />
         
         {/* JSON-LD Structured Data */}
         <script type="application/ld+json">

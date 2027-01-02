@@ -463,7 +463,13 @@ export default function VisualEnhancer() {
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${canonicalHost}/${locale}/visual-enhancer`} />
+        <meta property="og:image" content={`${canonicalHost}/og/dlss5-visual-preview-og.jpg`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={`${canonicalHost}/og/dlss5-visual-preview-og.jpg`} />
         <script type="application/ld+json">
           {JSON.stringify({
             '@context': 'https://schema.org',
