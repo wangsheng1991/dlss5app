@@ -61,7 +61,7 @@ async function main() {
   const appRouteResults = await Promise.all(appRoutes.map((u) => fetchText(u)));
   const badAppRoutes = appRouteResults.filter((r) => r.status !== 200).map((r) => `${r.url}(${r.status})`);
   const videoHtmlOk = appRouteResults[2].text.includes('DLSS 5 Video Enhancer') && appRouteResults[2].text.includes('Veyra-NRVideo');
-  const openSourceHtmlOk = appRouteResults[5].text.includes('DLSS5-Autopilot') && appRouteResults[5].text.includes('FrameGen-Manager-Next') && appRouteResults[5].text.includes('dlss5-enhance-rs-win-x64.exe');
+  const openSourceHtmlOk = appRouteResults[5].text.includes('DLSS5-Autopilot') && appRouteResults[5].text.includes('FrameGen-Manager-Next') && appRouteResults[5].text.includes('DLSS5.Enhance-0.3.0-tauri-win-x64-Setup.exe');
   const gpuHtmlOk = appRouteResults[7].text.includes('windows-runnable-today') && appRouteResults[7].text.includes('/video-enhancer');
   const [sitemap, rssEn, rssZh] = await Promise.all([
     fetchText('https://www.dlss5.app/sitemap.xml'),
@@ -108,7 +108,7 @@ async function main() {
     'FrameGenManagerNext-2.8.1-win-Setup.exe',
     'Make Blurry Games & Video Windows Crisp',
     'dlss5-enhance-desktop.webp',
-    'dlss5-enhance-rs-win-x64.exe',
+    'DLSS5.Enhance-0.3.0-tauri-win-x64-Setup.exe',
     'companion_cta_click',
     'dlss5_app',
   ];
@@ -120,7 +120,7 @@ async function main() {
     `bundle=${appBundlePath || 'none'} missing=[${missingAppTokens.join(', ')}]`,
   );
 
-  // F4: dlss5nvidia.com key routes
+  // F4: dlss5nvidia.com key routes + /admin auth boundary
   const mainRoutes = [
     'https://www.dlss5nvidia.com/zh/download',
     'https://www.dlss5nvidia.com/download',
@@ -128,14 +128,19 @@ async function main() {
     'https://www.dlss5nvidia.com/register',
     'https://www.dlss5nvidia.com/try',
     'https://www.dlss5nvidia.com/pricing',
+    'https://www.dlss5nvidia.com/admin',
   ];
-  const mainRouteResults = await Promise.all(mainRoutes.map((u) => fetchText(u)));
+  const [mainRouteResults, adminApiAnon] = await Promise.all([
+    Promise.all(mainRoutes.map((u) => fetchText(u))),
+    fetchText('https://www.dlss5nvidia.com/api/admin/overview'),
+  ]);
   const badMainRoutes = mainRouteResults.filter((r) => r.status !== 200).map((r) => `${r.url}(${r.status})`);
+  const adminLocked = adminApiAnon.status === 401 || adminApiAnon.status === 403;
   record(
     'F4',
-    'dlss5nvidia.com key routes HTTP 200',
-    badMainRoutes.length === 0,
-    `routes_ok=${mainRoutes.length - badMainRoutes.length}/${mainRoutes.length}${badMainRoutes.length ? ` bad=${badMainRoutes.join(',')}` : ''}`,
+    'dlss5nvidia.com key routes HTTP 200 & /api/admin/overview auth gate',
+    badMainRoutes.length === 0 && adminLocked,
+    `routes_ok=${mainRoutes.length - badMainRoutes.length}/${mainRoutes.length} adminApiAnon=${adminApiAnon.status}${badMainRoutes.length ? ` bad=${badMainRoutes.join(',')}` : ''}`,
   );
 
   // F5: dlss5nvidia.com live JS bundle signatures
@@ -145,24 +150,33 @@ async function main() {
   const regChunk = mainIdxText.match(/assets\/Register-[A-Za-z0-9_-]+\.js/)?.[0];
   const loginChunk = mainIdxText.match(/assets\/Login-[A-Za-z0-9_-]+\.js/)?.[0];
   const genChunk = mainIdxText.match(/assets\/useGeneration-[A-Za-z0-9_-]+\.js/)?.[0];
+  const pricingChunk = mainIdxText.match(/assets\/Pricing-[A-Za-z0-9_-]+\.js/)?.[0];
+  const guestTryChunk = mainIdxText.match(/assets\/GuestTry-[A-Za-z0-9_-]+\.js/)?.[0];
+  const adminChunk = mainIdxText.match(/assets\/AdminMetrics-[A-Za-z0-9_-]+\.js/)?.[0];
 
-  const [dlJs, regJs, loginJs, genJs] = await Promise.all([
+  const [dlJs, regJs, loginJs, genJs, pricingJs, guestTryJs, adminJs] = await Promise.all([
     dlChunk ? fetchText(`https://www.dlss5nvidia.com/${dlChunk}`) : Promise.resolve({ text: '' }),
     regChunk ? fetchText(`https://www.dlss5nvidia.com/${regChunk}`) : Promise.resolve({ text: '' }),
     loginChunk ? fetchText(`https://www.dlss5nvidia.com/${loginChunk}`) : Promise.resolve({ text: '' }),
     genChunk ? fetchText(`https://www.dlss5nvidia.com/${genChunk}`) : Promise.resolve({ text: '' }),
+    pricingChunk ? fetchText(`https://www.dlss5nvidia.com/${pricingChunk}`) : Promise.resolve({ text: '' }),
+    guestTryChunk ? fetchText(`https://www.dlss5nvidia.com/${guestTryChunk}`) : Promise.resolve({ text: '' }),
+    adminChunk ? fetchText(`https://www.dlss5nvidia.com/${adminChunk}`) : Promise.resolve({ text: '' }),
   ]);
 
   const dlOk = ['已触发下载', '点击查看大图', '免登录传一张自己的图试用'].every((s) => dlJs.text.includes(s));
-  const regOk = ['密码至少需要 6 位字符', '免登录直接体验在线试用'].every((s) => regJs.text.includes(s));
+  const regOk = ['密码至少需要 6 位字符', '免登录直接体验在线试用', 'register_view'].every((s) => regJs.text.includes(s));
   const loginOk = loginJs.text.includes('sendPasswordResetEmail') && loginJs.text.includes('重置密码邮件已发出');
   const genOk = genJs.text.includes('Uploading optimized image') && genJs.text.includes('network_or_put');
+  const pricingOk = pricingJs.text.includes('/register?next=%2Fpricing') && pricingJs.text.includes('透明计费');
+  const guestTryOk = guestTryJs.text.includes('guest_try_register_click') && guestTryJs.text.includes('Create Free Account');
+  const adminOk = adminJs.text.includes('/api/admin/overview') && adminJs.text.includes('acquisitionFunnel');
   const acqOk = mainIdxText.includes('signup_complete') && mainIdxText.includes('acq_page') && mainIdxText.includes('dlss:analytics:first_touch:v1');
   record(
     'F5',
-    'dlss5nvidia.com live JS chunks & attribution markers',
-    dlOk && regOk && loginOk && genOk && acqOk,
-    `download=${dlOk}(${dlChunk || 'none'}) register=${regOk}(${regChunk || 'none'}) login=${loginOk}(${loginChunk || 'none'}) upload=${genOk}(${genChunk || 'none'}) attribution=${acqOk}(${mainIdxPath || 'none'})`,
+    'dlss5nvidia.com live JS chunks, money pages & admin scorecard markers',
+    dlOk && regOk && loginOk && genOk && pricingOk && guestTryOk && adminOk && acqOk,
+    `dl=${dlOk} reg=${regOk} login=${loginOk} upload=${genOk} pricing=${pricingOk}(${pricingChunk || 'none'}) try=${guestTryOk}(${guestTryChunk || 'none'}) admin=${adminOk}(${adminChunk || 'none'}) acq=${acqOk}(${mainIdxPath || 'none'})`,
   );
 
   // F6: Secret & proprietary-binary safety sanity check
