@@ -35,8 +35,8 @@ export default function GpuDetail() {
     mode: 'split',
     before: '/examples/game-style/game-cyber-1-before.jpg',
     after: '/examples/game-style/game-cyber-1-after.jpg',
-    width: 768,
-    height: 512,
+    width: 1536,
+    height: 1024,
     leftTag: isTw ? '原始遊戲畫面' : isZh ? '原始游戏画面' : 'Original Game Frame',
     rightTag: isTw ? 'DLSS 5 風格重繪' : isZh ? 'DLSS 5 风格重绘' : 'DLSS 5-Style Redraw',
     caption: isTw

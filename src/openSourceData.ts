@@ -91,8 +91,8 @@ export const FLAGSHIP_WINDOWS_APPS: FlagshipWindowsApp[] = [
       mode: 'split',
       before: '/examples/game-style/game-cyber-1-before.jpg',
       after: '/examples/game-style/game-cyber-1-after.jpg',
-      width: 768,
-      height: 512,
+      width: 1536,
+      height: 1024,
       leftTag: { en: '720p Window', 'zh-CN': '720p 窗口原画', 'zh-TW': '720p 視窗原畫' },
       rightTag: { en: 'Scaled Full-Screen', 'zh-CN': '实时高清放大', 'zh-TW': '即時高清放大' },
       caption: {
@@ -172,8 +172,8 @@ export const FLAGSHIP_WINDOWS_APPS: FlagshipWindowsApp[] = [
       mode: 'split',
       before: '/examples/game-style/game-fantasy-1-before.jpg',
       after: '/examples/game-style/game-fantasy-1-after.jpg',
-      width: 687,
-      height: 572,
+      width: 1536,
+      height: 1024,
       leftTag: { en: 'Stock Game', 'zh-CN': '默认单机画面', 'zh-TW': '預設單機畫面' },
       rightTag: { en: '1-Click Preset', 'zh-CN': '一键预设增强', 'zh-TW': '一鍵預設增強' },
       caption: {
@@ -334,8 +334,8 @@ export const FLAGSHIP_WINDOWS_APPS: FlagshipWindowsApp[] = [
       mode: 'split',
       before: '/examples/game-style/game-sci-fi-1-before.jpg',
       after: '/examples/game-style/game-sci-fi-1-after.jpg',
-      width: 768,
-      height: 512,
+      width: 1536,
+      height: 1024,
       leftTag: { en: 'Base Render', 'zh-CN': '原始渲染', 'zh-TW': '原始渲染' },
       rightTag: { en: 'FrameGen Console', 'zh-CN': '补帧与渲染预设', 'zh-TW': '補幀與渲染預設' },
       caption: {

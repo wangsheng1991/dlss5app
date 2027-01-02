@@ -116,7 +116,7 @@ export const ENHANCER_SAMPLES: EnhancerSampleItem[] = [
     category: { en: 'Style conversion', 'zh-CN': '风格转换', 'zh-TW': '風格轉換' },
     before: '/examples/game-style/game-fantasy-1-before.jpg',
     after: '/examples/game-style/game-fantasy-1-after.jpg',
-    aspectRatio: 1.201,
+    aspectRatio: 1.5,
     note: {
       en: 'Material and lighting redraw on a fantasy character frame showing sharper armor specularity and ambient light.',
       'zh-CN': '奇幻角色画面的材质与光照重绘，提升盔甲高光与环境光层次。',
