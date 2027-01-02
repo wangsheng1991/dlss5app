@@ -61,7 +61,7 @@ async function main() {
   const appRouteResults = await Promise.all(appRoutes.map((u) => fetchText(u)));
   const badAppRoutes = appRouteResults.filter((r) => r.status !== 200).map((r) => `${r.url}(${r.status})`);
   const videoHtmlOk = appRouteResults[2].text.includes('DLSS 5 Video Enhancer') && appRouteResults[2].text.includes('Veyra-NRVideo');
-  const openSourceHtmlOk = appRouteResults[5].text.includes('DLSS5-Autopilot') && appRouteResults[5].text.includes('FrameGen-Manager-Next');
+  const openSourceHtmlOk = appRouteResults[5].text.includes('DLSS5-Autopilot') && appRouteResults[5].text.includes('FrameGen-Manager-Next') && appRouteResults[5].text.includes('dlss5-enhance-rs-win-x64.exe');
   const gpuHtmlOk = appRouteResults[7].text.includes('windows-runnable-today') && appRouteResults[7].text.includes('/video-enhancer');
   const [sitemap, rssEn, rssZh] = await Promise.all([
     fetchText('https://www.dlss5.app/sitemap.xml'),
@@ -108,6 +108,7 @@ async function main() {
     'FrameGenManagerNext-2.8.1-win-Setup.exe',
     'Make Blurry Games & Video Windows Crisp',
     'dlss5-enhance-desktop.webp',
+    'dlss5-enhance-rs-win-x64.exe',
   ];
   const missingAppTokens = appTokens.filter((t) => !appBundleText.includes(t));
   record(
