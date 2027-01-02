@@ -2,14 +2,17 @@ import { homeMetadata } from '../seo/metadata';
 import React, { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { 
-  Menu, Search, Cpu, CheckCircle2, Check, Star, Zap, 
-  ChevronDown, Globe, Terminal, X, ArrowRight
+  Cpu, CheckCircle2, Check, Star, Zap, 
+  ChevronDown, X, ArrowRight, ScanSearch, ExternalLink, ShieldCheck
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { gpuData } from '../data';
 import HomeComparisons from '../components/HomeComparisons';
 import ConversionBridgeCard from '../components/ConversionBridgeCard';
+import { detectLocalGpu, type LocalGpuDetectResult } from '../lib/gpuDetect';
+import { buildCompanionUrl, trackCompanionClick } from '../lib/companion';
+import { trackEvent } from '../lib/analytics';
 
 export default function Home() {
   const { t } = useTranslation();
@@ -103,16 +106,27 @@ function getStatusBadge(status: string) {
   return { key: 'status.unsupported', color: 'text-error bg-error/10' };
 }
 
+const POPULAR_GPU_IDS = ['rtx5090', 'rtx4090', 'rtx4060ti', 'rtx3080', 'rtx3060'] as const;
+
 function HeroSection() {
   const { t } = useTranslation();
   const { lang } = useParams<{ lang: string }>();
+  const currentLang = lang || 'en';
+  const isTw = currentLang === 'zh-TW' || currentLang === 'zh-HK';
+  const isZh = currentLang.startsWith('zh') && !isTw;
   const [query, setQuery] = useState('');
   const [suggestions, setSuggestions] = useState<typeof gpuData.gpus>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [result, setResult] = useState<typeof gpuData.gpus[0] | null>(null);
+  const [detectState, setDetectState] = useState<LocalGpuDetectResult | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [focusedIndex, setFocusedIndex] = useState(-1);
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+
+  const popularGpus = POPULAR_GPU_IDS
+    .map(id => gpuData.gpus.find(g => g.id === id))
+    .filter((g): g is typeof gpuData.gpus[0] => Boolean(g));
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -132,6 +146,7 @@ function HeroSection() {
     const val = e.target.value;
     setQuery(val);
     setNotFound(false);
+    setDetectState(null);
     if (val.trim().length > 0) {
       const searchTerms = val.toLowerCase().split(/\s+/).filter(Boolean);
       const filtered = gpuData.gpus.filter(g => {
@@ -146,17 +161,28 @@ function HeroSection() {
     setResult(null);
   };
 
-  const handleSelect = (gpu: typeof gpuData.gpus[0]) => {
+  const handleSelect = (gpu: typeof gpuData.gpus[0], method: 'dropdown' | 'chip' = 'dropdown') => {
     setQuery(gpu.name);
     setResult(gpu);
+    setDetectState(null);
     setNotFound(false);
     setShowSuggestions(false);
+    trackEvent('gpu_checker_result', {
+      locale: currentLang,
+      gpuId: gpu.id,
+      status: gpu.dlss5_status,
+      method,
+    });
   };
 
   const handleCheck = () => {
-    if (result) return;
+    if (result && result.name.toLowerCase() === query.trim().toLowerCase()) {
+      resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
     if (!query.trim()) return;
-    
+
+    const normalizedQuery = query.toLowerCase().replace(/nvidia|geforce/gi, '').replace(/\s+/g, ' ').trim();
     const searchTerms = query.toLowerCase().split(/\s+/).filter(Boolean);
     const matches = gpuData.gpus.filter(g => {
       const searchableText = `nvidia geforce ${g.name.toLowerCase()}`;
@@ -164,16 +190,55 @@ function HeroSection() {
     });
 
     if (matches.length > 0) {
-      const exactMatch = matches.find(g => g.name.toLowerCase() === query.toLowerCase().replace(/nvidia|geforce/gi, '').trim());
+      const exactMatch = matches.find(g => g.name.toLowerCase() === normalizedQuery);
       const selected = exactMatch || matches[0];
       setResult(selected);
       setQuery(selected.name);
+      setDetectState(null);
       setNotFound(false);
+      trackEvent('gpu_checker_result', {
+        locale: currentLang,
+        gpuId: selected.id,
+        status: selected.dlss5_status,
+        method: 'search',
+      });
     } else {
       setResult(null);
+      setDetectState(null);
       setNotFound(true);
+      trackEvent('gpu_checker_result', {
+        locale: currentLang,
+        gpuId: 'none',
+        status: 'not_found',
+        method: 'search',
+      });
     }
     setShowSuggestions(false);
+  };
+
+  const handleAutoDetect = () => {
+    const detected = detectLocalGpu();
+    setDetectState(detected);
+    setShowSuggestions(false);
+    setNotFound(false);
+    if (detected.status === 'matched' && detected.matchedGpu) {
+      setQuery(detected.matchedGpu.name);
+      setResult(detected.matchedGpu);
+      trackEvent('gpu_checker_result', {
+        locale: currentLang,
+        gpuId: detected.matchedGpu.id,
+        status: detected.matchedGpu.dlss5_status,
+        method: 'webgl_auto',
+      });
+    } else {
+      setResult(null);
+      trackEvent('gpu_checker_result', {
+        locale: currentLang,
+        gpuId: 'none',
+        status: detected.status,
+        method: 'webgl_auto',
+      });
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -186,7 +251,7 @@ function HeroSection() {
     } else if (e.key === 'Enter') {
       e.preventDefault();
       if (showSuggestions && focusedIndex >= 0 && focusedIndex < suggestions.length) {
-        handleSelect(suggestions[focusedIndex]);
+        handleSelect(suggestions[focusedIndex], 'dropdown');
       } else {
         handleCheck();
       }
@@ -194,6 +259,8 @@ function HeroSection() {
       setShowSuggestions(false);
     }
   };
+
+  const heroRegisterHref = buildCompanionUrl('/register', { page: 'home', placement: 'hero_cta' });
 
   return (
     <section id="hero" className="relative min-h-[707px] flex flex-col items-center justify-center px-6 py-20 overflow-hidden">
@@ -211,7 +278,7 @@ function HeroSection() {
           {t('hero.desc')}
         </p>
         
-        <div className="w-full max-w-2xl mx-auto relative" ref={wrapperRef}>
+        <div className="w-full max-w-2xl mx-auto relative space-y-3" ref={wrapperRef}>
           <div className="flex flex-col md:flex-row gap-4 p-2 rounded-xl bg-surface-container-low border border-outline-variant/20 shadow-2xl focus-within:border-primary/50 transition-colors">
             <div className="relative flex-grow flex items-center px-4">
               <Cpu className="text-outline-variant absolute left-4 w-5 h-5" />
@@ -224,28 +291,70 @@ function HeroSection() {
                 className="w-full bg-transparent border-none focus:ring-0 focus:outline-none pl-10 py-4 text-on-surface placeholder:text-on-surface-variant/40"
               />
               {query && (
-                <button onClick={() => { setQuery(''); setResult(null); setShowSuggestions(false); }} className="absolute right-4 text-on-surface-variant hover:text-white">
+                <button
+                  type="button"
+                  aria-label={isTw ? '清除搜尋' : isZh ? '清除搜索' : 'Clear search'}
+                  onClick={() => { setQuery(''); setResult(null); setDetectState(null); setNotFound(false); setShowSuggestions(false); }}
+                  className="absolute right-4 text-on-surface-variant hover:text-white"
+                >
                   <X className="w-4 h-4" />
                 </button>
               )}
             </div>
-            <button 
+            <button
+              type="button"
               onClick={handleCheck}
               className="primary-gradient text-on-primary font-headline font-bold px-10 py-4 rounded-lg active:scale-95 transition-transform shadow-[0_0_20px_rgba(75,226,119,0.3)] hover:shadow-[0_0_30px_rgba(75,226,119,0.5)]">
               {t('hero.btn')}
             </button>
           </div>
 
+          <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
+            <button
+              type="button"
+              onClick={handleAutoDetect}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary/15 border border-primary/40 text-primary font-headline font-bold hover:bg-primary hover:text-on-primary transition-colors"
+            >
+              <ScanSearch className="w-3.5 h-3.5" />
+              <span>{isTw ? '一鍵偵測本機顯卡' : isZh ? '一键检测本机显卡' : 'Detect My GPU'}</span>
+            </button>
+            <span className="text-white/25 hidden sm:inline">·</span>
+            {popularGpus.map(gpu => (
+              <button
+                key={gpu.id}
+                type="button"
+                onClick={() => handleSelect(gpu, 'chip')}
+                className={`px-3 py-1.5 rounded-full border font-headline font-semibold transition-colors ${
+                  result?.id === gpu.id
+                    ? 'bg-primary/20 border-primary text-primary'
+                    : 'bg-surface-container-low border-outline-variant/25 text-on-surface-variant hover:text-white hover:border-primary/40'
+                }`}
+              >
+                {gpu.name}
+              </button>
+            ))}
+          </div>
+          <p className="inline-flex items-center justify-center gap-1.5 text-[11px] text-on-surface-variant/75">
+            <ShieldCheck className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+            <span>
+              {isTw
+                ? '100% 本機 WebGL 偵測 · 絕不上傳硬體資訊'
+                : isZh
+                  ? '100% 本地 WebGL 检测 · 绝不上传硬件信息'
+                  : '100% local WebGL check · zero hardware data uploaded'}
+            </span>
+          </p>
+
           {showSuggestions && suggestions.length > 0 && (
-            <div className="absolute top-full left-0 w-full mt-2 bg-[#131313]/95 backdrop-blur-xl border border-primary/20 rounded-xl shadow-[0_20px_40px_rgba(0,0,0,0.6)] z-[100] max-h-60 overflow-y-auto">
+            <div className="absolute top-[76px] left-0 w-full mt-2 bg-[#131313]/95 backdrop-blur-xl border border-primary/20 rounded-xl shadow-[0_20px_40px_rgba(0,0,0,0.6)] z-[100] max-h-60 overflow-y-auto">
               {suggestions.map((gpu, index) => (
                 <div 
                   key={gpu.id} 
-                  onClick={() => handleSelect(gpu)}
+                  onClick={() => handleSelect(gpu, 'dropdown')}
                   className={`px-6 py-4 cursor-pointer flex justify-between items-center border-b border-white/5 last:border-0 transition-colors ${focusedIndex === index ? 'bg-primary/20 text-primary' : 'hover:bg-white/5'}`}
                 >
                   <span className={`font-bold ${focusedIndex === index ? 'text-primary' : 'text-white'}`}>{gpu.name}</span>
-                  <span className="text-sm text-on-surface-variant">{gpu.vram_gb}</span>
+                  <span className="text-sm text-on-surface-variant">{gpu.vram_gb} GB</span>
                 </div>
               ))}
             </div>
@@ -254,7 +363,7 @@ function HeroSection() {
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm font-headline">
           <Link
-            to={`/${lang || 'en'}/visual-enhancer`}
+            to={`/${currentLang}/visual-enhancer`}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/15 border border-primary/50 text-primary font-bold hover:bg-primary hover:text-on-primary transition-colors"
           >
             <Zap className="w-4 h-4" />
@@ -262,38 +371,43 @@ function HeroSection() {
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link
-            to={`/${lang || 'en'}/video-enhancer`}
+            to={`/${currentLang}/video-enhancer`}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-primary/35 text-white hover:border-primary transition-colors"
           >
-            {lang === 'zh-TW' ? '影片增強與播放器' : (lang || '').startsWith('zh') ? '视频增强与播放器' : 'Video Enhancer'}
+            {isTw ? '影片增強與播放器' : isZh ? '视频增强与播放器' : 'Video Enhancer'}
           </Link>
           <Link
-            to={`/${lang || 'en'}/open-source`}
+            to={`/${currentLang}/open-source`}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-outline-variant/30 text-white hover:border-primary/50 transition-colors"
           >
-            {lang === 'zh-TW' ? '開源生態與 Windows 下載' : (lang || '').startsWith('zh') ? '开源生态与 Windows 下载' : 'Open-Source & Windows Hub'}
+            {isTw ? '開源生態與 Windows 下載' : isZh ? '开源生态与 Windows 下载' : 'Open-Source & Windows Hub'}
           </Link>
           <Link
-            to={`/${lang || 'en'}/games`}
+            to={`/${currentLang}/games`}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-outline-variant/30 text-on-surface-variant hover:text-white hover:border-primary/40 transition-colors"
           >
-            {lang === 'zh-TW' ? '遊戲追蹤表' : (lang || '').startsWith('zh') ? '游戏追踪表' : 'Games Tracker'}
+            {isTw ? '遊戲追蹤表' : isZh ? '游戏追踪表' : 'Games Tracker'}
           </Link>
           <Link
-            to={`/${lang || 'en'}/compare`}
+            to={`/${currentLang}/compare`}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-outline-variant/30 text-on-surface-variant hover:text-white hover:border-primary/40 transition-colors"
           >
-            {lang === 'zh-TW' ? '顯示卡比較' : (lang || '').startsWith('zh') ? '显卡对比' : 'Compare GPUs'}
+            {isTw ? '顯示卡比較' : isZh ? '显卡对比' : 'Compare GPUs'}
           </Link>
         </div>
 
         {result && (
-          <div className="mt-8 w-full max-w-2xl mx-auto p-6 rounded-xl glass-card border border-outline-variant/20 shadow-2xl text-left animate-in fade-in slide-in-from-bottom-4">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
+          <div ref={resultRef} className="mt-8 w-full max-w-2xl mx-auto p-6 rounded-xl glass-card border border-primary/30 shadow-2xl text-left animate-in fade-in slide-in-from-bottom-4 space-y-4">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
               <div>
                 <h3 className="text-2xl font-headline font-bold text-white">NVIDIA GeForce {result.name}</h3>
                 <p className="text-on-surface-variant text-sm mt-1">
-                  {gpuData.gpu_series.find(s => s.id === result.series)?.architecture} {t('hero.arch')} • {result.vram_gb} {t('hero.vram')}
+                  {gpuData.gpu_series.find(s => s.id === result.series)?.architecture} {t('hero.arch')} • {result.vram_gb} GB {t('hero.vram')}
+                  {detectState?.status === 'matched' && detectState.isLaptop && (
+                    <span className="ml-2 text-amber-300">
+                      ({isTw ? '偵測為筆電版，以桌機規格作為參考' : isZh ? '检测为笔记本版，以桌面版规格为参考' : 'Laptop GPU detected — desktop spec shown'})
+                    </span>
+                  )}
                 </p>
               </div>
               <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wider ${getStatusBadge(result.dlss5_status).color}`}>
@@ -303,18 +417,129 @@ function HeroSection() {
             <p className="text-on-surface-variant text-sm border-t border-white/5 pt-4">
               {result.note || (result.dlss5 ? t('hero.supported') : t('hero.unsupported'))}
             </p>
+            <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-white/5">
+              <Link
+                to={`/${currentLang}/gpu/${result.id}`}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary font-headline font-bold text-xs hover:opacity-90 transition-opacity"
+              >
+                <span>
+                  {isTw ? `查看 ${result.name} 完整證據與規格` : isZh ? `查看 ${result.name} 完整证据与规格` : `Full ${result.name} Evidence & Specs`}
+                </span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                to={`/${currentLang}/visual-enhancer`}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-primary/40 bg-primary/10 text-primary font-headline font-bold text-xs hover:bg-primary hover:text-on-primary transition-colors"
+              >
+                <span>{isTw ? '線上增強（每日 3 次免費）' : isZh ? '在线增强（每日 3 次免费）' : 'Try Visual Online (3 Free/Day)'}</span>
+              </Link>
+              <a
+                href={heroRegisterHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackCompanionClick({ page: 'home', placement: 'hero_cta', target: 'register', locale: currentLang, detail: result.id })}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-white/20 bg-white/5 text-white font-headline font-bold text-xs hover:border-primary/60 hover:text-primary transition-colors"
+              >
+                <span>{isTw ? '免費領 10 點雲端額度' : isZh ? '免费领 10 点云端额度' : 'Claim 10 Free Credits'}</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+              <Link
+                to={`/${currentLang}/open-source`}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-white/15 text-on-surface-variant font-headline font-semibold text-xs hover:text-white hover:border-white/30 transition-colors"
+              >
+                <span>{isTw ? '1.8 MB Windows 桌面版' : isZh ? '1.8 MB Windows 桌面版' : '1.8 MB Windows App'}</span>
+              </Link>
+            </div>
+          </div>
+        )}
+
+        {detectState && !result && (
+          <div ref={resultRef} className="mt-8 w-full max-w-2xl mx-auto p-6 rounded-xl glass-card border border-amber-400/40 shadow-2xl text-left animate-in fade-in slide-in-from-bottom-4 space-y-4">
+            <div className="space-y-1.5">
+              <p className="text-xs font-headline font-bold uppercase tracking-wider text-amber-300">
+                {detectState.status === 'non_rtx'
+                  ? (isTw ? '偵測到非 NVIDIA RTX 顯卡' : isZh ? '检测到非 NVIDIA RTX 显卡' : 'Non-RTX GPU Detected Locally')
+                  : (isTw ? '瀏覽器已隱藏本機顯卡型號' : isZh ? '浏览器已隐藏本机显卡型号' : 'Browser Masked Local GPU Name')}
+              </p>
+              {detectState.rawRenderer && (
+                <p className="text-sm font-mono text-white/90 break-all">{detectState.rawRenderer}</p>
+              )}
+              <p className="text-on-surface-variant text-sm leading-relaxed">
+                {detectState.status === 'non_rtx'
+                  ? (isTw
+                      ? 'NVIDIA 官方遊戲內 DLSS 5 目前僅確認支援 RTX 50 Blackwell 顯卡。不過你現在就能直接用免挑顯卡的瀏覽器線上增強、雲端免費 10 點額度，或跨顯卡開源工具。'
+                      : isZh
+                        ? 'NVIDIA 官方游戏内 DLSS 5 当前仅确认支持 RTX 50 Blackwell 显卡。但你现在就能直接使用不挑显卡的浏览器在线增强、云端免费 10 点额度，或跨显卡开源工具。'
+                        : 'Official in-game DLSS 5 is currently confirmed for NVIDIA RTX 50 Blackwell only. You can still run browser enhancement with zero local VRAM, claim 10 free cloud credits, or browse cross-GPU Windows tools today.')
+                  : (isTw
+                      ? '基於隱私保護，目前瀏覽器未回報具體 GPU 型號。請直接點擊上方熱門顯卡按鈕或輸入型號查詢，也可直接免挑顯卡體驗線上增強。'
+                      : isZh
+                        ? '出于隐私保护，当前浏览器未返回具体 GPU 型号。请直接点击上方热门显卡标签或输入型号查询，也可直接免挑显卡体验在线增强。'
+                        : 'Your browser masks hardware GPU names for privacy. Pick a popular GPU chip above or type your model — or launch browser enhancement right away on any device.')}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-white/10">
+              <Link
+                to={`/${currentLang}/visual-enhancer`}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary font-headline font-bold text-xs hover:opacity-90 transition-opacity"
+              >
+                <span>{isTw ? '不挑顯卡：免費線上增強 →' : isZh ? '不挑显卡：免费在线增强 →' : 'Try Visual Online (Any GPU) →'}</span>
+              </Link>
+              <a
+                href={heroRegisterHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackCompanionClick({ page: 'home', placement: 'hero_cta', target: 'register', locale: currentLang, detail: detectState.status })}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-primary/40 bg-primary/10 text-primary font-headline font-bold text-xs hover:bg-primary hover:text-on-primary transition-colors"
+              >
+                <span>{isTw ? '免費註冊領 10 點雲端額度' : isZh ? '免费注册领 10 点云端额度' : 'Claim 10 Free Cloud Credits'}</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+              <Link
+                to={`/${currentLang}/open-source`}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-white/15 text-white/80 font-headline font-semibold text-xs hover:text-white hover:border-white/30 transition-colors"
+              >
+                <span>{isTw ? '瀏覽跨顯卡開源工具' : isZh ? '浏览跨显卡开源工具' : 'Cross-GPU Open-Source Hub'}</span>
+              </Link>
+            </div>
           </div>
         )}
 
         {notFound && (
-          <div className="mt-8 w-full max-w-2xl mx-auto p-6 rounded-xl glass-card border border-error/50 shadow-2xl text-left animate-in fade-in slide-in-from-bottom-4">
-            <div className="flex items-center gap-3 text-error mb-2">
-              <X className="w-6 h-6" />
-              <h3 className="text-xl font-headline font-bold">{t('hero.notFound')}</h3>
+          <div ref={resultRef} className="mt-8 w-full max-w-2xl mx-auto p-6 rounded-xl glass-card border border-error/50 shadow-2xl text-left animate-in fade-in slide-in-from-bottom-4 space-y-4">
+            <div>
+              <div className="flex items-center gap-3 text-error mb-2">
+                <X className="w-6 h-6" />
+                <h3 className="text-xl font-headline font-bold">{t('hero.notFound')}</h3>
+              </div>
+              <p className="text-on-surface-variant text-sm">
+                {t('hero.notFoundDesc').replace('{{query}}', query)}
+              </p>
             </div>
-            <p className="text-on-surface-variant text-sm">
-              {t('hero.notFoundDesc').replace('{{query}}', query)}
-            </p>
+            <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-white/10">
+              <Link
+                to={`/${currentLang}/supported-cards`}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 text-white font-headline font-bold text-xs hover:bg-white/15 transition-colors"
+              >
+                <span>{isTw ? '查看全部 31 款顯示卡矩陣' : isZh ? '查看全部 31 款显卡矩阵' : 'Browse All 31 GPUs'}</span>
+              </Link>
+              <Link
+                to={`/${currentLang}/visual-enhancer`}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary text-on-primary font-headline font-bold text-xs hover:opacity-90 transition-opacity"
+              >
+                <span>{isTw ? '直接體驗線上增強（不挑顯卡）' : isZh ? '直接体验在线增强（不挑显卡）' : 'Try Visual Online (Any GPU)'}</span>
+              </Link>
+              <a
+                href={heroRegisterHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackCompanionClick({ page: 'home', placement: 'hero_cta', target: 'register', locale: currentLang, detail: 'not_found' })}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-primary/40 text-primary font-headline font-bold text-xs hover:bg-primary hover:text-on-primary transition-colors"
+              >
+                <span>{isTw ? '免費領 10 點雲端額度' : isZh ? '免费领 10 点云端额度' : 'Claim 10 Free Credits'}</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
           </div>
         )}
       </div>

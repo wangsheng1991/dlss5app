@@ -192,6 +192,28 @@ if (videoDataSrc.includes('https://www.dlss5nvidia.com/download') && !videoDataS
   failures.push('src/videoEnhancerData.ts: raw dlss5nvidia.com/download link must include utm_source=dlss5_app attribution');
 }
 
+// 2B. Concentrated flagship conversion invariants (App header, Home checker, VisualEnhancer hero, GpuDetail)
+const appSrc = readFileSync(join(root, 'src/App.tsx'), 'utf8');
+failures.push(...findUntaggedCompanionUrls(appSrc, 'src/App.tsx'));
+for (const token of ['routeToCompanionPage', "placement: 'sticky_bar'", 'trackCompanionClick']) {
+  if (!appSrc.includes(token)) failures.push(`src/App.tsx: missing sticky-header attribution marker "${token}"`);
+}
+
+const homeSrc = readFileSync(join(root, 'src/pages/Home.tsx'), 'utf8');
+for (const token of ['detectLocalGpu', 'gpu_checker_result', "placement: 'hero_cta'", '/gpu/${result.id}']) {
+  if (!homeSrc.includes(token)) failures.push(`src/pages/Home.tsx: missing hero checker conversion marker "${token}"`);
+}
+
+const veSrc = readFileSync(join(root, 'src/pages/VisualEnhancer.tsx'), 'utf8');
+for (const token of ['visual_enhancer_jump_upload', "registerUrl('hero_cta')"]) {
+  if (!veSrc.includes(token)) failures.push(`src/pages/VisualEnhancer.tsx: missing above-the-fold action marker "${token}"`);
+}
+
+const gpuDetailSrc = readFileSync(join(root, 'src/pages/GpuDetail.tsx'), 'utf8');
+for (const token of ['CardVisualPreview', 'gpu_detail_action_click', "placement: 'hero_cta'"]) {
+  if (!gpuDetailSrc.includes(token)) failures.push(`src/pages/GpuDetail.tsx: missing GPU detail conversion/visual marker "${token}"`);
+}
+
 // 3. Optional post-build static HTML excellence check across all core prerendered routes
 if (process.argv.includes('--post-build')) {
   const coreRoutes = [

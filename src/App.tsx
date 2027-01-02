@@ -7,7 +7,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation, Navigate, useParams, useNavigate, Outlet } from 'react-router-dom';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { 
-  Menu, Search, Cpu, Check, Globe, Terminal, ChevronDown, ArrowRight
+  Menu, Cpu, Check, Globe, Terminal, ChevronDown, ArrowRight, Sparkles
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import Home from './pages/Home';
@@ -24,6 +24,7 @@ import BlogPost from './pages/BlogPost';
 import SiteInfo from './pages/SiteInfo';
 import Updates from './pages/Updates';
 import { trackPageView } from './lib/analytics';
+import { buildCompanionUrl, routeToCompanionPage, trackCompanionClick } from './lib/companion';
 
 export default function App() {
   return (
@@ -130,13 +131,25 @@ function Layout() {
 }
 
 function Banner({ lang }: { lang: string }) {
-  const { t } = useTranslation();
+  const isTw = lang === 'zh-TW' || lang === 'zh-HK';
+  const isZh = lang.startsWith('zh') && !isTw;
   return (
-    <div className="bg-primary text-on-primary px-4 py-2 text-center text-sm font-headline font-bold flex flex-wrap items-center justify-center gap-2 z-[60] relative">
-      <span>{t('banner.text')}</span>
-      <Link to={`/${lang}/blog/dlss5-artistic-vision-debate-honest-assessment`} className="inline-flex items-center gap-1 underline decoration-on-primary/50 hover:decoration-on-primary transition-all">
-        {t('banner.link')} <ArrowRight className="w-3 h-3" />
-      </Link>
+    <div className="bg-primary text-on-primary px-4 py-2 text-center text-xs sm:text-sm font-headline font-bold flex flex-wrap items-center justify-center gap-x-3 gap-y-1 z-[60] relative">
+      <span>
+        {isTw
+          ? '新上線：DLSS 5 Visual Online（免登入每日 3 次）+ v0.3.0 1.8 MB Windows 桌面版'
+          : isZh
+            ? '新上线：DLSS 5 Visual Online（免登录每日 3 次）+ v0.3.0 1.8 MB Windows 桌面版'
+            : 'New: DLSS 5 Visual Online (3 free/day, no login) + v0.3.0 1.8 MB Windows App'}
+      </span>
+      <span className="inline-flex items-center gap-3">
+        <Link to={`/${lang}/visual-enhancer`} className="inline-flex items-center gap-1 underline decoration-on-primary/60 hover:decoration-on-primary transition-all">
+          {isTw ? '線上體驗' : isZh ? '免费在线体验' : 'Try Online'} <ArrowRight className="w-3 h-3" />
+        </Link>
+        <Link to={`/${lang}/open-source`} className="inline-flex items-center gap-1 underline decoration-on-primary/60 hover:decoration-on-primary transition-all">
+          {isTw ? '下載 1.8 MB 桌面版' : isZh ? '下载 1.8 MB 桌面版' : 'Get 1.8 MB App'} <ArrowRight className="w-3 h-3" />
+        </Link>
+      </span>
     </div>
   );
 }
@@ -182,18 +195,27 @@ function Header({ lang }: { lang: string }) {
   };
 
   const isHome = location.pathname === `/${lang}` || location.pathname === `/${lang}/`;
+  const acqPage = routeToCompanionPage(location.pathname);
+  const isTw = lang === 'zh-TW' || lang === 'zh-HK';
+  const isZh = lang.startsWith('zh') && !isTw;
+  const stickyRegisterHref = buildCompanionUrl('/register', { page: acqPage, placement: 'sticky_bar' });
+  const stickyCtaLabel = isTw ? '免費領 10 點' : isZh ? '免费领 10 点' : 'Free 10 Credits';
 
   return (
     <header className="sticky top-0 w-full z-50 bg-[#131313]/90 backdrop-blur-md border-b border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
-      <nav className="flex justify-between items-center px-6 h-16 w-full max-w-7xl mx-auto">
-        <div className="flex items-center gap-4">
-          <Menu 
-            className="text-primary cursor-pointer active:scale-95 transition-transform md:hidden" 
+      <nav className="flex justify-between items-center px-4 sm:px-6 h-16 w-full max-w-7xl mx-auto gap-3">
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            aria-label={isTw ? '切換導覽選單' : isZh ? '切换导航菜单' : 'Toggle navigation menu'}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          />
-          <Link to={`/${lang}`} className="text-xl font-bold tracking-tighter text-primary font-headline">NEURAL ARCHITECT</Link>
+            className="text-primary active:scale-95 transition-transform md:hidden p-1"
+          >
+            <Menu className="w-6 h-6" />
+          </button>
+          <Link to={`/${lang}`} className="text-lg sm:text-xl font-bold tracking-tighter text-primary font-headline whitespace-nowrap">NEURAL ARCHITECT</Link>
         </div>
-        <div className="hidden md:flex items-center gap-8 text-white/70 font-headline text-sm font-medium">
+        <div className="hidden md:flex items-center gap-4 lg:gap-6 text-white/70 font-headline text-sm font-medium">
           {isHome ? (
             <>
               <a href="#hero" className="hover:text-primary transition-colors duration-300">{t('nav.home')}</a>
@@ -205,16 +227,17 @@ function Header({ lang }: { lang: string }) {
             <Link to={`/${lang}`} className="hover:text-primary transition-colors duration-300">{t('nav.home')}</Link>
           )}
           {!isHome && <Link to={`/${lang}/supported-cards`} className="hover:text-primary transition-colors duration-300">{t('nav.checker')}</Link>}
-          <Link to={`/${lang}/visual-enhancer`} className="text-primary font-semibold hover:opacity-80 transition-opacity duration-300">Visual Online</Link>
-          <Link to={`/${lang}/video-enhancer`} className="hover:text-primary transition-colors duration-300">{lang === 'zh-TW' || lang === 'zh-HK' ? '影片增強' : lang.startsWith('zh') ? '视频增强' : 'Video Enhancer'}</Link>
-          <Link to={`/${lang}/open-source`} className="hover:text-primary transition-colors duration-300">{lang === 'zh-TW' || lang === 'zh-HK' ? '開源資源' : lang.startsWith('zh') ? '开源资源' : 'Open Source'}</Link>
-          <Link to={`/${lang}/compare`} className="hover:text-primary transition-colors duration-300">{lang === 'zh-TW' || lang === 'zh-HK' ? '比較顯示卡' : lang.startsWith('zh') ? '对比显卡' : 'Compare'}</Link>
-          <Link to={`/${lang}/blog`} className="hover:text-primary transition-colors duration-300">{t('nav.blog')}</Link>
-          <Link to={`/${lang}/games`} className="hover:text-primary transition-colors duration-300">{t('nav.games')}</Link>
+          <Link to={`/${lang}/visual-enhancer`} className="text-primary font-semibold hover:opacity-80 transition-opacity duration-300 whitespace-nowrap">Visual Online</Link>
+          <Link to={`/${lang}/video-enhancer`} className="hover:text-primary transition-colors duration-300 whitespace-nowrap">{isTw ? '影片增強' : isZh ? '视频增强' : 'Video'}</Link>
+          <Link to={`/${lang}/open-source`} className="hover:text-primary transition-colors duration-300 whitespace-nowrap">{isTw ? '開源資源' : isZh ? '开源资源' : 'Open Source'}</Link>
+          <Link to={`/${lang}/compare`} className="hover:text-primary transition-colors duration-300 whitespace-nowrap">{isTw ? '比較顯示卡' : isZh ? '对比显卡' : 'Compare'}</Link>
+          <Link to={`/${lang}/blog`} className="hover:text-primary transition-colors duration-300 whitespace-nowrap">{t('nav.blog')}</Link>
+          <Link to={`/${lang}/games`} className="hover:text-primary transition-colors duration-300 whitespace-nowrap">{t('nav.games')}</Link>
         </div>
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <div className="relative" ref={langMenuRef}>
-            <button 
+            <button
+              type="button"
               onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 hover:text-white transition-all duration-300 font-headline text-xs font-bold tracking-wider"
             >
@@ -228,6 +251,7 @@ function Header({ lang }: { lang: string }) {
                 <div className="p-3 grid grid-cols-2 gap-1.5">
                   {languages.map((l) => (
                     <button
+                      type="button"
                       key={l.code}
                       onClick={() => changeLanguage(l.code)}
                       className={`w-full text-left px-4 py-3 text-sm font-headline rounded-xl transition-all duration-200 flex items-center justify-between group ${
@@ -244,13 +268,17 @@ function Header({ lang }: { lang: string }) {
               </div>
             )}
           </div>
-          <Link
-            to={`/${lang}/supported-cards`}
-            aria-label={lang.startsWith('zh') ? '搜索支持显卡' : 'Search supported GPUs'}
-            className="text-primary hover:opacity-80 active:scale-95 transition-all hidden md:inline-flex items-center justify-center p-1"
+          <a
+            href={stickyRegisterHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackCompanionClick({ page: acqPage, placement: 'sticky_bar', target: 'register', locale: lang })}
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-headline text-xs font-bold tracking-wide hover:opacity-90 active:scale-95 transition-all whitespace-nowrap shadow-[0_0_16px_rgba(75,226,119,0.25)]"
           >
-            <Search className="w-5 h-5" />
-          </Link>
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>{stickyCtaLabel}</span>
+            <ArrowRight className="w-3 h-3" />
+          </a>
         </div>
       </nav>
 
@@ -260,11 +288,25 @@ function Header({ lang }: { lang: string }) {
           <Link to={`/${lang}`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{t('nav.home')}</Link>
           <Link to={`/${lang}/supported-cards`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{t('nav.checker')}</Link>
           <Link to={`/${lang}/visual-enhancer`} onClick={() => setIsMobileMenuOpen(false)} className="text-primary font-semibold py-2">DLSS 5 Visual Online</Link>
-          <Link to={`/${lang}/video-enhancer`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{lang === 'zh-TW' || lang === 'zh-HK' ? 'DLSS 5 影片增強' : lang.startsWith('zh') ? 'DLSS 5 视频增强' : 'DLSS 5 Video Enhancer'}</Link>
-          <Link to={`/${lang}/open-source`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{lang === 'zh-TW' || lang === 'zh-HK' ? '開源資源中心' : lang.startsWith('zh') ? '开源资源中心' : 'Open-Source Hub'}</Link>
-          <Link to={`/${lang}/compare`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{lang === 'zh-TW' || lang === 'zh-HK' ? '比較顯示卡' : lang.startsWith('zh') ? '对比显卡' : 'Compare'}</Link>
+          <Link to={`/${lang}/video-enhancer`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{isTw ? 'DLSS 5 影片增強' : isZh ? 'DLSS 5 视频增强' : 'DLSS 5 Video Enhancer'}</Link>
+          <Link to={`/${lang}/open-source`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{isTw ? '開源資源中心' : isZh ? '开源资源中心' : 'Open-Source Hub'}</Link>
+          <Link to={`/${lang}/compare`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{isTw ? '比較顯示卡' : isZh ? '对比显卡' : 'Compare'}</Link>
           <Link to={`/${lang}/blog`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{t('nav.blog')}</Link>
           <Link to={`/${lang}/games`} onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-primary py-2">{t('nav.games')}</Link>
+          <a
+            href={stickyRegisterHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => {
+              trackCompanionClick({ page: acqPage, placement: 'sticky_bar', target: 'register', locale: lang });
+              setIsMobileMenuOpen(false);
+            }}
+            className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>{stickyCtaLabel}</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
       )}
     </header>
@@ -295,7 +337,7 @@ function Footer({ lang }: { lang: string }) {
       <div className="flex flex-col md:flex-row justify-between items-center gap-8 w-full max-w-7xl mx-auto">
         <div className="flex flex-col items-center md:items-start gap-4">
           <span className="text-primary font-bold font-headline text-lg">NEURAL ARCHITECT</span>
-          <p className="text-white/40 text-sm tracking-wide">© 2026 NEURAL ARCHITECT. POWERED BY DLSS 5.</p>
+          <p className="text-white/40 text-sm tracking-wide">© 2027 NEURAL ARCHITECT. POWERED BY DLSS 5.</p>
           <p className="text-white/30 text-xs tracking-wide max-w-xs text-center md:text-left">{isEnglish ? 'Independent reference. Not affiliated with NVIDIA.' : isTraditional ? '獨立資料頁，與 NVIDIA 沒有隸屬關係。' : '独立资料页，与 NVIDIA 没有隶属关系。'}</p>
         </div>
         <nav aria-label={isEnglish ? 'Site information' : isTraditional ? '站點資訊' : '站点信息'} className="flex flex-wrap justify-center gap-6 text-white/40 text-sm tracking-wide">

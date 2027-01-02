@@ -111,6 +111,11 @@ async function main() {
     'DLSS5.Enhance-0.3.0-tauri-win-x64-Setup.exe',
     'companion_cta_click',
     'dlss5_app',
+    'gpu_checker_result',
+    'visual_enhancer_jump_upload',
+    'gpu_detail_action_click',
+    'sticky_bar',
+    'WEBGL_debug_renderer_info',
   ];
   const missingAppTokens = appTokens.filter((t) => !appBundleText.includes(t));
   record(

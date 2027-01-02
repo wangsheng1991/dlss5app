@@ -74,6 +74,28 @@ export function buildCompanionUrl(pathOrUrl: string, options: CompanionLinkOptio
   return target.toString();
 }
 
+export function routeToCompanionPage(pathname: string): CompanionPage {
+  const stripped = pathname
+    .replace(/^\/(?:en|zh-CN|zh-TW|zh-HK|ko|ja|es|fr|de|fi|zh)(?:\/|$)/i, '')
+    .replace(/^\/+|\/+$/g, '')
+    .toLowerCase();
+
+  if (!stripped) return 'home';
+  if (stripped.startsWith('gpu/')) return 'gpu_detail';
+  if (stripped === 'supported-cards') return 'supported_cards';
+  if (stripped === 'visual-enhancer') return 'visual_enhancer';
+  if (stripped === 'video-enhancer') return 'video_enhancer';
+  if (stripped === 'open-source') return 'open_source';
+  if (stripped === 'games') return 'games';
+  if (stripped === 'compare') return 'compare';
+  if (stripped === 'studio') return 'studio';
+  if (stripped.startsWith('blog/')) return 'blog_post';
+  if (stripped === 'blog') return 'blog_list';
+  if (stripped === 'updates') return 'updates';
+  if (['about', 'editorial-policy', 'contact', 'privacy'].includes(stripped)) return 'site_info';
+  return 'home';
+}
+
 export function trackCompanionClick(params: {
   page: CompanionPage;
   placement: CompanionPlacement;

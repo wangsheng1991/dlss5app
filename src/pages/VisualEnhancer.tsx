@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
 import {
   AlertCircle,
+  ArrowDown,
   CheckCircle2,
   Download,
   ExternalLink,
@@ -54,7 +55,7 @@ function writeLocalDailyUsed(count: number) {
 
 const pricingUrl = (placement: 'quota_gate' | 'result_upsell' | 'quota_pill') =>
   buildCompanionUrl('/pricing', { page: 'visual_enhancer', placement });
-const registerUrl = (placement: 'quota_gate' | 'result_upsell' | 'quota_pill') =>
+const registerUrl = (placement: 'quota_gate' | 'result_upsell' | 'quota_pill' | 'hero_cta') =>
   buildCompanionUrl('/register', { page: 'visual_enhancer', placement });
 
 type JobPhase = 'idle' | 'uploading' | 'queued' | 'running' | 'succeeded' | 'failed';
@@ -428,6 +429,11 @@ export default function VisualEnhancer() {
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
+  const handleJumpToUpload = () => {
+    trackEvent('visual_enhancer_jump_upload', { locale });
+    document.getElementById('own-image')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const heading = isEn
     ? 'DLSS 5 Visual Online'
     : isTw
@@ -519,6 +525,42 @@ export default function VisualEnhancer() {
                 ? '獨立瀏覽器工作流程，非 NVIDIA 官方產品，也不執行遊戲內 DLSS 執行階段。'
                 : '独立浏览器工作流，非 NVIDIA 官方产品，也不运行游戏内 DLSS 运行时。'}
           </p>
+          <div className="pt-2 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={handleJumpToUpload}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm hover:opacity-90 active:scale-95 transition-all shadow-[0_0_20px_rgba(75,226,119,0.25)]"
+            >
+              <Upload className="w-4 h-4" />
+              <span>
+                {isEn
+                  ? `Upload Your Own Image (${remainingFree} Free Today)`
+                  : isTw
+                    ? `上傳自己的圖片（今日剩餘 ${remainingFree} 次免費）`
+                    : `上传自己的图片（今日剩余 ${remainingFree} 次免费）`}
+              </span>
+              <ArrowDown className="w-4 h-4" />
+            </button>
+            <a
+              href={registerUrl('hero_cta')}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                trackEvent('visual_enhancer_upgrade_click', { placement: 'hero_cta', locale, mode });
+                trackCompanionClick({ page: 'visual_enhancer', placement: 'hero_cta', target: 'register', locale, detail: mode });
+              }}
+              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-primary/50 bg-primary/10 text-primary font-headline font-bold text-sm hover:bg-primary hover:text-on-primary transition-colors"
+            >
+              <span>{isEn ? 'Claim 10 Free Cloud Credits' : isTw ? '免費註冊領 10 點額度' : '免费注册领 10 点额度'}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+            <Link
+              to={`/${lang}/open-source`}
+              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-outline-variant/35 bg-surface-container-low text-white/90 font-headline font-semibold text-sm hover:border-primary/50 hover:text-primary transition-colors"
+            >
+              <span>{isEn ? '1.8 MB Windows Batch App →' : isTw ? '1.8 MB Windows 批量桌面版 →' : '1.8 MB Windows 批量桌面版 →'}</span>
+            </Link>
+          </div>
         </header>
 
         {/* Section 1: Instant built-in interactive examples */}
